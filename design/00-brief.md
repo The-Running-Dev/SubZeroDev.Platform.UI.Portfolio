@@ -43,7 +43,3 @@ Maintained.
 - Assumed: lifespan is "maintained", since the plan ends in a published package for client sites.
 - Assumed: the builder keeps its current obligations (validated sources, explicit routes, no consumer defaults).
 - Assumed: slices 1 and 2 are not authorized to start by this brief.
-- Open: the descending-title sort in the gate tests. The site has no sort control and the package rejects that sort. Affects the contract and slice 2.
-- Open: the stats panel's Technologies and Average Age figures are missing from the plan. Affects the Projects blocks and date rules.
-- Open: search disables Categories and Technologies today; the new selection rules do not say so. Affects the contract.
-- Open: the empty-result placeholder for unknown old links needs a fixed ID. Affects the URL contract.
