@@ -1,4 +1,8 @@
-# Portfolio builder public contract
+# Portfolio package public contract
+
+This contract covers two surfaces. *Composable UI* is new and specified under
+that heading; the static builder is built and keeps the obligations recorded
+here. P1-P34 stand unchanged and P35 onward belong to the composable UI.
 
 ## How this contract is kept
 
@@ -142,6 +146,54 @@ does not thereby acquire later slices' declarations, integrations, or behavior.
 - **P34** No renderer receives a partial or unvalidated source set, including
   when a failed source is auxiliary to the visible route. Route composition
   spies enforce this.
+
+### Composable UI
+
+- **P35** Page templates and "./blocks" use one implementation of each block.
+  No public block has a second copy of its markup. Module-identity tests
+  enforce this. Maintained by the public blocks module.
+- **P36** The runtime graph of ".", "./blocks" and "./styles.css", including
+  lazy imports and CSS assets, reaches no builder, browser, Data.Json,
+  Docusaurus, Masthead or fixture module, and contains no Portfolio data,
+  route name, alias or theme. Builder provenance stays outside that graph. The
+  packed archive contains no fixture or adapter. Import-graph and archive
+  tests enforce this. Maintained by the package entries.
+- **P37** One link rule decides which destinations are clickable. Validators,
+  blocks and templates all use it, and an unsafe destination never reaches an
+  href or a link renderer. Maintained by the link rule.
+- **P38** The filter engine is pure. Equal catalog, query, policy and clock give
+  equal results, and it reads no location, timer, clock, locale or ambient time
+  zone. Maintained by the filter engine.
+- **P39** Blocks hold no filter, date or URL logic. They display values and
+  report actions. Maintained by the public blocks module.
+- **P40** Creating a controller, loading a URL, and every host-reported
+  navigation cause zero writes. Maintained by the location controller.
+- **P41** At most one write is pending. A newer action replaces it with a write
+  of the whole query, a host-reported navigation cancels it before the new URL
+  is read, and disposal cancels it. Maintained by the location controller.
+- **P42** A write preserves the path, the fragment, and every unowned query pair
+  in its original relative order, including repeated keys. It removes the
+  policy's old keys. Maintained by the filter engine.
+- **P43** An action that leaves the query equal causes no publication and no
+  write. A due write whose entry already describes the query is dropped.
+  Maintained by the location controller.
+- **P44** For every query the engine can produce, parsing the URL it writes
+  gives the same selection, displayed and effective date range, and results.
+  Maintained by the filter engine.
+- **P45** The date filter, recent badge, recently updated count and age label are
+  four separate rules reading one supplied clock. Maintained by the filter
+  engine.
+- **P46** Catalog statistics always describe the full catalog, whatever the
+  query. Maintained by the filter engine.
+- **P47** Every version-one model valid before this work stays valid, and the
+  existing builder fixture keeps its routes, output files, section anchors,
+  internal links and content order. Maintained by the validators and page
+  templates.
+- **P48** Omitted optional content produces no element, no reserved space and no
+  navigation entry. Maintained by the public blocks module.
+- **P49** Evidence records are never edited in place. A changed reference,
+  snapshot or expectation has a new identity, and every fixture result names
+  the identities it used. Maintained by the fixture harness.
 
 ## Types
 
@@ -523,12 +575,13 @@ export function summarizeProjects(
 Validators reject empty required labels, duplicate stable ids within one model,
 unsupported versions, inconsistent ongoing periods, references to absent
 categories or sort choices, non-finite counts, and unknown fields. Link
-validation accepts only explicit fragment, absolute-site, "http", "https",
-"mailto", and "tel" destinations. An absent href is inert content. A
+validation accepts only explicit fragment, root-relative site, "http", "https",
+"mailto", and "tel" destinations, under the link rule in *Composable UI*. The
+implementation at 8f764d1 still rejects root-relative paths; S23 corrects it. An absent href is inert content. A
 "new-context" target is valid only with a non-empty href and renders with
-"noopener noreferrer". `selectLinkDestination` returns the validated href
-unchanged when present and `undefined` when absent; it does not normalize,
-infer, or validate a destination independently of the package model boundary.
+"noopener noreferrer". `selectLinkDestination` returns an href that passes the
+link rule unchanged, and `undefined` when it is absent or unsafe; it does not
+normalize or infer.
 
 DefinedSource is opaque. Only defineSource can retain the consumer validator and
 projection that earned its hidden raw type. It eagerly validates identity,
@@ -642,7 +695,9 @@ manifest selection to the executing package version.
 ## Persisted schemas
 
 There is no database, collection, cookie, local-storage key, or package-owned
-consumer-data file. Four JSON record families are persisted.
+consumer-data file. The builder persists the four JSON record families below.
+The fixture harness persists the evidence records described under *Composable
+UI*, which never ship.
 
 ~~~ts
 export interface FileDigestV1 {
@@ -778,11 +833,13 @@ published version exports only:
 - "./builder" — configuration and Node/Vite operational API;
 - "./browser" — hydration, refresh-generation, preference, URL, storage, and
   DOM ports;
-- "./data-json" — explicit Data.Json provider adapters; and
+- "./data-json" — explicit Data.Json provider adapters;
+- "./blocks" — individually importable display blocks and controls; and
 - "./styles.css" — package-owned namespaced presentation.
 
-There are no Docusaurus, Giscus, Badges, GitHub panel, theme-switcher, legacy
-stylesheet, per-component, wildcard, or internal source exports. JavaScript
+There are no Docusaurus, Giscus, GitHub panel, legacy stylesheet,
+one-path-per-component, wildcard, or internal source exports. Internal layout
+primitives are not exported. JavaScript
 entrypoints do not import CSS.
 
 Before that first publication, the export map may be a strict subset containing
@@ -961,7 +1018,9 @@ export type BrowserErrorCode =
   | "preference.invalid"
   | "preference.port_failed"
   | "generation.superseded"
-  | "generation.disposed";
+  | "generation.disposed"
+  | "location.port_failed"
+  | "location.legacy_failed";
 
 export interface BrowserErrorOptions {
   readonly routePath?: RoutePath;
@@ -1217,6 +1276,692 @@ checkout in a scratch directory and removes it before uploading, because the
 caller's deployment tree may be the repository root and no part of this
 package's repository may reach the deployed site.
 
+## Composable UI
+
+Declarations here are canonical until the slice that creates them replaces them
+with a pointer to source. Types already declared in `src/index.d.ts` are named
+without repetition; "adds" lists only new optional fields.
+
+### Link rule
+
+An href is safe when it is one of:
+
+- a fragment beginning with `#`;
+- an absolute `http`, `https`, `mailto` or `tel` URL; or
+- a root-relative path beginning with one `/`, with optional query and
+  fragment, that resolves to the same origin as a test origin.
+
+An href is unsafe when it contains an ASCII control character or a backslash,
+begins with `//`, or matches none of the forms above. `/work?tags=a%2Cb#top` is
+safe. `//example.test`, `/\example.test`, and a path holding a literal tab or
+newline are not.
+
+The host supplies the final path, including its base path. The package adds
+nothing to it.
+
+~~~ts
+export interface LinkRenderProps {
+  readonly href: string;
+  readonly newContext: boolean;
+  readonly className: string;
+  readonly accessibleLabel?: string;
+  readonly children: ReactNode;
+}
+export type LinkRenderer = (props: LinkRenderProps) => ReactElement;
+~~~
+
+A link renderer is called only with a safe href. Without one, the package
+renders an anchor.
+
+### Model additions
+
+~~~ts
+// ProjectCardViewModelV1 adds
+readonly subcategoryIds?: readonly string[];
+readonly updatedAt?: string;
+readonly tagLinks?: readonly LinkCapabilityV1[];
+
+// ProjectsViewModelV1 adds
+readonly subcategories?: readonly {
+  readonly id: string; readonly label: string; readonly categoryId: string;
+}[];
+readonly tagChoices?: readonly { readonly id: string; readonly label: string }[];
+readonly dateChoices?: readonly {
+  readonly id: ProjectsDateRangeV1; readonly label: string;
+}[];
+// ProjectsViewModelV1.categories[] adds
+readonly hidden?: boolean;
+
+// ProjectsQueryV1 adds
+readonly allCategories?: boolean;
+readonly subcategoryIds?: readonly string[];
+readonly tagged?: boolean;
+readonly updated?: ProjectsDateRangeV1;
+
+export type ProjectsDateRangeV1 =
+  | "most-recent" | "last-month" | "last-3-months" | "last-6-months"
+  | "last-year" | "older" | "all-dates";
+
+// PortfolioViewModelV1.categories[] adds
+readonly iconKey?: string;
+readonly description?: string;
+readonly link?: LinkCapabilityV1;
+// PortfolioViewModelV1.technologies[] adds
+readonly categoryLabel?: string;
+readonly subTechnologies?: readonly string[];
+
+export type CVPeriodV1 =
+  | { readonly start: string; readonly end?: string; readonly ongoing: boolean; readonly display?: string }
+  | { readonly display: string };
+
+// CVRoleV1: period becomes CVPeriodV1, and adds
+readonly location?: string;
+readonly website?: LinkCapabilityV1;
+readonly technologyLinks?: readonly LinkCapabilityV1[];
+// CVProjectV1 adds
+readonly year?: string;
+readonly technologyLinks?: readonly LinkCapabilityV1[];
+// CVEducationV1 adds
+readonly details?: string;
+// CVViewModelV1.header adds
+readonly focus?: readonly string[];
+// CVViewModelV1 adds
+readonly navigation?: {
+  readonly label: string;
+  readonly backToTop?: { readonly label: string; readonly targetId: string };
+};
+// every CVSectionV1 adds
+readonly navigationLabel?: string;
+
+// CVSectionV1 adds these kinds
+| { readonly kind: "tech-overview"; readonly id: string; readonly heading: string;
+    readonly navigationLabel?: string;
+    readonly badges: readonly CVBadgeV1[]; readonly chips: readonly string[] }
+| { readonly kind: "contributions"; readonly id: string; readonly heading: string;
+    readonly navigationLabel?: string; readonly items: readonly CVContributionV1[] }
+| { readonly kind: "career-timeline"; readonly id: string; readonly heading: string;
+    readonly navigationLabel?: string; readonly periods: readonly CVCareerPeriodV1[] }
+| { readonly kind: "quote"; readonly id: string; readonly body: CVTextV1 }
+
+export interface CVBadgeV1 { readonly id: string; readonly label: string; readonly imageUrl: string; }
+export interface CVContributionV1 {
+  readonly id: string; readonly title: string; readonly link?: LinkCapabilityV1;
+  readonly description: CVTextV1; readonly impact?: string;
+  readonly technologies: readonly string[];
+  readonly technologyLinks?: readonly LinkCapabilityV1[];
+}
+export interface CVCareerPeriodV1 {
+  readonly id: string; readonly period: CVPeriodV1; readonly label?: string;
+  readonly focus: string; readonly projects: readonly string[];
+}
+~~~
+
+- `tagLinks` and `technologyLinks` attach a link to a label already present in
+  `tags` or `technologies`. A label without a link is text.
+- Subcategory ids are unique across the catalog. The package compares them and
+  uses `categoryId` for the parent; it never parses the id.
+- In a Projects model, a project's subcategories must be declared there. The
+  Home model has no subcategory catalog, so recent projects are not checked.
+- `tagChoices` gives display labels. A tag without one displays as itself.
+- A `hidden` category is a valid query value and never appears as a choice.
+- `updatedAt` is an ISO date, read as midnight UTC, or an ISO instant with
+  offset.
+- A period's `display` is rendered exactly as given. Without it, the current
+  formatting applies.
+- A section is listed in section navigation when the model has `navigation`,
+  the section has a `navigationLabel`, and the section renders.
+- `title-desc` joins `newest` and `title` as a recognized sort id. It reverses
+  the ordinal title order and keeps input order for ties.
+
+### Filter engine
+
+Exported from ".".
+
+~~~ts
+export interface ProjectsClockV1 { readonly now: string; readonly timeZone: string; }
+
+export type ProjectsWriteV1 = { readonly method: "push" | "replace"; readonly delayMs: number };
+
+export interface ProjectsPolicyV1 {
+  readonly defaultSortId?: string;
+  readonly search: {
+    readonly scope: "intersect" | "catalog";
+    readonly match: "any-text" | "per-field";
+    readonly disables: readonly ("category" | "subcategory" | "card-tag" | "updated")[];
+  };
+  readonly selection: "independent" | "exclusive";
+  readonly keepExplicitAll: boolean;
+  readonly dates?: {
+    readonly cleanDefault: ProjectsDateRangeV1;
+    readonly narrowedDefault: ProjectsDateRangeV1;
+    readonly namedTagsIgnoreCutoff: boolean;
+  };
+  readonly legacy?: {
+    readonly keys: readonly string[];
+    readonly resolve: ProjectsLegacyResolver;
+  };
+  readonly writes: {
+    readonly facet: ProjectsWriteV1;
+    readonly search: ProjectsWriteV1;
+    readonly updated: ProjectsWriteV1;
+    readonly sort: ProjectsWriteV1;
+    readonly clear: ProjectsWriteV1;
+  };
+}
+
+export type ProjectsLegacyResolver = (
+  pairs: readonly (readonly [key: string, value: string])[],
+  model: ProjectsViewModelV1,
+) => {
+  readonly allCategories?: boolean;
+  readonly categoryIds?: readonly string[];
+  readonly subcategoryIds?: readonly string[];
+  readonly tags?: readonly string[];
+  readonly tagged?: boolean;
+};
+
+export type ProjectsFacetV1 = "category" | "subcategory" | "tag";
+
+export type ProjectsActionV1 =
+  | { readonly kind: "search"; readonly value: string }
+  | { readonly kind: "select-all-categories" }
+  | { readonly kind: "select-category"; readonly id: string }
+  | { readonly kind: "select-subcategory"; readonly id: string }
+  | { readonly kind: "select-tag"; readonly id: string; readonly from: "control" | "card" }
+  | { readonly kind: "select-tagged" }
+  | { readonly kind: "clear-facet"; readonly facet: ProjectsFacetV1 }
+  | { readonly kind: "set-updated"; readonly range: ProjectsDateRangeV1 }
+  | { readonly kind: "set-sort"; readonly id: string }
+  | { readonly kind: "clear-all" };
+
+export interface ProjectsChoiceV1 {
+  readonly id: string;
+  readonly label: string;
+  readonly count: number;
+  readonly searchCount?: number;
+  readonly selected: boolean;
+}
+
+export interface ProjectsResultsV1 {
+  readonly projects: readonly ProjectCardViewModelV1[];
+  readonly visibleCount: number;
+  readonly totalCount: number;
+  readonly categories: readonly ProjectsChoiceV1[];
+  readonly subcategories: readonly (ProjectsChoiceV1 & { readonly categoryId: string })[];
+  readonly tags: readonly (ProjectsChoiceV1 & { readonly frequency: "popular" | "common" | "rare" })[];
+  readonly tagged: { readonly count: number; readonly selected: boolean };
+  readonly activeFilters: readonly {
+    readonly facet: ProjectsFacetV1; readonly id: string; readonly label: string;
+  }[];
+  readonly dates?: {
+    readonly choices: readonly { readonly id: ProjectsDateRangeV1; readonly label: string; readonly count: number }[];
+    readonly displayed: ProjectsDateRangeV1;
+    readonly effective: ProjectsDateRangeV1;
+  };
+  readonly disabled: {
+    readonly category: boolean; readonly subcategory: boolean;
+    readonly cardTag: boolean; readonly updated: boolean;
+  };
+  readonly statistics: {
+    readonly total: number;
+    readonly technologies: number;
+    readonly recentlyUpdated?: number;
+    readonly averageAgeYears?: number;
+  };
+}
+
+export const genericProjectsPolicyV1: ProjectsPolicyV1;
+
+export function selectProjects(
+  model: ProjectsViewModelV1, query: ProjectsQueryV1,
+  policy: ProjectsPolicyV1, clock?: ProjectsClockV1,
+): ProjectsResultsV1;
+export function applyProjectsAction(
+  model: ProjectsViewModelV1, query: ProjectsQueryV1,
+  policy: ProjectsPolicyV1, action: ProjectsActionV1,
+): ProjectsQueryV1;
+export function parseProjectsLocation(
+  model: ProjectsViewModelV1, policy: ProjectsPolicyV1, url: string,
+): ProjectsQueryV1;
+export function writeProjectsLocation(
+  model: ProjectsViewModelV1, policy: ProjectsPolicyV1, url: string, query: ProjectsQueryV1,
+): string;
+export function describeProjectAge(updatedAt: string, clock: ProjectsClockV1): {
+  readonly label: string; readonly recent: boolean;
+};
+~~~
+
+`filterProjects` keeps its signature and result, and equals `selectProjects`
+under a policy with no dates and `any-text` intersecting search.
+
+**Generic policy.** Intersecting `any-text` search that disables nothing,
+independent selection, no explicit All, no dates, no old keys. Facet and clear
+push immediately; search replaces after 200 ms; sort replaces immediately.
+
+**Matching.** Values within a facet match any; active facets intersect.
+`any-text` is today's `filterProjects` matching, including its trimming.
+`per-field` is a case-insensitive, untrimmed substring of the title, the
+summary, or one tag. With `catalog` scope, an active search ignores facets for
+results and keeps them in the query.
+
+**Actions.**
+
+- `independent`: choosing a value replaces that facet's values and keeps the
+  other facets. Choosing a facet's only value clears that facet.
+- `exclusive`: choosing any value replaces every facet. Choosing the only
+  active value returns to the clean selection, as does clearing a facet.
+- A search or facet change drops `updated`. A search, date or sort change keeps
+  facets.
+- `clear-all` clears search, facets and `updated`. It keeps the sort choice,
+  which orders results and does not filter them.
+- An action on a control that search disables returns the same query. The Tags
+  control has no disabled state; card tag buttons do.
+- An unknown category, subcategory, sort or date id returns the same query.
+
+**URL keys.** Owned keys are `search`, `categoryIds`, `subcategoryIds`, `tags`,
+`tagged` and `sort`, plus `updated` when dates are on, plus the policy's old
+keys. Everything else is unowned, including `updated` when dates are off.
+
+- Each list value is its own repeated key. An encoded comma belongs to the
+  value.
+- If `categoryIds` or `subcategoryIds` is present, old keys supply neither.
+- If `tags` or `tagged` is present, old keys supply neither. If `tags` is
+  present, `tagged` is ignored, even when `tags` is empty.
+- An empty or invalid canonical value clears its dimension. It never falls back
+  to an old key.
+- `categoryIds=` with no value means explicit All when the policy keeps it.
+- Unknown categories, subcategories, sorts and dates are dropped. Unknown
+  nonempty tags are kept.
+- A write lists unowned pairs first, in their original order, then owned keys
+  in the order above. It omits every value equal to its default, and `updated`
+  when it equals the default for the resulting context.
+
+**Dates.** With dates on:
+
+- the contextual default is `cleanDefault` when there is no search and no
+  active facet, including explicit All, and `narrowedDefault` otherwise;
+- during a search that disables Updated, the displayed and effective range is
+  `all-dates`;
+- when named tags are the only active facet and the policy says so, the
+  displayed range is kept and the effective range is `all-dates`;
+- a displayed `most-recent` with no eligible project in the catalog becomes
+  `all-dates`, and an effective one with no eligible project among the matches
+  shows all of the matches; and
+- a range choice with no eligible project is not offered, except `all-dates`.
+
+`most-recent` and `last-6-months` go back six calendar months, `last-month` one,
+`last-3-months` three, and `last-year` one year. Each starts at midnight in the
+clock's zone and includes that instant. `older` is before the one-year cutoff
+and includes undated projects. `all-dates` includes undated projects; no other
+range does. Month subtraction overflows forward as JavaScript dates do.
+
+**Badge, statistics and age.** A project is recent when it is less than 180 days
+old. `recentlyUpdated` counts dates on or after six calendar months before the
+clock's exact time in its zone. `averageAgeYears` is the rounded mean of dated
+projects' ages in 365-day years, and 0 when none is dated. `technologies` is the
+number of subcategories. Age labels are `Today`, `1 day ago`, `N days ago` below
+7 days, then weeks below 30 days, months of 30 days below 365 days, and years,
+each rounded down. Both clock-based statistics are absent without a clock.
+
+**Tag groups.** Popular is three or more projects, common is two, rare is one.
+Tags are ordered by count, then by first appearance.
+
+### Location controller
+
+Exported from "./browser".
+
+~~~ts
+export interface ProjectsLocationPort {
+  readonly read: () => string;
+  readonly write: (request: { readonly url: string; readonly method: "push" | "replace" }) => void;
+  readonly subscribe: (listener: () => void) => () => void;
+}
+export interface ProjectsScheduler {
+  readonly schedule: (callback: () => void, delayMs: number) => () => void;
+}
+export interface ProjectsLocationControllerOptions {
+  readonly model: ProjectsViewModelV1;
+  readonly policy: ProjectsPolicyV1;
+  readonly port: ProjectsLocationPort;
+  readonly scheduler?: ProjectsScheduler;
+  readonly onError?: (error: BrowserError) => void;
+}
+export interface ProjectsLocationController {
+  readonly get: () => ProjectsQueryV1;
+  readonly dispatch: (action: ProjectsActionV1) => void;
+  readonly subscribe: (listener: () => void) => () => void;
+  readonly dispose: () => void;
+}
+export function createProjectsLocationController(
+  options: ProjectsLocationControllerOptions,
+): ProjectsLocationController;
+~~~
+
+- URLs crossing the port are relative: path, query and fragment.
+- The host calls the port's listeners for every location change **except** those
+  made through `write`. The controller relies on this.
+- `dispatch` publishes before it schedules. A delay of 0 writes synchronously.
+- `get` returns the same object until the query changes, so it can be used
+  directly as a React external store.
+- Create the controller after hydration and with the final catalog. A changed
+  catalog needs a new controller.
+- The default scheduler uses the platform timer, first read at `dispatch`.
+
+### Page templates
+
+~~~ts
+// PortfolioProps adds
+readonly renderLink?: LinkRenderer;
+// CVProps adds
+readonly renderLink?: LinkRenderer;
+// ProjectsProps adds
+readonly renderLink?: LinkRenderer;
+readonly policy?: ProjectsPolicyV1;
+readonly clock?: ProjectsClockV1;
+readonly onAction?: (action: ProjectsActionV1) => void;
+readonly labels?: Partial<ProjectsLabelsV1>;
+readonly collapsedTagCount?: number;
+readonly showClearAll?: boolean;
+readonly showSort?: boolean;
+~~~
+
+Without `onAction`, `Projects` renders as it does today. With it, the page is
+controlled: it renders the engine's results and reports actions. It holds only
+which cards are open, so a card stays open when filtering moves it.
+
+### Blocks
+
+Exported from "./blocks". Every block also accepts:
+
+~~~ts
+export interface BlockProps {
+  readonly id?: string;
+  readonly className?: string;
+  readonly heading?: string;
+  readonly headingLevel?: 1 | 2 | 3 | 4;
+  readonly renderLink?: LinkRenderer;
+  readonly renderIcon?: IconRenderer;
+}
+export interface CVBlockProps extends BlockProps {
+  readonly richTextSlots?: readonly RichTextSlot[];
+}
+
+// CV
+export function CVHeader(props: BlockProps & { readonly header: CVViewModelV1["header"] }): ReactElement;
+export function SectionNav(props: BlockProps & {
+  readonly label: string;
+  readonly items: readonly { readonly targetId: string; readonly label: string }[];
+}): ReactElement;
+export function TechOverview(props: BlockProps & {
+  readonly badges: readonly CVBadgeV1[]; readonly chips: readonly string[];
+}): ReactElement;
+export function RoleTimeline(props: CVBlockProps & { readonly roles: readonly CVRoleV1[] }): ReactElement;
+export function ContributionList(props: CVBlockProps & { readonly items: readonly CVContributionV1[] }): ReactElement;
+export function CareerTimeline(props: BlockProps & { readonly periods: readonly CVCareerPeriodV1[] }): ReactElement;
+export function ProjectList(props: CVBlockProps & { readonly projects: readonly CVProjectV1[] }): ReactElement;
+export function Quote(props: CVBlockProps & { readonly body: CVTextV1 }): ReactElement;
+
+// Projects
+export interface ProjectsLabelsV1 {
+  readonly search: string; readonly clearSearch: string; readonly clearAll: string;
+  readonly categories: string; readonly technologies: string; readonly tags: string;
+  readonly updated: string; readonly sort: string; readonly all: string;
+  readonly anyTagged: string; readonly multiple: string; readonly activeFilters: string;
+  readonly popular: string; readonly common: string; readonly rare: string;
+  readonly recent: string; readonly viewMore: string; readonly viewLess: string;
+  readonly result: string; readonly results: string;
+  readonly emptyTitle: string; readonly emptyHint: string;
+  readonly total: string; readonly recentlyUpdated: string; readonly averageAge: string;
+}
+export function SearchBox(props: BlockProps & {
+  readonly value: string; readonly label: string; readonly clearLabel: string;
+  readonly onChange: (value: string) => void;
+}): ReactElement;
+export function FilterBar(props: BlockProps & {
+  readonly results: ProjectsResultsV1;
+  readonly onAction: (action: ProjectsActionV1) => void;
+  readonly controls?: readonly ("category" | "subcategory" | "tag" | "updated" | "sort" | "clear-all")[];
+  readonly sort?: { readonly value: string; readonly choices: ProjectsViewModelV1["sortChoices"] };
+  readonly labels?: Partial<ProjectsLabelsV1>;
+}): ReactElement;
+export function ProjectStats(props: BlockProps & {
+  readonly items: PortfolioViewModelV1["statistics"];
+}): ReactElement;
+export function ResultsHeader(props: BlockProps & {
+  readonly visibleCount: number; readonly totalCount: number;
+  readonly search?: string; readonly labels?: Partial<ProjectsLabelsV1>;
+}): ReactElement;
+export function ProjectCard(props: BlockProps & {
+  readonly project: ProjectCardViewModelV1;
+  readonly tagLabels?: Readonly<Record<string, string>>;
+  readonly collapsedTagCount?: number;
+  readonly expanded?: boolean;
+  readonly onExpandedChange?: (expanded: boolean) => void;
+  readonly activeTags?: readonly string[];
+  readonly tagsDisabled?: boolean;
+  readonly onTagSelect?: (tag: string) => void;
+  readonly age?: { readonly label: string; readonly recent: boolean };
+  readonly labels?: Partial<ProjectsLabelsV1>;
+}): ReactElement;
+
+// Home
+export function Hero(props: BlockProps & { readonly title: string; readonly summary?: string }): ReactElement;
+export function StatGrid(props: BlockProps & { readonly items: PortfolioViewModelV1["statistics"] }): ReactElement;
+export function CategoryGrid(props: BlockProps & { readonly categories: PortfolioViewModelV1["categories"] }): ReactElement;
+export function TechStack(props: BlockProps & { readonly technologies: PortfolioViewModelV1["technologies"] }): ReactElement;
+export function RecentProjects(props: BlockProps & {
+  readonly projects: readonly ProjectCardViewModelV1[]; readonly collapsedTagCount?: number;
+}): ReactElement;
+
+// Reading controls: TextSizeControl and ReaderModeControl are also exported here
+export function ThemeToggle(props: BlockProps & {
+  readonly value: "light" | "dark";
+  readonly labels: { readonly light: string; readonly dark: string };
+  readonly onChange: (value: "light" | "dark") => void;
+}): ReactElement;
+~~~
+
+- A card tag is a button when `onTagSelect` is given, a link when it has one,
+  and text otherwise, in that order.
+- A card without `expanded` keeps its own open state. Without
+  `collapsedTagCount` it shows every tag and no View more button.
+- A choice control holding several values shows the `multiple` label. All
+  applied values appear in the active-filter summary.
+- During a search a choice's text shows found of total.
+- Control labels have short English defaults and every one can be replaced.
+  They name controls; no product copy has a default.
+- Sub-technologies are reachable by keyboard and touch, not only by hover.
+- The summary, achievements and education sections of the CV page are rendered
+  by internal primitives and are not public blocks in this release.
+
+### Evidence records
+
+Tracked by the fixture harness, never packed. Digests carry an algorithm prefix.
+
+~~~ts
+export interface ReferenceManifestV1 {
+  readonly version: 1;
+  readonly id: string;
+  readonly label: "deployed-site parity" | "pinned reference parity";
+  readonly revision: string;
+  readonly workflowRun?: { readonly id: string; readonly attempt: number };
+  readonly imageDigest: string;
+  readonly buildImageDigest?: string;
+  readonly templateCommit: string;
+  readonly overlayDigest: string;
+  readonly gaps: readonly string[];
+}
+export interface SnapshotRecordV1 {
+  readonly version: 1;
+  readonly id: string;
+  readonly inputs: readonly {
+    readonly name: string; readonly sourceUrl: string;
+    readonly digest: string; readonly capturedAt: string;
+  }[];
+}
+export interface ExpectedCaseV1 {
+  readonly id: string;
+  readonly contract: "legacy" | "canonical";
+  readonly referenceId?: string;
+  readonly snapshotId: string;
+  readonly start: {
+    readonly url: string; readonly now: string; readonly timeZone: string;
+    readonly locale: string; readonly viewport: string; readonly session: string;
+  };
+  readonly checkpoints: readonly {
+    readonly action: string;
+    readonly projectIds: readonly string[];
+    readonly visibleCount: number;
+    readonly totalCount: number;
+    readonly choiceCounts: Readonly<Record<string, number>>;
+    readonly displayed: Readonly<Record<string, string>>;
+    readonly effective: Readonly<Record<string, string>>;
+    readonly disabledControls: readonly string[];
+    readonly emptyState: boolean;
+    readonly url: string;
+    readonly writes: readonly { readonly method: "push" | "replace"; readonly atMs: number }[];
+  }[];
+}
+export interface GateRecordV1 {
+  readonly version: 1;
+  readonly referenceId: string;
+  readonly snapshotIds: readonly string[];
+  readonly tarballDigest: string;
+  readonly items: readonly {
+    readonly id: string; readonly expected: string; readonly actual: string;
+    readonly result: "pass" | "fail" | "skipped" | "inconclusive";
+  }[];
+}
+~~~
+
+A missing checkpoint or any mismatch fails its case. In a gate record, anything
+other than `pass` fails the gate.
+
+## Fixed acceptance cases
+
+These come from the reviewed plan of 2026-12-29. Case ids are stable. Unless a
+row says otherwise, loading or reloading a URL causes zero writes, and the clock
+is `2025-08-15T12:00:00Z`, `UTC`, `en-US`.
+
+### Legacy observations to record from the reference
+
+- **L1** Entry points: no `filter`, `most-recent`, `all`, `all-tags`,
+  `category-<name>`, a bare category, `<Category>-<Subcategory>`, `tag-<slug>`;
+  also mixed case, an encoded label, an unknown category, tag and subcategory,
+  and `all-dates` if reachable. Include a parent with projects in two
+  subcategories and an untagged project.
+- **L2** Real links: a Home category, a Home technology with a subcategory, one
+  that falls back to a tag, and a linked CV technology. Compare click, direct
+  load and reload. The base path occurs exactly once.
+- **L3** Card tag buttons: select in place from a category, toggle off, and the
+  disabled button during search with zero writes.
+- **L4** Single selection and search: replace and toggle selections; search for
+  a project outside the category and outside the tag; clear each search;
+  include a zero-result query.
+- **L5** Dates: missing filter, `all`, a category, a subcategory, a named tag and
+  `all-tags`, each with a non-default range, a facet change, a search started
+  and cleared, and a new date. Include no eligible recent project.
+- **L6** History: URL, write count, method and timing for every action, and Back
+  and Forward between two old URLs in one document.
+
+### Portfolio URL cases
+
+Catalog, in ascending title order, all within Most Recent: `canvas`
+(Frontend/React; ui), `charts` (Frontend/Vue; data), `plain` (Backend/Tools;
+untagged), `portal` (Backend/API; data, ui). Total is four. Ascending title is
+the default sort and `title-desc` is the second choice.
+
+| Case | Start or action | Expected |
+| --- | --- | --- |
+| U1 | `filter=Frontend-React`; and `filter=category-frontend` | `[canvas]`, React active; and `[canvas, charts]`, Frontend active |
+| U2 | `filter=all-tags`, then descending title | `[canvas, charts, portal]`, any tagged active; then `[portal, charts, canvas]` with one replace to `tagged=true&sort=title-desc`, restored by reload |
+| U3 | `filter=unlisted`, then descending title | `[]`, empty state, no choice selected; then one replace holding the hidden category id and `sort=title-desc`; reload stays empty |
+| U4 | `filter=tag-ui&tags=data` | `[charts, portal]`, Data only |
+| U5 | `filter=tag-ui&categoryIds=frontend` | `[canvas]`, Frontend and UI |
+| U6 | `filter=Frontend-React&categoryIds=backend` | `[plain, portal]`, Backend only |
+| U7 | `filter=category-frontend&subcategoryIds=frontend%2Fvue` | `[charts]`, Vue only |
+| U8 | `filter=tag-ui&tags=`; and `filter=tag-ui&tagged=false` | all four, no tag active, in both |
+| U9 | `filter=all-tags&tagged=true&tags=ui` | `[canvas, portal]`, UI |
+| U10 | `filter=category-frontend&categoryIds=missing` | all four, no category active |
+| U11 | `categoryIds=frontend&subcategoryIds=frontend%2Freact&tags=ui` | `[canvas]`, all three active |
+| U12 | `tags=ui&tags=data`, then Data | `[canvas, charts, portal]`, both summarized; then `[charts, portal]`, Data only, one replace after the delay, restored by reload |
+| U13 | `categoryIds=frontend&tags=ui`, then Data | `[canvas]`, both summarized; then `[charts, portal]`, Data only, one replace with no category |
+| U14 | a second catalog with a new multiword tag on one project, opened by its `tag-…` link; then the tag removed | that project alone on load and reload; then no projects; same package and adapter code |
+
+### Portfolio date cases
+
+Two Frontend projects in title order: `current` (2025-07-01) and `older`
+(2024-12-01).
+
+| Case | Start or action | Expected |
+| --- | --- | --- |
+| D1 | clean view, `updated` missing or invalid | Most Recent, `[current]` |
+| D2 | Frontend active, no `updated` | All Time, `[current, older]` |
+| D3 | clean view, choose All Time | writes `updated=all-dates`; reload gives both |
+| D4 | Frontend active, choose Most Recent | writes `updated=most-recent`; reload gives `[current]` |
+| D5 | load Frontend, `search=older`, `updated=most-recent`; then clear search | `[older]`, All Time shown, Updated disabled, zero writes; then one delayed replace without `search` and `updated`, `[current, older]`, Updated enabled |
+
+### Date boundaries
+
+Each row uses its own catalog and is checked in All Time where a filter could
+hide the result.
+
+| Case | Input | Expected from the inspected source |
+| --- | --- | --- |
+| B1 | Most Recent: 1 ms before, at, and 1 ms after `2025-02-15T00:00:00Z` | excluded, included, included |
+| B2 | Recent badge: the same offsets around `2025-02-16T12:00:00Z` | absent, absent, present |
+| B3 | Recently updated: the same offsets around `2025-02-15T12:00:00Z` | 0, 1, 1; total 2, unchanged by a search that hides one |
+| B4 | Age: `6 days 23:59:59` and `7 days` | `6 days ago`, `1 week ago` |
+| B5 | an undated record and an older record; no eligible recent record | ranges containing the undated record, and the fallback control and ids, as recorded |
+
+### Client cases
+
+Input order `[exhibit, atlas, journal]`, default title sort: `atlas` (Atlas
+Identity; Studio; branding), `journal` (Book Journal; Publishing; editorial;
+updated 2024-01-01), `exhibit` (Civic Exhibit; Studio; branding, editorial).
+Total is three.
+
+| Case | Input or action | Expected |
+| --- | --- | --- |
+| C1 | default, and after clear all | `[atlas, journal, exhibit]` |
+| C2 | Branding | `[atlas, exhibit]` |
+| C3 | Editorial | `[journal, exhibit]` |
+| C4 | both as repeated `tags` | `[atlas, journal, exhibit]` |
+| C5 | Studio and Editorial | `[exhibit]` |
+| C6 | Studio with both tags, then choose Editorial | `[atlas, exhibit]`; then one push, `[exhibit]`, Studio kept, restored by reload |
+| C7 | clear the tag from C5 | `[atlas, exhibit]`, Studio kept |
+| C8 | Studio, search `journal` | `[]`, empty state, Studio kept |
+| C9 | clear the search from C8 | `[atlas, exhibit]` |
+| C10 | search `journal`, no category | `[journal]` |
+| C11 | Editorial with `updated=most-recent` | `[journal, exhibit]`, no Updated control, `updated` untouched |
+| C12 | base path `/studio-demo/`, path `/case-studies`, `branding` renamed `identity`, opened at `/studio-demo/case-studies?tags=identity` | the ids of C2, same tarball, generic policy |
+
+### History cases
+
+Every case records port calls, resulting pushes and replaces, URL, history
+length, controls, counts and ids. Back and Forward cases keep one document, one
+mounted controller, one recorder and one clock, proved by tokens.
+
+| Case | Host | Steps | Expected |
+| --- | --- | --- | --- |
+| H1 | Portfolio | A is `/projects?filter=Frontend-React&campaign=cv&campaign=demo#results`; B is the same with `categoryIds=frontend`. From B choose Data. | zero writes at 199 ms, one replace at 200 ms, `tags=data`, both campaigns in order, same fragment and length, `[charts, portal]` |
+| H2 | Portfolio | after H1, search `plain` and wait | one replace, `tags=data&search=plain`, `[plain]`, restored by reload |
+| H3 | Portfolio | after H1, search `plain`, go Back before the write, pass its deadline, go Forward | A exactly as it was with `[canvas]`; then the Data URL with `[charts, portal]`; zero writes |
+| H4 | Portfolio | choose a facet, then a date before the delay ends | one replace holding both; nothing at the old deadline |
+| H5 | client | A is `/client-demo/work?tags=branding&campaign=cv&campaign=demo#results`. Choose Editorial. | one push, `tags=editorial`, same campaigns and fragment |
+| H6 | client | after H5, search `book` and wait | one replace, `search=book`, `[journal]`, same length |
+| H7 | client | after H5, search `book`, go Back before the write, pass its deadline, go Forward | A with `[atlas, exhibit]`; then B with `[journal, exhibit]`; zero writes |
+| H8 | client | after H5, clear all twice | one push with no tag or search, all three; then nothing |
+
+### Gate cases
+
+| Case | Catalog | Slice 2 must show |
+| --- | --- | --- |
+| G1 | Frontend/React `fe-react`, Tooling/React `tools-react`, both recent | `filter=Frontend-React` gives `[fe-react]`, 1 of 2. A sort change makes one replace with `subcategoryIds=frontend/react`, the sort, and no `filter`; reload keeps it. Loading `tooling/react` alone gives `[tools-react]`. |
+| G2 | A Recent `recent` (2025-07-01) tagged `CI CD`, Z Older `older` (2024-12-01) tagged `CI-CD` | `filter=tag-ci-cd&updated=most-recent` shows Most Recent and `[recent, older]`. Descending title makes one replace with both tags, `updated` and the sort; reload gives `[older, recent]`. `tagged=true` with Most Recent gives `[recent]`. |
+| G3 | the four-project catalog | from Frontend, the Data button on `charts` selects Data in place, `[charts, portal]`, one delayed replace and no new entry; direct load and reload agree; toggling off gives one replace and all four; with search `charts` the button is visible, disabled and writes nothing |
+| G4 | H1-H3 and H5-H7 | both hosts pass, with evidence that the search write was pending before Back |
+
 ## Error semantics
 
 Each module exports one typed error class with a stable code union. Errors carry
@@ -1237,6 +1982,22 @@ configuration.
 | "source.failed" | Provider resolution fails | Provider-defined | Inspect safe cause and provider policy |
 | "sources.failed" | One or more ordered declarations fail | Mixed | Inspect child errors; composition did not run |
 | "source.refresh_unavailable" | Refresh is requested without an explicit capability | No | Supply one or remove refresh UI |
+
+Issue codes added by the composable UI, all reported through
+"view.validation_failed" with a path:
+
+| Issue code | Raised when |
+| --- | --- |
+| "view.invalid_link" | an href fails the link rule (existing code, wider rule) |
+| "view.invalid_image" | a badge image is not an http, https or root-relative URL |
+| "view.invalid_instant" | an updated value is not an ISO date or an ISO instant with offset |
+| "view.unknown_subcategory" | a project names an undeclared subcategory |
+| "view.unknown_tag" | a tag link's label is not in the list it belongs to |
+| "view.duplicate_tag_link" | two links name the same label |
+| "view.unknown_date_choice" | a date choice id is not a known range |
+| "view.invalid_policy" | a policy names an unknown id, or enables dates without a clock |
+
+Blocks throw nothing. They are typed, and an unsafe link renders as text.
 
 ### Builder: BuilderError
 
@@ -1271,6 +2032,8 @@ configuration.
 | "preference.port_failed" | Storage, URL, or DOM port throws | Maybe | Continue with controlled defaults |
 | "generation.superseded" | A newer refresh starts before this generation can publish | No | Ignore the older completion |
 | "generation.disposed" | Work completes after its gate was disposed | No | Ignore completion |
+| "location.port_failed" | The host's location read, write or subscribe throws | No automatic retry | Keep the shown selection; the next action writes the whole query |
+| "location.legacy_failed" | The policy's old-link resolver throws | No | Fix the resolver; the URL was parsed without old keys |
 
 ### Data.Json: DataJsonAdapterError
 
@@ -1326,6 +2089,12 @@ they are not inferred here. Node/Vite dependencies remain reachable only from
 remains reachable only from "./browser". No Docusaurus runtime dependency
 exists anywhere in the package graph.
 
+Nothing is published yet, so block markup and class names may change until the
+first release, provided P15 and P47 hold. The first release of "./blocks" is
+prerelease API, and its documentation names the supported props, slots and
+tokens. `createProjectsUrlController` and `UrlStatePort` keep their signatures
+and behavior. `SiteChrome` is retained.
+
 There is no compatibility promise for the superseded view-library contract,
 current Docusaurus template modules, accidental overlay routes, global Infima
 selectors, or disabled Portfolio features. Consumer migration, shims,
@@ -1345,4 +2114,8 @@ publication, and deployment are separate work outside this contract phase.
 
 ## Unresolved
 
-None.
+- Distribution licence, npm package owner and registry access. These affect the
+  release slice only (see the design's open questions).
+- Exact values for the reference's exceptional transitions. S22 records
+  them. A recorded difference from an expectation below changes that
+  expectation before package work starts, not the reference.

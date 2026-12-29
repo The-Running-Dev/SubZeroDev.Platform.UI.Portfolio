@@ -1,17 +1,120 @@
-# Portfolio Builder architecture
+# Portfolio package architecture: composable UI and static builder
 
-This design replaces the earlier view-library architecture after the brief's
-approved reset to a Portfolio-specific static builder. The reusable view-model,
-validation, route-safety, SSR, and dependency-isolation decisions remain; the
-old Docusaurus compatibility surface and generic component inventory do not.
+This design follows the brief's reset to composable UI for client sites. It
+adds one filter engine and a set of simple display blocks, and builds the
+default pages from those same blocks. The approved approach is recorded in
+`design/90-decisions.md` (2026-12-29).
 
-The implementation evidence has three roles: the clean LandingPage delivery
-baseline supplies process mechanics, the Portfolio repository supplies
-consumer-owned overlay values, and the effective template-overlay build
-supplies the presentation being ported. Evidence is never imported as an
-unversioned dependency or treated as authority for consumer data ownership.
+The static builder that this document previously described alone is built and
+keeps its obligations. Its architecture is retained below in the subsections
+marked *Standing builder*. Where the two meet, the composable UI text governs
+the presentation surface and the builder text governs building, artifacts and
+delivery.
+
+Two consumers prove the design. The **Portfolio fixture** is a Docusaurus host
+using the default pages, compared with a pinned reference. The **client
+fixture** is a plain React host for a fictional designer, assembled from
+blocks. Neither fixture, nor Portfolio's data adapter, is part of the package.
 
 ## Data model
+
+### Composable UI: what grows
+
+Existing version-one models gain optional fields. No existing field changes
+meaning, and every input the builder accepts today stays valid.
+
+| Entity | Added | Ownership and notes |
+| --- | --- | --- |
+| link | root-relative site paths, with query and fragment | The host supplies the final path, including any base path. The package never adds one. |
+| project card | subcategory ids, an updated instant, links for its existing tags | Host data. The updated instant drives filtering, badge, statistics and age. |
+| Projects catalog | subcategories, tag choices, date choices, hidden categories | Host data. A subcategory names its parent and has an id unique across the catalog, such as `frontend/react`. The package never parses that id. |
+| CV period | an optional display string, or a display string alone | The display string is printed exactly. Without it, current formatting applies. |
+| CV role, project, contribution | location, company site, year, links for technologies | Host data. |
+| CV sections | technology overview, contributions, career timeline, quote | New section kinds next to the existing five. |
+| Home categories and technologies | icon, description, link, category label, sub-technologies | Host data. |
+
+A tag stays a plain string. A link is attached to a string that is already in
+the list, so there is never a second list of tags that could disagree with the
+first.
+
+### Projects query
+
+The query is the complete filter state. It is held in memory and its only
+persisted form is the URL.
+
+| Field | Type | Meaning when absent or empty |
+| --- | --- | --- |
+| search | text | no search |
+| category ids | list of catalog ids | no category filter |
+| all categories | flag | the clean view; when set, the person chose All explicitly |
+| subcategory ids | list of catalog ids | no subcategory filter |
+| tags | list of strings | no named-tag filter |
+| tagged | flag | not limited to tagged projects |
+| updated | one known date-range id | the contextual default applies |
+| sort choice | one known sort id | the configured default, else input order |
+
+Named tags and the tagged flag are exclusive: named tags win.
+
+### Projects policy
+
+A policy is a host-owned, in-memory value that selects among behaviours the
+package implements. It holds no Portfolio names. The generic policy is the
+package default; Portfolio's adapter supplies a different one.
+
+| Choice | Generic | Portfolio |
+| --- | --- | --- |
+| search scope | search and facets intersect | search covers the whole catalog; facets are kept but not applied |
+| search matching | today's package matching | each field on its own, as today's site does |
+| disabled during search | nothing | categories, technologies, card tag buttons, Updated |
+| facet selection | each facet is separate | one selection shared by all facets |
+| dates | off; `updated` is not the package's key | on, with contextual defaults and the named-tag bypass |
+| explicit All | same as clean | kept as `categoryIds=` |
+| old links | none | a resolver for `filter`, supplied by the adapter |
+| URL writes | push for facets and clear, delayed replace for search | delayed replace for facets and search, immediate replace for Updated and sort |
+
+### Derived results
+
+Results are never stored. They derive from catalog, query, policy and clock:
+ordered projects, visible and total counts, choices with counts and selected
+state, active-filter summary, displayed date range, effective date range,
+disabled controls, and catalog statistics. Statistics always describe the full
+catalog: total, recently updated, technologies and average age.
+
+The displayed and effective date ranges are separate values because they
+differ: a search shows All Time, and named tags on their own show the chosen
+range while ignoring its cutoff.
+
+### Clock
+
+A clock is one instant plus one named time zone, supplied by the host. Four
+rules read it independently:
+
+| Rule | Cutoff |
+| --- | --- |
+| date filter | calendar months or years back, at midnight in the zone, inclusive |
+| recent badge | less than 180 days old |
+| recently updated count | six calendar months back at the same time of day, inclusive |
+| age label | whole elapsed days, then weeks, months and years |
+
+They look like one rule and are not. Merging them would change what today's
+site shows at the boundaries.
+
+### Location and pending write
+
+The location is one relative URL owned by the host. The package holds at most
+one pending write in memory. It belongs to the history entry on which it was
+created and carries the whole query, not a difference.
+
+### Evidence records
+
+The reference manifest, frozen data snapshot, expected results and gate record
+are tracked repository files owned by the fixture harness. They are inputs to
+tests and are never shipped. A refresh creates a new identity rather than
+editing an old record.
+
+### Standing builder: site configuration, sources and artifacts
+
+The subsections from here to the end of this section describe the builder.
 
 Exact declarations become canonical in the implementation. The fields below
 state the semantic information the architecture requires while no declaration
@@ -103,8 +206,8 @@ Version one has these presentation families:
   timeline presentation, and safe rich-content slots;
 - portfolio overview: header, statistics, categories, technologies, recent
   projects, and consumer-supplied cross-view links;
-- viewer-only Projects: categories, project cards, search/filter/sort inputs,
-  statistics, and controlled query state;
+- viewer-only Projects: categories, subcategories, project cards,
+  search/filter/sort/date inputs, statistics, and controlled query state;
 - version display: explicit version text, prefix, optional destination, and
   presentation state, with no clock-derived fallback;
 - text-size control: declared choices, stable choice ids, labels, scale tokens,
@@ -113,9 +216,10 @@ Version one has these presentation families:
   package-namespaced presentation variant.
 
 The default Portfolio theme is a declared style capability rather than a theme
-switcher model. Disabled baseline features—Badges, Giscus, GitHub information
-and link panels, theme switching, administration, authentication, editor
-controls, and template documentation/demo surfaces—are outside version one.
+switcher model. A controlled theme toggle block exists; theme state and
+persistence stay with the host. Giscus, GitHub information and link panels,
+administration, authentication, editor controls, the debug panel, and template
+documentation/demo surfaces are outside version one.
 Adding one is a brief, contract, and decision change rather than an inventory
 discovery during implementation.
 
@@ -204,6 +308,39 @@ writer detects and reports it rather than guessing which tree is authoritative.
 
 ## Module boundaries
 
+### Composable UI
+
+    contracts and link rule --> versioned view models --> filter engine (pure)
+            |                          |                    |            |
+            v                          v                    |            v
+    internal primitives --------> public blocks             |    location controller
+                                       |                    |    (browser entry)
+                                       v                    |            |
+                                  page templates <----------+            v
+                                                               host location port
+
+| Module | Owns | Depends on | Exposes |
+| --- | --- | --- | --- |
+| link rule | which destinations may become clickable | nothing in-package | one classification used by validators, blocks and templates |
+| filter engine | parsing, precedence, selection, date rules, actions, serialization, results | view models | pure functions |
+| internal primitives | section, row, card, tag list, link list, statistic and empty-state layout | link rule, React | nothing public |
+| public blocks | one section or control each, its markup, accessibility and class names | primitives, view-model types, React | individually importable components |
+| page templates | default order and composition of Home, CV and Projects; model validation | blocks, engine, validators | the three existing page components |
+| location controller | current query, the pending write, incoming navigation, subscriptions | engine, host ports | one controller in the browser entry |
+| package stylesheet | block layout defaults and tokens | public class names | the existing stylesheet entry |
+
+The arrows run one way. Blocks do not import the engine: they receive values
+and report clicks. The engine does not import React. The location controller
+does not import blocks. Templates join engine and blocks but never touch the
+location. The root and blocks entries publish the same block implementations;
+neither imports the builder, browser or Data.Json entries.
+
+The host owns routes, base path, history integration, theme state, header,
+footer, mobile navigation and data mapping. Masthead is a host dependency and
+does not appear in the package graph.
+
+### Standing builder
+
 The runtime graph is deliberately layered:
 
     contracts and validation
@@ -234,7 +371,7 @@ The runtime graph is deliberately layered:
 | contracts and validation | validation results, issue paths, stable error categories, tagged resolution states | nothing in-package | framework-neutral contracts |
 | versioned view models | strict rendering semantics and package validators | contracts | models and validators accepted by presentation |
 | deterministic selectors | sorting, filtering, joins, eligibility, and time-dependent projection through explicit clocks | view models | pure functions |
-| pure React presentation | site chrome, Portfolio routes, supporting controls, DOM and accessibility structure | view models, selectors, React | data-prop renderers and controlled components |
+| pure React presentation | site chrome, page templates, blocks, supporting controls, DOM and accessibility structure | view models, filter engine, React | data-prop renderers and controlled components |
 | namespaced styles | package classes, tokens, states, responsive and reader/text-size variants | public presentation contract | explicit style asset; no JavaScript side effect |
 | resolution kernel | validation order, projection, fallback, aggregation, and cancellation-independent outcomes | contracts, view models | provider-neutral single- and multi-source operations |
 | browser integration | pre-hydration source gate, hydration transition, URL/search state, storage and DOM ports | root public modules, resolution kernel | SSR-safe browser controllers |
@@ -264,6 +401,47 @@ decision in the command surface; individual commands do not rediscover the
 configuration or implement competing build semantics.
 
 ## Control flow
+
+### A person changes a filter
+
+1. A block reports the click through its callback. The host passes it to the
+   location controller as an action.
+2. The engine applies the action to the current query under the policy. If the
+   result equals the current query, or the control is disabled, everything
+   stops: no state change and no write.
+3. The controller publishes the new query at once. Results on screen update
+   immediately, whatever the write delay.
+4. The controller replaces any pending write with a new one for the whole
+   query, using the method and delay the policy gives that kind of action.
+5. When the write is due, the engine produces the destination from the entry's
+   current URL. Unowned parameters, path and fragment are carried over; the
+   package's own keys and the policy's old keys are rewritten. If the URL
+   already describes the query, nothing is written.
+6. The host performs the push or replace.
+
+### A URL arrives: first load, link, reload, Back or Forward
+
+1. The host tells the controller that the location changed for a reason other
+   than the controller's own write.
+2. The controller cancels any pending write before anything else.
+3. The engine parses the URL: canonical keys first, then old keys only for a
+   dimension that has no canonical key. Unknown category, subcategory, sort
+   and date ids are dropped. Unknown tags are kept and may match nothing.
+4. The controller publishes the query. Arrival never writes, even when the URL
+   uses an old form.
+
+Built HTML shows the default view, because a static page cannot know the
+query string. The host creates the controller after hydration, so the first
+client tree matches the server's.
+
+### A page is rendered
+
+A template validates its model, asks the engine for results where it needs
+them, and composes blocks. A section that is absent from the model produces no
+markup and no navigation entry. A client page skips templates and places
+blocks in its own layout with the same props.
+
+### Standing builder
 
 ### Build or check, triggered by a command invocation
 
@@ -348,7 +526,49 @@ tree, and deploys it. The workflow declares the permissions required by its
 deploy job but owns no trigger, domain, environment policy, concurrency policy,
 credentials, or decision to deploy; those remain with the caller.
 
+## Distribution
+
+The deliverable is the existing npm package, `subzerodev-platform-ui-portfolio`,
+with a new blocks entry. It has never been published.
+
+- **Before publication:** one packed tarball is installed into both fixtures.
+  Its checksum is recorded, and the client fixture installs it from a
+  directory outside the repository.
+- **First published version:** a prerelease under a prerelease dist-tag. A site
+  installs that exact version, imports the stylesheet, and imports pages or
+  blocks. React is a peer dependency.
+- **Upgrade:** the site changes the exact version. Before 1.0.0 any release may
+  break, and the release notes name the props, slots and tokens that changed.
+- **Publishing** uses the tarball that passed the release checks, not a rebuild,
+  and needs explicit authorization. The registry, licence and ownership are
+  open questions below.
+
+The builder's composite action and Pages workflow ship as they do today.
+
 ## Failure modes
+
+### Composable UI
+
+| Boundary | What fails and how it is detected | What the system does | State left behind |
+| --- | --- | --- | --- |
+| page model | invalid field, unsafe link, unknown reference | the template throws a validation error listing every issue; nothing renders | none |
+| block link | an unsafe destination reaches a block directly | the label renders as plain text, never as a link | none |
+| policy | an id it names is not in the catalog, or dates are on without a clock | the engine throws a validation error | none |
+| incoming URL | unknown ids, malformed values, repeated or conflicting keys | dropped or resolved by fixed precedence; never an error | URL untouched |
+| old-link resolver | host code throws | reported once; the URL is parsed again without old keys | URL untouched |
+| location read | host port throws | reported; the clean query is used | URL untouched |
+| location write | the browser refuses, for example by rate limit | reported; the selection stays on screen; no retry | URL is behind the screen until the next action writes the whole query |
+| subscription callback | a host listener throws | other listeners still run; reported | new query is kept |
+| missing optional content | field or section absent | no markup, no empty space, no navigation entry | none |
+| stylesheet not loaded | detected by fixture checks only | semantic HTML remains usable, unstyled | none |
+| reference capture | deployed image or its provenance cannot be recovered | the documented pinned fallback is used and the result is labelled *pinned reference parity* | the gap is recorded |
+| snapshot | a fixture reads live data | the run fails on checksum | none |
+
+Only one retry exists in this area, and it is a person acting again. An
+automatic retry could write to a history entry the person has already left.
+
+### Standing builder
+
 
 Every failure is detected at the boundary that can still prevent invalid data
 or a partial tree from becoming authoritative. Errors identify the declarer,
@@ -385,6 +605,26 @@ or automatic retry.
 
 ## Concurrency and ordering
 
+### Composable UI
+
+Three things can overlap: a delayed write, a new action, and a navigation.
+
+- At most one write is pending. The controller enforces this by replacing it.
+- A new action supersedes the pending write and carries the whole query, so
+  nothing from the earlier action is lost and nothing is written twice.
+- A navigation cancels the pending write before the new URL is read. A write
+  can therefore never land on an entry the person did not make it on.
+- The host reports only navigations it did not perform for the controller. The
+  controller could not otherwise tell its own echo from a person pressing Back.
+- Disposal cancels the pending write and ends publication.
+- One controller owns a location at a time. The host enforces this.
+
+Timers come from a scheduler the host can replace, so tests control time
+rather than wait for it. Rendering is synchronous and holds no shared state.
+
+### Standing builder
+
+
 One operation lease per authoritative tree forbids build/build,
 build/preview, build/merge, and merge/merge races. A merge holds the source
 artifact stable and the destination writable, acquiring both in normalized-path
@@ -420,6 +660,65 @@ The delivery workflow intentionally declares no trigger or concurrency group;
 the consuming repository owns whether deployments queue, cancel, or overlap.
 
 ## Alternatives considered
+
+### One filter engine with simple blocks versus extending or connecting
+
+Chosen: rules live in one pure engine, blocks display values and report clicks,
+and one controller handles the URL. Templates and hand-assembled pages then
+cannot disagree about filtering.
+
+Rejected: **extending the current URL controller with options**. It is the
+smallest change, but each host would wire selection and dates itself, which is
+the duplicated logic the brief rules out. Rejected: **a React provider with
+connected blocks**. It is the easiest to assemble, but filter blocks would only
+work inside the provider, and exact history timing would be tested through
+rendering.
+
+### Growing the version-one models versus a second version
+
+Chosen: optional fields on version one. The package is unpublished and builder
+inputs must keep working.
+
+Rejected: **version-two models** beside version one. Two validators and two
+render paths would exist for no published consumer. Rejected: **replacing the
+models**, which breaks the builder.
+
+### Policy options versus Portfolio-specific code or open callbacks
+
+Chosen: a closed set of named behaviours, plus one resolver function for old
+links.
+
+Rejected: **a Portfolio mode in the package**, which would put a consumer's
+names and rules in shared code. Rejected: **callbacks for every rule**, which
+would move the tested logic into each site.
+
+### Host-reported navigation versus detecting echoes
+
+Chosen: the host reports only navigations it did not perform for the
+controller.
+
+Rejected: **comparing URLs to recognise an echo**. Two neighbouring history
+entries can have the same URL, and a delayed write would then reach the wrong
+one. Rejected: **listening to the browser's history directly**, which bypasses
+the host's router.
+
+### Links beside tags versus tags as objects
+
+Chosen: tags stay strings and links are attached by label.
+
+Rejected: **turning each tag into an object**, which changes the type existing
+inputs use. Rejected: **a second linked-tag list**, which can disagree with the
+list used for filtering.
+
+### Two sites versus one parity site
+
+Chosen: a parity host and an unrelated client host installing the same archive.
+
+Rejected: **Portfolio alone**. It would show that the extraction matches, not
+that anyone else can use it.
+
+### Standing builder decisions
+
 
 ### Portfolio-specific executable configuration versus generic or remote modes
 
@@ -505,7 +804,8 @@ way to distinguish intentional divergence from drift.
 
 ## Open questions
 
-None. Exact baseline commits, image digests, inventories, and peer-version
-ranges are discoverable implementation/release inputs governed by the manifest
-and contract; they are not product-policy choices. The public declarations and
-error taxonomy belong to the contract phase rather than this architecture.
+- **Licence and distribution.** The package is marked `UNLICENSED` and has no
+  licence file. Who may install it, under what terms, and from which registry?
+- **Ownership.** Which npm account owns the package name and can publish it?
+
+Both affect the release slice only. Nothing before it depends on them.

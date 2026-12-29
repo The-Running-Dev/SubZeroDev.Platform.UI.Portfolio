@@ -428,7 +428,8 @@ by this plan.
 The S0-S9 plan above is retained as retired planning evidence. It predates the
 approved Portfolio-builder reset recorded in `design/90-decisions.md`, none of
 its slices was tracked as an issue, and its ids remain unavailable. The
-authoritative unimplemented work begins at S10 under `## Outstanding`.
+builder work S10-S21 has landed. The authoritative unimplemented work begins at
+S22 under `## Outstanding`.
 
 An outstanding slice keeps its complete body here. When its issue closes, its
 body is retired and `## Landed` keeps only its stable id, name, issue, criterion
@@ -436,6 +437,155 @@ range, and the commit at which the body was complete. A re-run appends new
 slices under `## Outstanding`; it never rewrites a landed row or reuses an id.
 
 ## Outstanding
+
+These slices build the composable UI. They are the seven slices of the reviewed
+plan, in its order: S22 is plan slice 1 and S28 is plan slice 7. Plan slices 1
+and 2 (S22, S23) form the decision gate. S24 waits for the owner's go.
+
+Case ids (U, D, B, C, H, G, L) refer to *Fixed acceptance cases* in
+`design/20-contract.md`. `Blocked by:` names a decision only the owner can make.
+Every slice also runs `npm run check` and reports its result.
+
+## S22 — Pin the baseline and record what must match
+Status: todo
+Delivers: The owner can see which version of the Portfolio site the components will be
+          compared with, and review the exact result every link and date must give.
+Touches: fixture harness, evidence records
+Depends on: none
+Blocked by: the owner's authorization to start plan slices 1 and 2
+Acceptance:
+  - S22.1 A reference manifest names the revision at `/__health.json`, the producing workflow run and attempt, the deployed image digest, the build image digest, the template commit and the overlay digest. Any value that cannot be recovered is listed in `gaps`, and the label is then `pinned reference parity`.
+  - S22.2 A snapshot record holds the source URL, checksum and capture time of `projects.json`, `portfolioData.json` and `cvData.json`.
+  - S22.3 The pinned reference runs from a fresh browser context against the snapshot, and the checksum of each input it used equals the record.
+  - S22.4 A run in which any input comes from live data fails and names that input.
+  - S22.5 Screenshots exist for Home, CV and Projects at 1440×900 and 390×844, light and dark, each naming the manifest and snapshot. They cover the default and open mobile header, CV side dates and section navigation, Projects default, selected, empty and expanded states, and Home category and technology cards.
+  - S22.6 The cause of the reported timeout in test `S18.5` is recorded with evidence, or recorded as not reproduced with the number of runs.
+  - S22.7 L1-L6 each have captured values from the pinned reference at every checkpoint: ids in order, counts, displayed and effective state, disabled controls, empty state, URL and writes.
+  - S22.8 B1-B5 and the legacy half of G1-G3 are captured from the reference with the synthetic catalogs, using the same bytes the package fixture will use.
+  - S22.9 U1-U14, D1-D5, C1-C12 and H1-H8 exist as expected cases marked `canonical`, written without running package code.
+  - S22.10 Every difference between a captured value and an expectation in the contract is listed with the resulting change to the expectation. An unresolved difference fails this slice.
+  - S22.11 Removing one checkpoint, or changing one id, makes the comparison fail and name the case.
+Out of scope: package source changes, and approving visual exceptions.
+
+## S23 — Prove one working composition in two sites
+Status: todo
+Delivers: A developer can use the same package in two unrelated sites, with a shared
+          timeline and working project links, filters and history. The owner gets one
+          record to decide from.
+Touches: link rule, filter engine, location controller, view models, public blocks, page templates, thin controls, both fixtures, Portfolio adapter, evidence records
+Depends on: S22
+Blocked by: the owner's authorization to start plan slices 1 and 2
+Acceptance:
+  - S23.1 Both hosts install one packed tarball and record the same checksum. The client installs and serves its production build from a directory outside the repository.
+  - S23.2 The client's dependency tree has no Docusaurus package, workspace alias, repository symlink or Portfolio module, and the tarball contains no fixture or adapter.
+  - S23.3 The import graph of ".", "./blocks" and "./styles.css", including lazy imports and CSS assets, satisfies P36.
+  - S23.4 The Portfolio CV page and a client Home page render `RoleTimeline` from the same module, the client under its own heading and with only the package stylesheet loaded.
+  - S23.5 A role tag with a root-relative link is an anchor with that exact href through both renderers, and a tag without one is text.
+  - S23.6 `/work?tags=a%2Cb#top` passes page validation. `//example.test`, `/\example.test`, and paths with a literal tab or newline fail with `view.invalid_link`, and passed straight to a block they render as text.
+  - S23.7 The nested client page loads and reloads directly with its script and stylesheet.
+  - S23.8 Every existing package test input still validates, and the builder fixture satisfies P47.
+  - S23.9 The incoming-query part of U1-U14 gives the listed ids, counts and selections with zero writes, on load and on reload.
+  - S23.10 C1-C5, C8, C10, C11 and C12 pass as incoming URLs in the client with the generic policy.
+  - S23.11 A real Home technology link opens its subcategory in the Portfolio fixture and matches the recorded legacy view, as does its parent category.
+  - S23.12 D1, D2 and the load half of D5 pass at the fixed clock.
+  - S23.13 The engine passes with location, timers, `Date` and the locale poisoned (P38).
+  - S23.14 A policy naming an unknown sort id, and dates without a clock, each fail with `view.invalid_policy`.
+  - S23.15 The action part of U2, U3, U12 and U13, and D3-D5, pass with the listed writes.
+  - S23.16 H1-H8 pass, each keeping the document, controller, recorder and clock tokens the contract requires.
+  - S23.17 C6, C7 and C9 pass.
+  - S23.18 For every query reached in S23.15-S23.17, parsing the written URL gives the same query, displayed and effective dates, and ids (P44).
+  - S23.19 When the host's write throws, the selection stays, `location.port_failed` is reported once, and the next action writes the whole query.
+  - S23.20 `createProjectsUrlController` passes its existing tests unchanged.
+  - S23.21 G1-G4 pass using the one recorded tarball.
+  - S23.22 A gate record lists reference id, snapshot ids, tarball checksum, import-graph evidence, and expected and actual values for every item. A skipped, inconclusive or missing item makes the gate fail.
+  - S23.23 The report states what the proof establishes, what remains, and every contract change the two sites needed.
+  - S23.24 No work on S24 or later exists in the repository.
+Out of scope: finished styling, remaining blocks and controls, and starting S24, whatever the gate result.
+
+## S24 — Put each site's own header around the pages
+Status: todo
+Delivers: A visitor can navigate and adjust reading settings on desktop and
+          mobile in both sites, each with its own identity.
+Touches: public blocks, both fixtures
+Depends on: S23
+Blocked by: the owner's go decision on the S23 gate record
+Acceptance:
+  - S24.1 Both hosts use Masthead directly with their own identity and navigation, and the package graph does not contain it.
+  - S24.2 Theme, text size and reader mode work as controlled inputs, with state and storage in the host.
+  - S24.3 In both hosts the mobile menu opens, closes, works by keyboard and returns focus to its button.
+  - S24.4 Header screenshots match at both sizes and in both modes, or the difference is a recorded, approved exception.
+  - S24.5 `SiteChrome` tests pass unchanged, and the core package installs and passes on Node 18.15 without Masthead.
+Out of scope: page content, and moving Masthead into the package.
+
+## S25 — Complete the CV
+Status: todo
+Delivers: A developer can publish the full Portfolio CV or a compact version
+          with only the sections they want.
+Touches: view models, public blocks, page templates, stylesheet, both fixtures
+Depends on: S24
+Acceptance:
+  - S25.1 Every CV block in the contract renders in the Portfolio fixture from the frozen snapshot, including plain-text phone, focus line, side dates, location, company link, badges, chips, impact, years and quote.
+  - S25.2 A role with display `2013–2014` renders exactly that text, with and without structured dates. A role with structured dates and no display renders as it does today.
+  - S25.3 Section navigation lists only rendered sections that have a navigation label, and each link reaches its section.
+  - S25.4 Rich text appears only through named slots, and plain strings containing markup render as text.
+  - S25.5 `/client-demo/about` shows header, selected roles and contributions in its own order, with no element, gap or link for the omitted sections.
+  - S25.6 CV screenshots match at both sizes and in both modes, or the difference is a recorded, approved exception.
+Out of scope: public blocks for summary, achievements and education.
+
+## S26 — Complete Projects
+Status: todo
+Delivers: A visitor can search, filter and expand projects with the controls the
+          Portfolio site has today, and every existing link, date and history step
+          behaves as recorded.
+Touches: filter engine, public blocks, page templates, stylesheet, both fixtures
+Depends on: S24
+Acceptance:
+  - S26.1 `SearchBox`, `FilterBar`, `ProjectStats`, `ResultsHeader` and `ProjectCard` render in both hosts and report actions without reading query, location or clock.
+  - S26.2 Choice counts, and "found of total" counts during a search, match the recorded reference for every category and technology.
+  - S26.3 In Portfolio, a search disables Categories, Technologies, Updated and card tag buttons, and leaves Tags enabled. In the client nothing is disabled.
+  - S26.4 Tags are grouped as popular, common and rare by the contract's thresholds.
+  - S26.5 A collapsed card shows three tags; View more shows all and exposes its state; a card stays open when filtering moves it.
+  - S26.6 The statistics show total, recently updated, technologies and average age, and a search does not change them.
+  - S26.7 Clear All appears in the client and not in Portfolio. A control holding several values shows the neutral label and the summary lists each value.
+  - S26.8 L1-L6 match the recorded reference values.
+  - S26.9 U1-U14, D1-D5, C1-C12 and H1-H8 pass in a separate run.
+  - S26.10 B1-B5 pass, with range, badge, statistics and age checked independently.
+  - S26.11 Changing the time zone to one where local midnight differs from UTC moves the date filter cutoff and leaves the badge cutoff unchanged.
+  - S26.12 Projects screenshots match for default, selected, empty and expanded states at both sizes and in both modes, or the difference is a recorded, approved exception.
+Out of scope: filter features the site and the plan do not have.
+
+## S27 — Complete Home
+Status: todo
+Delivers: A visitor can go from Home to the right projects, and a developer can
+          build a different Home from the same pieces.
+Touches: view models, public blocks, page templates, stylesheet, both fixtures
+Depends on: S25, S26
+Acceptance:
+  - S27.1 `Hero`, `StatGrid`, `CategoryGrid`, `TechStack` and `RecentProjects` render in the Portfolio fixture from the frozen snapshot, with icons, descriptions and category labels.
+  - S27.2 Every category, technology and recent-project tag link in the snapshot opens the recorded view.
+  - S27.3 Sub-technologies are readable by pointer, keyboard and touch.
+  - S27.4 The client Home shows an introduction, selected case studies in a grid and a brief timeline with its own theme, and reflows at 390 px with no horizontal overflow.
+  - S27.5 Home screenshots match at both sizes and in both modes, or the difference is a recorded, approved exception.
+Out of scope: deriving Home links inside the package.
+
+## S28 — Verify the consumers and release
+Status: todo
+Delivers: A developer can install the package from its registry under clear terms, and
+          the owner can see that the released file passed every check in both sites.
+Touches: both fixtures, package metadata, delivery assets, package documentation
+Depends on: S27
+Blocked by: the owner's decisions on licence, distribution and package ownership, registry access, and explicit authorization to publish
+Acceptance:
+  - S28.1 One release tarball passes S23.1-S23.3, all fixed acceptance cases, C12, and the visual checks, with its checksum on every result.
+  - S28.2 The package checks pass on React 18 and 19 and on Node 18.15, separately from the fixtures.
+  - S28.3 The builder fixture satisfies P47, reported separately from the React results.
+  - S28.4 The report uses the manifest's label, `deployed-site parity` or `pinned reference parity`.
+  - S28.5 Documentation lists the supported blocks, props, slots and tokens, and marks "./blocks" as prerelease.
+  - S28.6 The package carries the approved licence text and metadata, a real prerelease version, and a prerelease dist-tag.
+  - S28.7 A dry run lists the files of the tarball that passed S28.1-S28.5.
+  - S28.8 The published archive's checksum equals the verified one.
+  - S28.9 A clean directory installs that exact version and renders one block and one page.
+Out of scope: moving the live Portfolio site, and real client adoption.
 
 ## Landed
 

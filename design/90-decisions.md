@@ -854,4 +854,111 @@ Context: `.claude/settings.json` ran `pwsh … tools/Measure-Session.ps1` on `Se
 Chosen: remove this repository's `hooks.SessionEnd` entry, in the AgentKit sync to `v2026.10.06.1`. Nothing else in `settings.json` changes.
 Rejected: point it at `measure-session.ts` — the global hook already runs that script, so every session would be logged twice; leave it — it keeps failing at every session end.
 
+### 2026-12-29 — The brief becomes composable UI for client sites
+
+Context: the CV, Projects and Home features live outside the package, and the
+package cannot be used to assemble a different site.
+
+Chosen: replace the builder brief. The builder is built and keeps its
+obligations; its design and contract text stays in the documents under its own
+headings.
+
+Rejected: **a separate package for blocks** — templates and blocks must share
+one implementation. **remove the builder's design text** — the code still has to
+meet it.
+
+Reversibility: moderate. Nothing is published.
+
+### 2026-12-29 — One filter engine, simple blocks
+
+Context: default pages and hand-assembled pages must filter identically, and
+history timing must be provable.
+
+Chosen (by the owner): one pure engine for parsing, selection, dates and
+results; blocks that display values and report actions; one controller that owns
+the pending write.
+
+Rejected: **extend the current URL controller** — each host would wire
+selection and dates itself. **a React provider with connected blocks** — filter
+blocks would work only inside it, and timing would be tested through rendering.
+
+Reversibility: expensive after publication, since both the blocks' props and the
+engine are public.
+
+### 2026-12-29 — Version-one models grow by optional fields
+
+Context: Portfolio needs fields the models lack, and the validators are strict.
+
+Chosen: optional fields, new CV section kinds, and a wider CV period. Links
+attach by label to the existing string lists.
+
+Rejected: **version-two models** — two validators and render paths for no
+published consumer. **tags as objects** — it changes the type inputs use today.
+
+Reversibility: moderate until the first release.
+
+### 2026-12-29 — Site differences are policy options
+
+Context: Portfolio and the client search, select, date and write history
+differently.
+
+Chosen: a closed policy with a generic default. Old-link translation is one
+resolver function supplied by the host, and unmatched old links use a hidden
+category that the host declares under a constant id.
+
+Rejected: **a Portfolio mode** — a consumer's rules in shared code. **a callback
+per rule** — tested logic would move into each site.
+
+Reversibility: moderate. New options are additive; changing one is not.
+
+### 2026-12-29 — Hosts report only navigations they did not make for the controller
+
+Context: a delayed write must never reach a history entry the person has left.
+
+Chosen: the port excludes the controller's own writes, so every report cancels
+the pending write.
+
+Rejected: **compare URLs to spot an echo** — neighbouring entries can share a
+URL. **listen to browser history directly** — it bypasses the host's router.
+
+Reversibility: moderate; it is part of every host's integration.
+
+### 2026-12-29 — Descending title is a recognized sort
+
+Context: the reviewed plan's gate cases choose descending title. The live site
+has no sort control, and only `newest` and `title` were recognized (2026-08-22).
+
+Chosen (by the owner): add `title-desc`. Only the Portfolio test site shows the
+control.
+
+Rejected: **force the same writes with a facet or Updated** — the owner
+kept the plan as written.
+
+Reversibility: cheap before publication.
+
+### 2026-12-29 — Clear All keeps the sort choice
+
+Context: the plan defines Clear All as a return to the clean selection and does
+not mention sort.
+
+Chosen: clear search, facets and Updated only. Sort orders results; it does not
+hide any.
+
+Rejected: **reset sort too** — a person would lose an ordering that filters
+nothing.
+
+Reversibility: cheap.
+
+### 2026-12-29 — A go or no-go decision separates proof from extraction
+
+Context: most cost follows the first working composition.
+
+Chosen: S22 and S23 end in a gate record. S24 waits for the owner's decision,
+and S28 waits for licence, ownership and authorization to publish.
+
+Rejected: **run the plan straight through** — the owner would decide after the
+cost was spent.
+
+Reversibility: cheap.
+
 ## Open
