@@ -961,4 +961,23 @@ cost was spent.
 
 Reversibility: cheap.
 
+### 2026-12-29 — Round 4 Portfolio parity and the decision gate
+
+Portfolio has Updated and orders projects by last-modified date. S23 uses
+Updated to force the child and colliding-tag round trips. The existing
+`newest` and `title` ids remain available to hosts. This supersedes “Descending
+title is a recognized sort.”
+
+Portfolio registers distinct fixed missing-category and missing-subcategory ids
+through public policy on every load. Both survive canonical reload and retain
+their distinct empty presentations. This supersedes the single hidden-category
+approach in “Site differences are policy options.” The case tables in the
+[public contract](20-contract.md#fixed-acceptance-cases) own the expected
+rendering, filter behavior and canonical history evidence.
+
+S22 and S23 deliberately cover the high-risk Projects behavior and independent
+client install before the go or no-go. The earlier gate decision remains in
+effect with this scope clarification. Full Projects parity, the remaining
+features and release follow only after a passing gate and the owner's go.
+
 ## Open

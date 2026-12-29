@@ -439,12 +439,23 @@ slices under `## Outstanding`; it never rewrites a landed row or reuses an id.
 ## Outstanding
 
 These slices build the composable UI. They are the seven slices of the reviewed
-plan, in its order: S22 is plan slice 1 and S28 is plan slice 7. Plan slices 1
-and 2 (S22, S23) form the decision gate. S24 waits for the owner's go.
+Round 4 plan. S22 is plan slice 1 and S28 is plan slice 7. S22 and S23 form
+the decision gate. S24 and later work require a passing gate and the owner's
+explicit go. A failing item is repaired within S22–S23 or the scope is revised
+for review. Full parity, remaining features and release verification follow
+the gate. The gate already covers a meaningful part of Projects engineering.
 
-Case ids (U, D, B, C, H, G, L) refer to *Fixed acceptance cases* in
-`design/20-contract.md`. `Blocked by:` names a decision only the owner can make.
+Case ids (U, D, B, C, H, G, L, N) refer to the
+[fixed acceptance cases](20-contract.md#fixed-acceptance-cases). `Blocked by:` names a decision only the owner can make.
 Every slice also runs `npm run check` and reports its result.
+
+Visual sign-off in S24–S27 compares paired captures at 1440×900 and 390×844
+in light and dark modes, using the same data, font assets and content state.
+Check that CSS and assets load, sections appear in the intended order, links
+and focus work, and controls neither overlap nor clip or cause horizontal
+overflow. Review typography, colors, spacing and layouts. Missing captures
+and failed assertions block sign-off, as do differences without an approved
+exception.
 
 ## S22 — Pin the baseline and record what must match
 Status: todo
@@ -454,15 +465,15 @@ Touches: fixture harness, evidence records
 Depends on: none
 Blocked by: the owner's authorization to start plan slices 1 and 2
 Acceptance:
-  - S22.1 A reference manifest names the revision at `/__health.json`, the producing workflow run and attempt, the deployed image digest, the build image digest, the template commit and the overlay digest. Any value that cannot be recovered is listed in `gaps`, and the label is then `pinned reference parity`.
+  - S22.1 Start with the serving container at `portfolio.subzerodev.com`. Record the revision at `/__health.json`, producing workflow run and attempt, deployed image digest, resolved build image digest, template commit and effective overlay digest. If the deployed image or provenance cannot be recovered, record gaps, mark deployed-site parity unverified, and use a reproducible container reference with its own pinned revision, template commit, overlay digest and image digests. Label that result `pinned reference parity`. Fail if neither reference is reproducible.
   - S22.2 A snapshot record holds the source URL, checksum and capture time of `projects.json`, `portfolioData.json` and `cvData.json`.
   - S22.3 The pinned reference runs from a fresh browser context against the snapshot, and the checksum of each input it used equals the record.
   - S22.4 A run in which any input comes from live data fails and names that input.
   - S22.5 Screenshots exist for Home, CV and Projects at 1440×900 and 390×844, light and dark, each naming the manifest and snapshot. They cover the default and open mobile header, CV side dates and section navigation, Projects default, selected, empty and expanded states, and Home category and technology cards.
   - S22.6 The cause of the reported timeout in test `S18.5` is recorded with evidence, or recorded as not reproduced with the number of runs.
-  - S22.7 L1-L6 each have captured values from the pinned reference at every checkpoint: ids in order, counts, displayed and effective state, disabled controls, empty state, URL and writes.
-  - S22.8 B1-B5 and the legacy half of G1-G3 are captured from the reference with the synthetic catalogs, using the same bytes the package fixture will use.
-  - S22.9 U1-U14, D1-D5, C1-C12 and H1-H8 exist as expected cases marked `canonical`, written without running package code.
+  - S22.7 Capture L1-L6 at every checkpoint from the reference. Record ordered ids, visible and total counts, displayed and effective state, disabled controls, exact heading or empty-state text, grid visibility, URL and writes. Record the real link destinations and same-document legacy history separately from harness setup.
+  - S22.8 Capture B1-B7, N1-N3 and the reference halves of G1-G4. Use the same identified synthetic input bytes as the package fixture. For G1, capture both child links and the Frontend Updated change. For G2, confirm both tags remain under Most Recent. For G3, capture the in-place action, the resulting legacy URL on load and reload, toggle-off, and the search-time controls and tag change. For G4, record the reference writes and restoration in the same document. Confirm the two unmatched empty presentations and the shared Tags All label.
+  - S22.9 Save independent canonical expectations for U1-U16, D1-D5, C1-C12, H1-H8 and the canonical halves of G1-G4 before running package code. Record both hosts' expected history URLs and timer deadlines. Record supported runtimes.
   - S22.10 Every difference between a captured value and an expectation in the contract is listed with the resulting change to the expectation. An unresolved difference fails this slice.
   - S22.11 Removing one checkpoint, or changing one id, makes the comparison fail and name the case.
 Out of scope: package source changes, and approving visual exceptions.
@@ -476,31 +487,33 @@ Touches: link rule, filter engine, location controller, view models, public bloc
 Depends on: S22
 Blocked by: the owner's authorization to start plan slices 1 and 2
 Acceptance:
-  - S23.1 Both hosts install one packed tarball and record the same checksum. The client installs and serves its production build from a directory outside the repository.
-  - S23.2 The client's dependency tree has no Docusaurus package, workspace alias, repository symlink or Portfolio module, and the tarball contains no fixture or adapter.
-  - S23.3 The import graph of ".", "./blocks" and "./styles.css", including lazy imports and CSS assets, satisfies P36.
+  - S23.1 Both hosts resolve the same packed tarball and record its checksum. Copy the client fixture, manifest, lockfile and tarball to a directory outside the repository. Install and serve the production output there.
+  - S23.2 The client supplies its full independent catalog, route map and location port to the public API. Its imports and installed dependency tree show no private entry points, Docusaurus, workspace aliases, repository symlinks or Portfolio modules. It uses the generic policy without copied markup or query and filter logic. The archive contains neither fixture nor adapter.
+  - S23.3 Inspect sources reached by the installed ".", "./blocks", "./browser" and "./styles.css" entries, including lazy imports and CSS assets, and record P36 evidence.
   - S23.4 The Portfolio CV page and a client Home page render `RoleTimeline` from the same module, the client under its own heading and with only the package stylesheet loaded.
   - S23.5 A role tag with a root-relative link is an anchor with that exact href through both renderers, and a tag without one is text.
   - S23.6 `/work?tags=a%2Cb#top` passes page validation. `//example.test`, `/\example.test`, and paths with a literal tab or newline fail with `view.invalid_link`, and passed straight to a block they render as text.
-  - S23.7 The nested client page loads and reloads directly with its script and stylesheet.
+  - S23.7 The nested client page loads and reloads directly in the production install with its script and stylesheet. Click its linked role tag and compare the selected tag and ordered ids with direct load and reload. Pass C12 by changing only host-owned routes, link inputs and data against the same archive.
   - S23.8 Every existing package test input still validates, and the builder fixture satisfies P47.
-  - S23.9 The incoming-query part of U1-U14 gives the listed ids, counts and selections with zero writes, on load and on reload.
-  - S23.10 C1-C5, C8, C10, C11 and C12 pass as incoming URLs in the client with the generic policy.
-  - S23.11 A real Home technology link opens its subcategory in the Portfolio fixture and matches the recorded legacy view, as does its parent category.
+  - S23.9 Direct-load and reload the incoming portions of U1-U3, U11-U16 with the listed ids, counts, selections and zero writes. U14 proves that legacy tag aliases are derived from supplied data.
+  - S23.10 C1, C2, C4, C6, C8-C10 and C12 pass in the isolated client with generic filtering. Assert the exact visible count from each expected id list.
+  - S23.11 Click a real Home technology link into Projects and compare the reached subcategory with its parent view. Check selected controls, exact ordered ids and counts against the reference after click, direct load and reload. Pass the host-supplied href through page validation and the Docusaurus link slot. The base path appears exactly once.
   - S23.12 D1, D2 and the load half of D5 pass at the fixed clock.
   - S23.13 The engine passes with location, timers, `Date` and the locale poisoned (P38).
-  - S23.14 A policy naming an unknown sort id, and dates without a clock, each fail with `view.invalid_policy`.
-  - S23.15 The action part of U2, U3, U12 and U13, and D3-D5, pass with the listed writes.
-  - S23.16 H1-H8 pass, each keeping the document, controller, recorder and clock tokens the contract requires.
-  - S23.17 C6, C7 and C9 pass.
-  - S23.18 For every query reached in S23.15-S23.17, parsing the written URL gives the same query, displayed and effective dates, and ids (P44).
+  - S23.14 An unknown policy sort id, a reserved id colliding with a real choice, and dates without a clock each fail with `view.invalid_policy`.
+  - S23.15 U2, U3, U12, U13 and U15 pass their action checkpoints, including both unmatched-selection round trips and the distinct empty presentations. Use the real Updated control to force the canonical writes in U2, U3 and U15.
+  - S23.16 H1-H3 and H5-H7 pass, keeping the document, controller, recorder and clock tokens. Instrument both the location port and browser history.
+  - S23.17 C11 passes and the client omits the Updated control. Portfolio exposes Updated and omits the sort control.
+  - S23.18 For every written query in the gate, parsing the written URL preserves the applied selection, displayed and effective dates, and ordered ids (P44).
   - S23.19 When the host's write throws, the selection stays, `location.port_failed` is reported once, and the next action writes the whole query.
   - S23.20 `createProjectsUrlController` passes its existing tests unchanged.
-  - S23.21 G1-G4 pass using the one recorded tarball.
+  - S23.21 All four gate checks pass against the same recorded tarball. G1 and G2 require an actual Updated action. G3 includes the search-time Tags action and disabled-control checks. G4 requires both hosts to prove successful delayed writing and cancellation across Back and Forward.
   - S23.22 A gate record lists reference id, snapshot ids, tarball checksum, import-graph evidence, and expected and actual values for every item. A skipped, inconclusive or missing item makes the gate fail.
   - S23.23 The report states what the proof establishes, what remains, and every contract change the two sites needed.
   - S23.24 No work on S24 or later exists in the repository.
-Out of scope: finished styling, remaining blocks and controls, and starting S24, whatever the gate result.
+Out of scope: finished styling, remaining blocks and controls, full Projects
+matrices, final stats, heading and scroll parity, and starting S24. Thin
+fixture pages and controls are sufficient for S23's specified observations.
 
 ## S24 — Put each site's own header around the pages
 Status: todo
@@ -540,7 +553,7 @@ Delivers: A visitor can search, filter and expand projects with the controls the
 Touches: filter engine, public blocks, page templates, stylesheet, both fixtures
 Depends on: S24
 Acceptance:
-  - S26.1 `SearchBox`, `FilterBar`, `ProjectStats`, `ResultsHeader` and `ProjectCard` render in both hosts and report actions without reading query, location or clock.
+  - S26.1 `SearchBox`, `FilterBar`, `ProjectHeader`, `ProjectStats`, `ResultsHeader` and `ProjectCard` render in both hosts and report actions without reading query, location or clock.
   - S26.2 Choice counts, and "found of total" counts during a search, match the recorded reference for every category and technology.
   - S26.3 In Portfolio, a search disables Categories, Technologies, Updated and card tag buttons, and leaves Tags enabled. In the client nothing is disabled.
   - S26.4 Tags are grouped as popular, common and rare by the contract's thresholds.
@@ -548,10 +561,11 @@ Acceptance:
   - S26.6 The statistics show total, recently updated, technologies and average age, and a search does not change them.
   - S26.7 Clear All appears in the client and not in Portfolio. A control holding several values shows the neutral label and the summary lists each value.
   - S26.8 L1-L6 match the recorded reference values.
-  - S26.9 U1-U14, D1-D5, C1-C12 and H1-H8 pass in a separate run.
-  - S26.10 B1-B5 pass, with range, badge, statistics and age checked independently.
+  - S26.9 U1-U16, D1-D5, C1-C12 and H1-H8 pass in a separate run against independent canonical expectations. G1-G4 continue to pass.
+  - S26.10 B1-B7 pass, checking range, badge, all four catalog statistics and individual age independently.
   - S26.11 Changing the time zone to one where local midnight differs from UTC moves the date filter cutoff and leaves the badge cutoff unchanged.
   - S26.12 Projects screenshots match for default, selected, empty and expanded states at both sizes and in both modes, or the difference is a recorded, approved exception.
+  - S26.13 N1-N3 pass against the recorded reference, including exact heading and category-summary text, scroll destinations and focus, visibility of Back to Filters and no extra history writes.
 Out of scope: filter features the site and the plan do not have.
 
 ## S27 — Complete Home

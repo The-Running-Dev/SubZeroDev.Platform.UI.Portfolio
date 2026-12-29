@@ -14,7 +14,10 @@ delivery.
 Two consumers prove the design. The **Portfolio fixture** is a Docusaurus host
 using the default pages, compared with a pinned reference. The **client
 fixture** is a plain React host for a fictional designer, assembled from
-blocks. Neither fixture, nor Portfolio's data adapter, is part of the package.
+blocks. Both resolve the same tarball. The client maps its own complete
+catalog, uses the generic Projects policy, and provides routes and history
+through documented inputs. It runs from an independent production install
+outside the repository. Neither fixture nor its adapter is part of the package.
 
 ## Data model
 
@@ -27,7 +30,7 @@ meaning, and every input the builder accepts today stays valid.
 | --- | --- | --- |
 | link | root-relative site paths, with query and fragment | The host supplies the final path, including any base path. The package never adds one. |
 | project card | subcategory ids, an updated instant, links for its existing tags | Host data. The updated instant drives filtering, badge, statistics and age. |
-| Projects catalog | subcategories, tag choices, date choices, hidden categories | Host data. A subcategory names its parent and has an id unique across the catalog, such as `frontend/react`. The package never parses that id. |
+| Projects catalog | subcategories, tag choices, date choices | Host data. A subcategory names its parent and has an id unique across the catalog, such as `frontend/react`. The package never parses that id. |
 | CV period | an optional display string, or a display string alone | The display string is printed exactly. Without it, current formatting applies. |
 | CV role, project, contribution | location, company site, year, links for technologies | Host data. |
 | CV sections | technology overview, contributions, career timeline, quote | New section kinds next to the existing five. |
@@ -65,12 +68,25 @@ package default; Portfolio's adapter supplies a different one.
 | --- | --- | --- |
 | search scope | search and facets intersect | search covers the whole catalog; facets are kept but not applied |
 | search matching | today's package matching | each field on its own, as today's site does |
-| disabled during search | nothing | categories, technologies, card tag buttons, Updated |
-| facet selection | each facet is separate | one selection shared by all facets |
+| disabled during search | nothing | Categories, Technologies, card tag buttons and Updated. Tags stays enabled. |
+| facet selection | each facet is separate | a new dropdown option replaces all facets. Only the active card tag button toggles off. |
 | dates | off; `updated` is not the package's key | on, with contextual defaults and the named-tag bypass |
 | explicit All | same as clean | kept as `categoryIds=` |
-| old links | none | a resolver for `filter`, supplied by the adapter |
-| URL writes | push for facets and clear, delayed replace for search | delayed replace for facets and search, immediate replace for Updated and sort |
+| old links | none | a data-derived resolver for `filter` and two reserved zero-member ids supplied by the adapter before parsing |
+| order | the host may configure an existing sort | last modified descending (`newest`), with no sort control |
+| URL writes | push for facets and clear, delayed replace for search | delayed replace for facets and search, immediate replace for Updated |
+
+During Portfolio search, changing Tags replaces the stored facet but keeps
+catalog-wide search results. Clearing search applies the new tag. Disabled
+facets display their found-of-total counts, including zero, and cause no URL
+writes. The clean and any-tag states share the Tags dropdown's All label and
+tagged count. They differ in whether untagged results are eligible.
+
+Register the two missing-facet ids before both legacy and canonical parsing.
+They represent distinct missing category and missing subcategory views and
+never enter the real choices or catalog statistics. The policy supplies the
+ids and the renderer uses the selector's outcome to choose the reference empty
+presentation.
 
 ### Derived results
 
@@ -78,7 +94,8 @@ Results are never stored. They derive from catalog, query, policy and clock:
 ordered projects, visible and total counts, choices with counts and selected
 state, active-filter summary, displayed date range, effective date range,
 disabled controls, and catalog statistics. Statistics always describe the full
-catalog: total, recently updated, technologies and average age.
+catalog: total, recently updated, technologies (subcategory buckets) and
+average age.
 
 The displayed and effective date ranges are separate values because they
 differ: a search shows All Time, and named tags on their own show the chosen
@@ -86,18 +103,16 @@ range while ignoring its cutoff.
 
 ### Clock
 
-A clock is one instant plus one named time zone, supplied by the host. Four
-rules read it independently:
+A clock is one instant plus one named time zone, supplied by the host.
+Five rules read it independently:
 
 | Rule | Cutoff |
 | --- | --- |
 | date filter | calendar months or years back, at midnight in the zone, inclusive |
 | recent badge | less than 180 days old |
 | recently updated count | six calendar months back at the same time of day, inclusive |
+| average age | mean elapsed age in 365-day years, rounded to the nearest integer, ignoring undated records. Zero with no dated records. |
 | age label | whole elapsed days, then weeks, months and years |
-
-They look like one rule and are not. Merging them would change what today's
-site shows at the boundaries.
 
 ### Location and pending write
 
@@ -110,7 +125,10 @@ created and carries the whole query, not a difference.
 The reference manifest, frozen data snapshot, expected results and gate record
 are tracked repository files owned by the fixture harness. They are inputs to
 tests and are never shipped. A refresh creates a new identity rather than
-editing an old record.
+editing an old record. Capture exact legacy rendering and the reference write
+trace separately from the independently specified canonical behavior. The
+gate record ties both hosts to one tarball and includes the public import-graph
+evidence and expected and actual values for each mandatory check.
 
 ### Standing builder: site configuration, sources and artifacts
 
@@ -337,7 +355,11 @@ neither imports the builder, browser or Data.Json entries.
 
 The host owns routes, base path, history integration, theme state, header,
 footer, mobile navigation and data mapping. Masthead is a host dependency and
-does not appear in the package graph.
+does not appear in the package graph. Inspect installed page, block, browser
+and stylesheet graphs, including lazy imports and CSS assets. The browser
+entry retains its supported integrations. Each graph must be independent of
+either fixture and their private data, routes, aliases and theme. Existing
+builder provenance remains compatibility metadata outside the React graph.
 
 ### Standing builder
 
@@ -426,7 +448,8 @@ configuration or implement competing build semantics.
 2. The controller cancels any pending write before anything else.
 3. The engine parses the URL: canonical keys first, then old keys only for a
    dimension that has no canonical key. Unknown category, subcategory, sort
-   and date ids are dropped. Unknown tags are kept and may match nothing.
+   and date ids are dropped. The registered reserved ids are valid canonical
+   values. Unknown tags are kept and may match nothing.
 4. The controller publishes the query. Arrival never writes, even when the URL
    uses an old form.
 
@@ -439,7 +462,11 @@ client tree matches the server's.
 A template validates its model, asks the engine for results where it needs
 them, and composes blocks. A section that is absent from the model produces no
 markup and no navigation entry. A client page skips templates and places
-blocks in its own layout with the same props.
+blocks in its own layout with the same props. Projects has separate heading,
+statistics, results and card blocks. Portfolio supplies the category-summary
+subtitle and the callbacks for showing results after an effective dropdown or
+Updated change and returning to filters. The host owns the scroll targets and
+focus. Both callbacks leave history writes to the filter controller.
 
 ### Standing builder
 

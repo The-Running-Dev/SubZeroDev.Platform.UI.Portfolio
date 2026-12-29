@@ -156,8 +156,12 @@ does not thereby acquire later slices' declarations, integrations, or behavior.
   lazy imports and CSS assets, reaches no builder, browser, Data.Json,
   Docusaurus, Masthead or fixture module, and contains no Portfolio data,
   route name, alias or theme. Builder provenance stays outside that graph. The
-  packed archive contains no fixture or adapter. Import-graph and archive
-  tests enforce this. Maintained by the package entries.
+  packed archive contains no fixture or adapter. Trace the installed
+  "./browser" entry, including lazy imports and assets, separately. Its
+  supported browser behavior remains available and its graph must be free of
+  Docusaurus, Masthead, fixtures, and Portfolio data, routes, aliases and theme.
+  The client imports only documented package entry points. Import-graph and
+  archive tests enforce this. Maintained by the package entries.
 - **P37** One link rule decides which destinations are clickable. Validators,
   blocks and templates all use it, and an unsafe destination never reaches an
   href or a link renderer. Maintained by the link rule.
@@ -180,9 +184,9 @@ does not thereby acquire later slices' declarations, integrations, or behavior.
 - **P44** For every query the engine can produce, parsing the URL it writes
   gives the same selection, displayed and effective date range, and results.
   Maintained by the filter engine.
-- **P45** The date filter, recent badge, recently updated count and age label are
-  four separate rules reading one supplied clock. Maintained by the filter
-  engine.
+- **P45** The date filter, recent badge, recently updated count, average age
+  and individual age label are separate rules reading one supplied clock.
+  Maintained by the filter engine.
 - **P46** Catalog statistics always describe the full catalog, whatever the
   query. Maintained by the filter engine.
 - **P47** Every version-one model valid before this work stays valid, and the
@@ -1329,8 +1333,6 @@ readonly tagChoices?: readonly { readonly id: string; readonly label: string }[]
 readonly dateChoices?: readonly {
   readonly id: ProjectsDateRangeV1; readonly label: string;
 }[];
-// ProjectsViewModelV1.categories[] adds
-readonly hidden?: boolean;
 
 // ProjectsQueryV1 adds
 readonly allCategories?: boolean;
@@ -1403,15 +1405,15 @@ export interface CVCareerPeriodV1 {
 - In a Projects model, a project's subcategories must be declared there. The
   Home model has no subcategory catalog, so recent projects are not checked.
 - `tagChoices` gives display labels. A tag without one displays as itself.
-- A `hidden` category is a valid query value and never appears as a choice.
 - `updatedAt` is an ISO date, read as midnight UTC, or an ISO instant with
   offset.
 - A period's `display` is rendered exactly as given. Without it, the current
   formatting applies.
 - A section is listed in section navigation when the model has `navigation`,
   the section has a `navigationLabel`, and the section renders.
-- `title-desc` joins `newest` and `title` as a recognized sort id. It reverses
-  the ordinal title order and keeps input order for ties.
+- Sort ids remain `newest` and `title`. Portfolio defaults to `newest`,
+  descending by last-modified date, and exposes no sort control. The public
+  parser still accepts the existing sort ids in manually authored URLs.
 
 ### Filter engine
 
@@ -1439,6 +1441,8 @@ export interface ProjectsPolicyV1 {
   readonly legacy?: {
     readonly keys: readonly string[];
     readonly resolve: ProjectsLegacyResolver;
+    readonly missingCategoryId?: string;
+    readonly missingSubcategoryId?: string;
   };
   readonly writes: {
     readonly facet: ProjectsWriteV1;
@@ -1490,6 +1494,7 @@ export interface ProjectsResultsV1 {
   readonly subcategories: readonly (ProjectsChoiceV1 & { readonly categoryId: string })[];
   readonly tags: readonly (ProjectsChoiceV1 & { readonly frequency: "popular" | "common" | "rare" })[];
   readonly tagged: { readonly count: number; readonly selected: boolean };
+  readonly unmatchedFacet?: "category" | "subcategory";
   readonly activeFilters: readonly {
     readonly facet: ProjectsFacetV1; readonly id: string; readonly label: string;
   }[];
@@ -1538,6 +1543,13 @@ under a policy with no dates and `any-text` intersecting search.
 independent selection, no explicit All, no dates, no old keys. Facet and clear
 push immediately; search replaces after 200 ms; sort replaces immediately.
 
+**Portfolio policy.** The clean and explicit category All default is Most
+Recent. Narrowed views and catalog-wide search use All Time by default.
+Effective facet and search actions replace after 200 ms. Updated replaces
+immediately. A date change before a pending facet write commits both changes
+in one immediate replacement. The client omits Updated and treats its key as
+unowned. Portfolio omits Clear All.
+
 **Matching.** Values within a facet match any; active facets intersect.
 `any-text` is today's `filterProjects` matching, including its trimming.
 `per-field` is a case-insensitive, untrimmed substring of the title, the
@@ -1548,14 +1560,25 @@ results and keeps them in the query.
 
 - `independent`: choosing a value replaces that facet's values and keeps the
   other facets. Choosing a facet's only value clears that facet.
-- `exclusive`: choosing any value replaces every facet. Choosing the only
-  active value returns to the clean selection, as does clearing a facet.
+- `exclusive`: choosing a different dropdown value replaces every facet.
+  Selecting the current dropdown value is a no-op. Pressing the only active
+  card tag again, or clearing a facet, returns to the clean selection. The
+  first effective facet action replaces any combined incoming selections.
+- In Portfolio, choosing All in Categories or Technologies follows explicit
+  category All behavior. Choosing All in Tags from a named tag selects any
+  tagged project. The clean and any-tag views both show `All (N)` in Tags,
+  with `N` the number of tagged projects. The state and eligible IDs distinguish
+  the two modes.
 - A search or facet change drops `updated`. A search, date or sort change keeps
   facets.
 - `clear-all` clears search, facets and `updated`. It keeps the sort choice,
   which orders results and does not filter them.
-- An action on a control that search disables returns the same query. The Tags
-  control has no disabled state; card tag buttons do.
+- Portfolio search disables Categories, Technologies, Updated and card tag
+  buttons. A disabled action returns the same query and causes zero writes.
+  Categories and Technologies show `(found of total)` counts, including zero.
+  The Tags dropdown stays enabled. Choosing a different tag changes the stored
+  facet and clears other facets while results remain catalog-wide. Clearing
+  search applies the newly chosen tag.
 - An unknown category, subcategory, sort or date id returns the same query.
 
 **URL keys.** Owned keys are `search`, `categoryIds`, `subcategoryIds`, `tags`,
@@ -1571,10 +1594,34 @@ keys. Everything else is unowned, including `updated` when dates are off.
   to an old key.
 - `categoryIds=` with no value means explicit All when the policy keeps it.
 - Unknown categories, subcategories, sorts and dates are dropped. Unknown
-  nonempty tags are kept.
+  nonempty tags are kept. A policy's registered zero-member ids are valid in
+  their respective dimensions on legacy resolution and canonical parsing.
+  They are distinct from real catalog ids, absent from selectable choices,
+  active-filter labels and statistics, and cannot be members of any project.
+  An id collision with a real choice is a policy error.
+- The Portfolio adapter registers `__portfolio_missing_category__` and
+  `__portfolio_missing_subcategory__` on every startup before parsing any URL.
+  Its resolver maps a missing category, including a child link with an
+  unknown parent, to the category id. A known parent with an unknown child
+  maps to the subcategory id alone. The ids survive canonical reload without a
+  `filter` token. A reserved id matches no record. If it is the only effective
+  value in its facet, the selector reports `unmatchedFacet`. Portfolio uses
+  `No Projects Found` without a grid for the category case and `Projects: 0`
+  above an empty grid for the subcategory case. Catalog-wide search ignores
+  the stored reserved selection along with other facets. Where both reserved
+  ids are the only effective values in their respective facets, the category
+  presentation takes precedence.
 - A write lists unowned pairs first, in their original order, then owned keys
-  in the order above. It omits every value equal to its default, and `updated`
-  when it equals the default for the resulting context.
+  in the order above. It omits old keys and values equal to their defaults.
+  Omit `updated` only when it equals the default for the resulting context.
+
+**Legacy resolution.** Portfolio maps a missing `filter` or `most-recent` to
+clean, `all` to explicit category All, category tokens to their catalog ids,
+child tokens to the child id alone, and `all-tags` to `tagged=true`. Match
+names case-insensitively and use the captured reference tag-slug normalization.
+Return every matching tag for a named tag token, including collisions, based
+on the supplied catalog. An unmatched named tag still yields zero results.
+Confirm the meaning of `all-dates` if reachable before treating it as an alias.
 
 **Dates.** With dates on:
 
@@ -1599,7 +1646,8 @@ range does. Month subtraction overflows forward as JavaScript dates do.
 old. `recentlyUpdated` counts dates on or after six calendar months before the
 clock's exact time in its zone. `averageAgeYears` is the rounded mean of dated
 projects' ages in 365-day years, and 0 when none is dated. `technologies` is the
-number of subcategories. Age labels are `Today`, `1 day ago`, `N days ago` below
+number of catalog subcategory buckets, independent of the number of distinct
+tags. These statistics ignore the current filtered result set. Age labels are `Today`, `1 day ago`, `N days ago` below
 7 days, then weeks below 30 days, months of 30 days below 365 days, and years,
 each rounded down. Both clock-based statistics are absent without a clock.
 
@@ -1663,6 +1711,21 @@ readonly labels?: Partial<ProjectsLabelsV1>;
 readonly collapsedTagCount?: number;
 readonly showClearAll?: boolean;
 readonly showSort?: boolean;
+readonly resultsNavigation?: ProjectsResultsNavigationV1;
+~~~
+
+The host owns scrolling and focus through optional callbacks. After an effective
+dropdown or Updated change, the Portfolio integration requests scrolling to
+results. Back to Filters requests scrolling to the filters section. Use the
+reference's visibility and focus behavior. These callbacks do not write history.
+Other hosts may omit them.
+
+~~~ts
+export interface ProjectsResultsNavigationV1 {
+  readonly backToFiltersLabel: string;
+  readonly onShowResults: () => void;
+  readonly onBackToFilters: () => void;
+}
 ~~~
 
 Without `onAction`, `Projects` renders as it does today. With it, the page is
@@ -1724,12 +1787,18 @@ export function FilterBar(props: BlockProps & {
   readonly sort?: { readonly value: string; readonly choices: ProjectsViewModelV1["sortChoices"] };
   readonly labels?: Partial<ProjectsLabelsV1>;
 }): ReactElement;
+export function ProjectHeader(props: BlockProps & {
+  readonly title: string;
+  readonly subtitle?: string;
+}): ReactElement;
 export function ProjectStats(props: BlockProps & {
   readonly items: PortfolioViewModelV1["statistics"];
 }): ReactElement;
 export function ResultsHeader(props: BlockProps & {
   readonly visibleCount: number; readonly totalCount: number;
   readonly search?: string; readonly labels?: Partial<ProjectsLabelsV1>;
+  readonly unmatchedFacet?: ProjectsResultsV1["unmatchedFacet"];
+  readonly backToFilters?: { readonly label: string; readonly onClick: () => void };
 }): ReactElement;
 export function ProjectCard(props: BlockProps & {
   readonly project: ProjectCardViewModelV1;
@@ -1814,10 +1883,22 @@ export interface ExpectedCaseV1 {
     readonly visibleCount: number;
     readonly totalCount: number;
     readonly choiceCounts: Readonly<Record<string, number>>;
+    readonly choiceFoundCounts?: Readonly<Record<string, number>>;
     readonly displayed: Readonly<Record<string, string>>;
     readonly effective: Readonly<Record<string, string>>;
     readonly disabledControls: readonly string[];
     readonly emptyState: boolean;
+    readonly resultsText: string;
+    readonly gridVisible: boolean;
+    readonly pageHeading?: string;
+    readonly categorySummary?: string;
+    readonly backToFiltersVisible?: boolean;
+    readonly historyLength?: number;
+    readonly documentToken?: string;
+    readonly integrationMountToken?: string;
+    readonly pendingWriteAtMs?: number;
+    readonly visibleSection?: string;
+    readonly focusedElement?: string;
     readonly url: string;
     readonly writes: readonly { readonly method: "push" | "replace"; readonly atMs: number }[];
   }[];
@@ -1827,12 +1908,21 @@ export interface GateRecordV1 {
   readonly referenceId: string;
   readonly snapshotIds: readonly string[];
   readonly tarballDigest: string;
+  readonly importGraphEvidence: readonly string[];
   readonly items: readonly {
     readonly id: string; readonly expected: string; readonly actual: string;
     readonly result: "pass" | "fail" | "skipped" | "inconclusive";
   }[];
 }
 ~~~
+
+Capture legacy URLs, controls, effective state, exact visible text and grid
+visibility against the pinned reference. Legacy search and date actions leave
+the reference URL unchanged. Canonical fixtures use the independent expected
+URLs and write traces below: incoming loads and traversal write nothing, while
+effective actions write canonical state according to the policy. Start from the
+original legacy URL in a fresh session to check reference defaults separately
+from a reload of the committed canonical URL.
 
 A missing checkpoint or any mismatch fails its case. In a gate record, anything
 other than `pass` fails the gate.
@@ -1856,8 +1946,9 @@ is `2025-08-15T12:00:00Z`, `UTC`, `en-US`.
 - **L3** Card tag buttons: select in place from a category, toggle off, and the
   disabled button during search with zero writes.
 - **L4** Single selection and search: replace and toggle selections; search for
-  a project outside the category and outside the tag; clear each search;
-  include a zero-result query.
+  a project outside the category and outside the tag; change Tags while search
+  is active and clear search to verify the new selection. Record disabled
+  controls and found-of-total labels, including a zero-result query.
 - **L5** Dates: missing filter, `all`, a category, a subcategory, a named tag and
   `all-tags`, each with a non-default range, a facet change, a search started
   and cleared, and a new date. Include no eligible recent project.
@@ -1866,16 +1957,19 @@ is `2025-08-15T12:00:00Z`, `UTC`, `en-US`.
 
 ### Portfolio URL cases
 
-Catalog, in ascending title order, all within Most Recent: `canvas`
-(Frontend/React; ui), `charts` (Frontend/Vue; data), `plain` (Backend/Tools;
-untagged), `portal` (Backend/API; data, ui). Total is four. Ascending title is
-the default sort and `title-desc` is the second choice.
+Catalog in descending last-modified order, all within Most Recent in 2025:
+`canvas` (Z Canvas, Frontend/React, ui, July 20), `charts` (M Charts,
+Frontend/Vue, data, July 15), `plain` (B Plain, Backend/Tools, untagged,
+July 10), `portal` (A Portal, Backend/API, data and ui, July 5). Assert the
+listed order, visible count, and total of four. Use dates as the default sort.
+Query pairs shown below name decoded values. The serializer's owned-key order
+and preservation of unowned pairs apply independently.
 
 | Case | Start or action | Expected |
 | --- | --- | --- |
 | U1 | `filter=Frontend-React`; and `filter=category-frontend` | `[canvas]`, React active; and `[canvas, charts]`, Frontend active |
-| U2 | `filter=all-tags`, then descending title | `[canvas, charts, portal]`, any tagged active; then `[portal, charts, canvas]` with one replace to `tagged=true&sort=title-desc`, restored by reload |
-| U3 | `filter=unlisted`, then descending title | `[]`, empty state, no choice selected; then one replace holding the hidden category id and `sort=title-desc`; reload stays empty |
+| U2 | `filter=all-tags`, then Updated → Most Recent | All Time, `[canvas, charts, portal]`, any tagged active, Tags shows `All (3)`. The clean view also shows `All (3)` and includes `plain`. One immediate replace to `tagged=true&updated=most-recent` with no `filter`. Reload restores Most Recent, any tagged and the same ordered IDs. |
+| U3 | Each of `filter=unlisted` and `filter=Unlisted-React`, then Updated → Most Recent | All Time, `[]`, `No Projects Found`, no grid and no reserved id offered as a choice. One immediate replace to `categoryIds=__portfolio_missing_category__&updated=most-recent` with no `filter`. Direct canonical load and reload restore Most Recent and the same empty presentation with zero writes. |
 | U4 | `filter=tag-ui&tags=data` | `[charts, portal]`, Data only |
 | U5 | `filter=tag-ui&categoryIds=frontend` | `[canvas]`, Frontend and UI |
 | U6 | `filter=Frontend-React&categoryIds=backend` | `[plain, portal]`, Backend only |
@@ -1887,6 +1981,8 @@ the default sort and `title-desc` is the second choice.
 | U12 | `tags=ui&tags=data`, then Data | `[canvas, charts, portal]`, both summarized; then `[charts, portal]`, Data only, one replace after the delay, restored by reload |
 | U13 | `categoryIds=frontend&tags=ui`, then Data | `[canvas]`, both summarized; then `[charts, portal]`, Data only, one replace with no category |
 | U14 | a second catalog with a new multiword tag on one project, opened by its `tag-…` link; then the tag removed | that project alone on load and reload; then no projects; same package and adapter code |
+| U15 | `filter=Frontend-Unlisted`, then Updated → Most Recent | All Time, `[]`, `Projects: 0` above an empty grid and no reserved id offered as a choice. One immediate replace to `subcategoryIds=__portfolio_missing_subcategory__&updated=most-recent` with no `filter`. Direct canonical load and reload restore Most Recent and the same empty presentation with zero writes. |
+| U16 | clean, then manually load `sort=title` and `sort=invalid` separately | Default `[canvas, charts, plain, portal]`. Title gives `[portal, plain, charts, canvas]`. Invalid gives the default order. No sort control and zero writes for any load or reload. |
 
 ### Portfolio date cases
 
@@ -1901,7 +1997,7 @@ Two Frontend projects in title order: `current` (2025-07-01) and `older`
 | D4 | Frontend active, choose Most Recent | writes `updated=most-recent`; reload gives `[current]` |
 | D5 | load Frontend, `search=older`, `updated=most-recent`; then clear search | `[older]`, All Time shown, Updated disabled, zero writes; then one delayed replace without `search` and `updated`, `[current, older]`, Updated enabled |
 
-### Date boundaries
+### Date and catalog-statistics boundaries
 
 Each row uses its own catalog and is checked in All Time where a filter could
 hide the result.
@@ -1913,6 +2009,8 @@ hide the result.
 | B3 | Recently updated: the same offsets around `2025-02-15T12:00:00Z` | 0, 1, 1; total 2, unchanged by a search that hides one |
 | B4 | Age: `6 days 23:59:59` and `7 days` | `6 days ago`, `1 week ago` |
 | B5 | an undated record and an older record; no eligible recent record | ranges containing the undated record, and the fallback control and ids, as recorded |
+| B6 | four projects sharing one tag, in three nonempty subcategories under two parents | Total = 4 and Technologies = 3. Search to one result and require the same figures. |
+| B7 | projects aged 182 and 183 days plus one undated | Average Age = `1y` at exactly 182.5 days, including after a search shows only the younger dated project. Move the older date 1 ms closer to the clock and expect `0y`. With all dates missing expect `0y`. |
 
 ### Client cases
 
@@ -1946,21 +2044,38 @@ mounted controller, one recorder and one clock, proved by tokens.
 | --- | --- | --- | --- |
 | H1 | Portfolio | A is `/projects?filter=Frontend-React&campaign=cv&campaign=demo#results`; B is the same with `categoryIds=frontend`. From B choose Data. | zero writes at 199 ms, one replace at 200 ms, `tags=data`, both campaigns in order, same fragment and length, `[charts, portal]` |
 | H2 | Portfolio | after H1, search `plain` and wait | one replace, `tags=data&search=plain`, `[plain]`, restored by reload |
-| H3 | Portfolio | after H1, search `plain`, go Back before the write, pass its deadline, go Forward | A exactly as it was with `[canvas]`; then the Data URL with `[charts, portal]`; zero writes |
+| H3 | Portfolio | after H1 in a fresh run, search `plain`, prove a write is pending, go Back before the write, flush beyond its deadline, go Forward | exact A URL, `[canvas]` and 1 of 4. Exact committed Data B URL, `[charts, portal]` and 2 of 4. Zero port and browser writes on both traversals and after the flush. |
 | H4 | Portfolio | choose a facet, then a date before the delay ends | one replace holding both; nothing at the old deadline |
 | H5 | client | A is `/client-demo/work?tags=branding&campaign=cv&campaign=demo#results`. Choose Editorial. | one push, `tags=editorial`, same campaigns and fragment |
 | H6 | client | after H5, search `book` and wait | one replace, `search=book`, `[journal]`, same length |
-| H7 | client | after H5, search `book`, go Back before the write, pass its deadline, go Forward | A with `[atlas, exhibit]`; then B with `[journal, exhibit]`; zero writes |
+| H7 | client | after H5 in a fresh run, search `book`, prove a write is pending, go Back before the write, flush beyond its deadline, go Forward | exact Branding A URL, `[atlas, exhibit]` and 2 of 3. Exact Editorial B URL, `[journal, exhibit]` and 2 of 3. Zero port and browser writes on both traversals and after the flush. |
 | H8 | client | after H5, clear all twice | one push with no tag or search, all three; then nothing |
 
 ### Gate cases
 
 | Case | Catalog | Slice 2 must show |
 | --- | --- | --- |
-| G1 | Frontend/React `fe-react`, Tooling/React `tools-react`, both recent | `filter=Frontend-React` gives `[fe-react]`, 1 of 2. A sort change makes one replace with `subcategoryIds=frontend/react`, the sort, and no `filter`; reload keeps it. Loading `tooling/react` alone gives `[tools-react]`. |
-| G2 | A Recent `recent` (2025-07-01) tagged `CI CD`, Z Older `older` (2024-12-01) tagged `CI-CD` | `filter=tag-ci-cd&updated=most-recent` shows Most Recent and `[recent, older]`. Descending title makes one replace with both tags, `updated` and the sort; reload gives `[older, recent]`. `tagged=true` with Most Recent gives `[recent]`. |
-| G3 | the four-project catalog | from Frontend, the Data button on `charts` selects Data in place, `[charts, portal]`, one delayed replace and no new entry; direct load and reload agree; toggling off gives one replace and all four; with search `charts` the button is visible, disabled and writes nothing |
-| G4 | H1-H3 and H5-H7 | both hosts pass, with evidence that the search write was pending before Back |
+| G1 | Frontend/React `fe-react`, Tooling/React `tools-react`, both recent | Load `filter=Frontend-React` with All Time shown, Frontend/React selected, and `[fe-react]`, 1 of 2. Choose Updated → Most Recent. Exactly one immediate replace holds decoded `subcategoryIds=frontend/react` and `updated=most-recent`, with no `filter` or category key. Reload keeps the child, date and IDs with zero writes. Direct-load the encoded `tooling/react` child without a category key and require `[tools-react]`, 1 of 2, and zero writes. |
+| G2 | `recent` (2025-07-01) tagged `CI CD`, `older` (2024-12-01) tagged `CI-CD` | Load `filter=tag-ci-cd` with All Time and `[recent, older]` in last-modified order. Choose Updated → Most Recent. Exactly one immediate replace holds both decoded `tags` values as repeated keys and `updated=most-recent`, with no `filter`. Most Recent stays displayed, effective All Time gives `[recent, older]`, 2 of 2, after the action and reload, with zero reload writes. Direct-load `tagged=true&updated=most-recent` and require `[recent]`, 1 of 2, with zero writes. |
+| G3 | the four-project catalog | With Frontend active, press the Data button on `charts`. Same document, Data alone, `[charts, portal]`, 2 of 4, one replace to `tags=data` at 200 ms and no new entry. Direct load and reload agree with zero writes. Press the active button again. One delayed replace restores clean selection and all four. With search `charts` active, the Data button is visible and disabled, with zero writes or changes. Also pass G3 search below. |
+| G4 | H1-H3 and H5-H7 | Pass the positive delayed write and the Back/timer-flush/Forward run in both hosts. Separate harness setup from filter writes. Prove the write was pending before Back, and keep the same document, mounted integration, recorder and clock. A reset, remount, missing timer evidence, or surviving stale write fails. |
+
+**G3 search.** Start with Frontend, search `plain`, and wait for one delayed
+replace. Require `[plain]`, 1 of 4, with Frontend `(0 of 2)`, Backend
+`(1 of 2)`, React `(0 of 1)` and Tools `(1 of 1)`, confirmed against the
+reference in S22. Categories, Technologies, Updated and card tags are disabled
+and cause zero writes. Tags stays enabled. Choose Data in Tags. Require one
+replace at 200 ms containing both `tags=data` and `search=plain`, Data alone
+stored and shown, and `[plain]` unchanged. Clear search. Require one replace
+at 200 ms to `tags=data`, `[charts, portal]`, and the controls enabled again.
+
+### Projects heading and results navigation
+
+| Case | Action | Pass criteria |
+| --- | --- | --- |
+| N1 | Load the four-project catalog in the default view and with Frontend selected | Top heading and category-summary subtitle match the exact reference strings for both views. Capture the results heading and grid separately. |
+| N2 | From the filters in a scrollable viewport, make effective changes with each dropdown and Updated | Results section becomes visible in the same document, with the recorded reference focus and no history calls beyond the filter action's expected write. Re-selecting the current dropdown option causes no new write or scroll. |
+| N3 | Use Back to Filters from a nonempty result and compare both unmatched views in U3 and U15 | Match the captured control visibility in each state. Where the reference shows it, pointer and keyboard activation make the filters section visible, with reference focus, the same document and zero writes. |
 
 ## Error semantics
 
@@ -1995,7 +2110,7 @@ Issue codes added by the composable UI, all reported through
 | "view.unknown_tag" | a tag link's label is not in the list it belongs to |
 | "view.duplicate_tag_link" | two links name the same label |
 | "view.unknown_date_choice" | a date choice id is not a known range |
-| "view.invalid_policy" | a policy names an unknown id, or enables dates without a clock |
+| "view.invalid_policy" | a policy names an unknown id, its reserved ids are not distinct from real choices or each other, or it enables dates without a clock |
 
 Blocks throw nothing. They are typed, and an unsafe link renders as text.
 
