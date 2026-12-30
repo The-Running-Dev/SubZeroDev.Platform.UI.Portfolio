@@ -125,10 +125,11 @@ created and carries the whole query, not a difference.
 The reference manifest, frozen data snapshot, expected results and gate record
 are tracked repository files owned by the fixture harness. They are inputs to
 tests and are never shipped. A refresh creates a new identity rather than
-editing an old record. Capture exact legacy rendering and the reference write
-trace separately from the independently specified canonical behavior. The
-gate record ties both hosts to one tarball and includes the public import-graph
-evidence and expected and actual values for each mandatory check.
+editing an old record. The [contract's evidence rules](20-contract.md#evidence-records)
+govern comparison with the reference and independent canonical expectations.
+The gate record ties both package consumers to one tarball and includes
+observed input checksums from the reference and Portfolio runs, public
+import-graph evidence, and expected and actual values for each mandatory check.
 
 ### Standing builder: site configuration, sources and artifacts
 
@@ -589,7 +590,7 @@ The builder's composite action and Pages workflow ship as they do today.
 | missing optional content | field or section absent | no markup, no empty space, no navigation entry | none |
 | stylesheet not loaded | detected by fixture checks only | semantic HTML remains usable, unstyled | none |
 | reference capture | deployed image or its provenance cannot be recovered | the documented pinned fallback is used and the result is labelled *pinned reference parity* | the gap is recorded |
-| snapshot | a fixture reads live data | the run fails on checksum | none |
+| snapshot | a reference or Portfolio run has a missing or different input checksum, or reads live data | the case fails and identifies the host and input | none |
 
 Only one retry exists in this area, and it is a person acting again. An
 automatic retry could write to a history entry the person has already left.

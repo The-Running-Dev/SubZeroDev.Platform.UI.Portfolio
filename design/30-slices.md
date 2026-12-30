@@ -467,14 +467,14 @@ Blocked by: the owner's authorization to start plan slices 1 and 2
 Acceptance:
   - S22.1 Start with the serving container at `portfolio.subzerodev.com`. Record the revision at `/__health.json`, producing workflow run and attempt, deployed image digest, resolved build image digest, template commit and effective overlay digest. If the deployed image or provenance cannot be recovered, record gaps, mark deployed-site parity unverified, and use a reproducible container reference with its own pinned revision, template commit, overlay digest and image digests. Label that result `pinned reference parity`. Fail if neither reference is reproducible.
   - S22.2 A snapshot record holds the source URL, checksum and capture time of `projects.json`, `portfolioData.json` and `cvData.json`.
-  - S22.3 The pinned reference runs from a fresh browser context against the snapshot, and the checksum of each input it used equals the record.
-  - S22.4 A run in which any input comes from live data fails and names that input.
+  - S22.3 Run the pinned reference from a fresh browser context with caches cleared or disabled. Each consumed public or synthetic input passes only if its observed checksum matches the named snapshot entry. Record the host, case, run, input name, snapshot ID and observed checksum.
+  - S22.4 Missing checksum evidence, a stale response or a fallthrough to live data fails the case and names the host and input. Apply this rule to both hosts once the Portfolio fixture is available.
   - S22.5 Screenshots exist for Home, CV and Projects at 1440×900 and 390×844, light and dark, each naming the manifest and snapshot. They cover the default and open mobile header, CV side dates and section navigation, Projects default, selected, empty and expanded states, and Home category and technology cards.
   - S22.6 The cause of the reported timeout in test `S18.5` is recorded with evidence, or recorded as not reproduced with the number of runs.
-  - S22.7 Capture L1-L6 at every checkpoint from the reference. Record ordered ids, visible and total counts, displayed and effective state, disabled controls, exact heading or empty-state text, grid visibility, URL and writes. Record the real link destinations and same-document legacy history separately from harness setup.
+  - S22.7 Capture L1-L6 at every checkpoint from the reference. Record ordered ids, visible and total counts, displayed and effective state, disabled controls, exact heading or empty-state text, grid visibility, URL, history length and writes. Record the real link destinations and same-document legacy history separately from harness setup.
   - S22.8 Capture B1-B7, N1-N3 and the reference halves of G1-G4. Use the same identified synthetic input bytes as the package fixture. For G1, capture both child links and the Frontend Updated change. For G2, confirm both tags remain under Most Recent. For G3, capture the in-place action, the resulting legacy URL on load and reload, toggle-off, and the search-time controls and tag change. For G4, record the reference writes and restoration in the same document. Confirm the two unmatched empty presentations and the shared Tags All label.
-  - S22.9 Save independent canonical expectations for U1-U16, D1-D5, C1-C12, H1-H8 and the canonical halves of G1-G4 before running package code. Record both hosts' expected history URLs and timer deadlines. Record supported runtimes.
-  - S22.10 Every difference between a captured value and an expectation in the contract is listed with the resulting change to the expectation. An unresolved difference fails this slice.
+  - S22.9 Save independent canonical expectations for U1-U16, D1-D5, C1-C14, H1-H8 and the canonical halves of G1-G4 before running package code. Record both hosts' expected history URLs and timer deadlines. Record supported runtimes.
+  - S22.10 Pass when each checkpoint names its comparison under [Evidence records](20-contract.md#evidence-records), and all mismatches with provisional legacy expectations are resolved and documented. Score reference URL and history observations as evidence for the legacy behavior carried over. Record the intentional differences for canonical search, Updated, initial load, reload and traversal in the independent expectations. A missing comparison or unresolved legacy mismatch fails this slice. A specified canonical difference requires its own fixture assertion.
   - S22.11 Removing one checkpoint, or changing one id, makes the comparison fail and name the case.
 Out of scope: package source changes, and approving visual exceptions.
 
@@ -493,7 +493,7 @@ Acceptance:
   - S23.4 The Portfolio CV page and a client Home page render `RoleTimeline` from the same module, the client under its own heading and with only the package stylesheet loaded.
   - S23.5 A role tag with a root-relative link is an anchor with that exact href through both renderers, and a tag without one is text.
   - S23.6 `/work?tags=a%2Cb#top` passes page validation. `//example.test`, `/\example.test`, and paths with a literal tab or newline fail with `view.invalid_link`, and passed straight to a block they render as text.
-  - S23.7 The nested client page loads and reloads directly in the production install with its script and stylesheet. Click its linked role tag and compare the selected tag and ordered ids with direct load and reload. Pass C12 by changing only host-owned routes, link inputs and data against the same archive.
+  - S23.7 C12-C14 pass in the isolated production install. The Home and About fixtures may use thin shells for the link checks. Require the exact Branding href and destination, selected tag, ordered IDs and counts, assets and zero filter writes on each C13 arrival. Fail if either origin, direct load, reload, the external link or the fragment is skipped. Change only host-owned routes, link inputs and data for the C12 rerun against the same archive.
   - S23.8 Every existing package test input still validates, and the builder fixture satisfies P47.
   - S23.9 Direct-load and reload the incoming portions of U1-U3, U11-U16 with the listed ids, counts, selections and zero writes. U14 proves that legacy tag aliases are derived from supplied data.
   - S23.10 C1, C2, C4, C6, C8-C10 and C12 pass in the isolated client with generic filtering. Assert the exact visible count from each expected id list.
@@ -508,9 +508,10 @@ Acceptance:
   - S23.19 When the host's write throws, the selection stays, `location.port_failed` is reported once, and the next action writes the whole query.
   - S23.20 `createProjectsUrlController` passes its existing tests unchanged.
   - S23.21 All four gate checks pass against the same recorded tarball. G1 and G2 require an actual Updated action. G3 includes the search-time Tags action and disabled-control checks. G4 requires both hosts to prove successful delayed writing and cancellation across Back and Forward.
-  - S23.22 A gate record lists reference id, snapshot ids, tarball checksum, import-graph evidence, and expected and actual values for every item. A skipped, inconclusive or missing item makes the gate fail.
+  - S23.22 A gate record lists reference id, snapshot ids and input checksum evidence from the reference and Portfolio fixture, tarball checksum, import-graph evidence, and expected and actual values for every item. A skipped, inconclusive or missing item makes the gate fail.
   - S23.23 The report states what the proof establishes, what remains, and every contract change the two sites needed.
   - S23.24 No work on S24 or later exists in the repository.
+  - S23.25 For every Portfolio checkpoint that uses a public or synthetic reference dataset, prove the fixture consumed the same recorded inputs as the reference under S22.3-S22.4. Capture checksums from actual responses in fresh browser contexts. Any mismatch or missing observation fails the gate before scoring parity for that case.
 Out of scope: finished styling, remaining blocks and controls, full Projects
 matrices, final stats, heading and scroll parity, and starting S24. Thin
 fixture pages and controls are sufficient for S23's specified observations.
@@ -560,12 +561,12 @@ Acceptance:
   - S26.5 A collapsed card shows three tags; View more shows all and exposes its state; a card stays open when filtering moves it.
   - S26.6 The statistics show total, recently updated, technologies and average age, and a search does not change them.
   - S26.7 Clear All appears in the client and not in Portfolio. A control holding several values shows the neutral label and the summary lists each value.
-  - S26.8 L1-L6 match the recorded reference values.
-  - S26.9 U1-U16, D1-D5, C1-C12 and H1-H8 pass in a separate run against independent canonical expectations. G1-G4 continue to pass.
+  - S26.8 L1-L6 pass under the comparison rules in [Evidence records](20-contract.md#evidence-records). Require the recorded legacy-visible behavior and the carried-over history behavior to match. Verify the reference and Portfolio fixture used the recorded inputs under S23.25 before scoring parity.
+  - S26.9 U1-U16, D1-D5, C1-C14 and H1-H8 pass in a separate run against independent canonical expectations, including when a required canonical write differs from the reference. G1-G4 continue to pass.
   - S26.10 B1-B7 pass, checking range, badge, all four catalog statistics and individual age independently.
   - S26.11 Changing the time zone to one where local midnight differs from UTC moves the date filter cutoff and leaves the badge cutoff unchanged.
   - S26.12 Projects screenshots match for default, selected, empty and expanded states at both sizes and in both modes, or the difference is a recorded, approved exception.
-  - S26.13 N1-N3 pass against the recorded reference, including exact heading and category-summary text, scroll destinations and focus, visibility of Back to Filters and no extra history writes.
+  - S26.13 N1-N3 pass against the recorded reference. A scroll action passes only when the target starts offscreen, the offset changes and the target enters the viewport. The recorded focus, Back to Filters visibility and history assertions must also pass.
 Out of scope: filter features the site and the plan do not have.
 
 ## S27 — Complete Home
@@ -580,6 +581,7 @@ Acceptance:
   - S27.3 Sub-technologies are readable by pointer, keyboard and touch.
   - S27.4 The client Home shows an introduction, selected case studies in a grid and a brief timeline with its own theme, and reflows at 390 px with no horizontal overflow.
   - S27.5 Home screenshots match at both sizes and in both modes, or the difference is a recorded, approved exception.
+  - S27.6 Before enabling the client theme, render the client Home's `ProjectCard` grid and `RoleTimeline` from the installed public blocks with only the package stylesheet applied. At 1440 and 390 px, require a visible client-owned timeline heading, the expected headings, links and role entries in the accessibility tree, and no overlapping or clipped content. At 390 px, require every card to fit within the layout, with the same count and order as desktop and no horizontal page overflow. Record the active stylesheets, DOM assertions and screenshots at both widths. Missing evidence, a layout or markup failure, or client theme CSS in this run fails S27.6. S27.4 separately checks the same composition with the client theme.
 Out of scope: deriving Home links inside the package.
 
 ## S28 — Verify the consumers and release
@@ -590,7 +592,7 @@ Touches: both fixtures, package metadata, delivery assets, package documentation
 Depends on: S27
 Blocked by: the owner's decisions on licence, distribution and package ownership, registry access, and explicit authorization to publish
 Acceptance:
-  - S28.1 One release tarball passes S23.1-S23.3, all fixed acceptance cases, C12, and the visual checks, with its checksum on every result.
+  - S28.1 One release tarball passes S23.1-S23.3, S23.25, all fixed acceptance cases and the visual checks, including the package-stylesheet-only run in S27.6. Record its checksum on every result. Missing or failing evidence blocks release.
   - S28.2 The package checks pass on React 18 and 19 and on Node 18.15, separately from the fixtures.
   - S28.3 The builder fixture satisfies P47, reported separately from the React results.
   - S28.4 The report uses the manifest's label, `deployed-site parity` or `pinned reference parity`.

@@ -1868,6 +1868,14 @@ export interface SnapshotRecordV1 {
     readonly digest: string; readonly capturedAt: string;
   }[];
 }
+export interface SnapshotUseV1 {
+  readonly caseId: string;
+  readonly runId: string;
+  readonly snapshotId: string;
+  readonly host: "reference" | "portfolio";
+  readonly inputName: string;
+  readonly observedDigest: string;
+}
 export interface ExpectedCaseV1 {
   readonly id: string;
   readonly contract: "legacy" | "canonical";
@@ -1898,6 +1906,11 @@ export interface ExpectedCaseV1 {
     readonly integrationMountToken?: string;
     readonly pendingWriteAtMs?: number;
     readonly visibleSection?: string;
+    readonly scroll?: {
+      readonly target: string;
+      readonly offsetPx: number;
+      readonly targetInViewport: boolean;
+    };
     readonly focusedElement?: string;
     readonly url: string;
     readonly writes: readonly { readonly method: "push" | "replace"; readonly atMs: number }[];
@@ -1907,6 +1920,7 @@ export interface GateRecordV1 {
   readonly version: 1;
   readonly referenceId: string;
   readonly snapshotIds: readonly string[];
+  readonly snapshotUses: readonly SnapshotUseV1[];
   readonly tarballDigest: string;
   readonly importGraphEvidence: readonly string[];
   readonly items: readonly {
@@ -1916,13 +1930,22 @@ export interface GateRecordV1 {
 }
 ~~~
 
-Capture legacy URLs, controls, effective state, exact visible text and grid
-visibility against the pinned reference. Legacy search and date actions leave
-the reference URL unchanged. Canonical fixtures use the independent expected
-URLs and write traces below: incoming loads and traversal write nothing, while
-effective actions write canonical state according to the policy. Start from the
-original legacy URL in a fresh session to check reference defaults separately
-from a reload of the committed canonical URL.
+Run the reference and the Portfolio fixture from fresh browser contexts
+against the same recorded public or synthetic inputs. Disable or clear caches
+that can bypass the snapshot. Record the digest of each input response
+actually consumed, with its host, case, run, input name and snapshot ID. An
+input consumed by the case passes only if its observed digest matches that
+snapshot entry in both hosts. A missing observation, a stale response or a
+fallthrough to live data fails the case and names the host and input.
+
+Freeze two sets of expectations. Use this comparison for every gate and
+full-parity run.
+
+| What is scored | Pass criteria |
+| --- | --- |
+| Legacy-visible behavior | L1–L5 and the reference halves of B, G and N match the recorded controls, enabled states, labels, counts, effective selection, result order, and rendered or navigation state at the corresponding checkpoints. Use the actual reference destination as the input for link parity. Start from the original legacy URL in a fresh session to verify reference defaults. |
+| History behavior carried over | Capture every L6 reference URL and write, including any normalization on arrival. Compare the method, debounce timing and lack of an added history entry for Portfolio facet and card-tag replacements with the reference where those actions are carried over. Compare restored visible state at the corresponding Back and Forward checkpoints. Record harness setup separately. |
+| Canonical URL and history | Score the fixture URL and complete write trace against the independent cases below. Legacy search and Updated leave the reference URL unchanged. Their effective actions in the fixture write canonical state. Initial load, reload and traversal in the fixture write nothing, even if the reference normalizes a URL on arrival. After a canonical write, reload checks the committed canonical state. A legacy URL or trace difference required by these cases passes when the fixture matches the canonical expectation. |
 
 A missing checkpoint or any mismatch fails its case. In a gate record, anything
 other than `pass` fails the gate.
@@ -2005,8 +2028,8 @@ hide the result.
 | Case | Input | Expected from the inspected source |
 | --- | --- | --- |
 | B1 | Most Recent: 1 ms before, at, and 1 ms after `2025-02-15T00:00:00Z` | excluded, included, included |
-| B2 | Recent badge: the same offsets around `2025-02-16T12:00:00Z` | absent, absent, present |
-| B3 | Recently updated: the same offsets around `2025-02-15T12:00:00Z` | 0, 1, 1; total 2, unchanged by a search that hides one |
+| B2 | Recent badge: the same offsets around `2025-02-16T12:00:00Z` | In All Time, badges are absent, absent, present. Separately select Most Recent and require the exact-cutoff record to remain visible with no badge. |
+| B3 | Recently updated: the same offsets around `2025-02-15T12:00:00Z` | Contributions are 0, 1, 1, for a count of 2. Separately verify that Most Recent includes all three IDs. Search to hide the exact-cutoff record and require the count to remain 2. |
 | B4 | Age: `6 days 23:59:59` and `7 days` | `6 days ago`, `1 week ago` |
 | B5 | an undated record and an older record; no eligible recent record | ranges containing the undated record, and the fallback control and ids, as recorded |
 | B6 | four projects sharing one tag, in three nonempty subcategories under two parents | Total = 4 and Technologies = 3. Search to one result and require the same figures. |
@@ -2033,6 +2056,8 @@ Total is three.
 | C10 | search `journal`, no category | `[journal]` |
 | C11 | Editorial with `updated=most-recent` | `[journal, exhibit]`, no Updated control, `updated` untouched |
 | C12 | base path `/studio-demo/`, path `/case-studies`, `branding` renamed `identity`, opened at `/studio-demo/case-studies?tags=identity` | the ids of C2, same tarball, generic policy |
+| C13 | In the isolated production install, click a linked role tag from each of `/client-demo/` and `/client-demo/about`, then direct-load and reload the destination | The public default anchor has exactly `/client-demo/work?tags=branding` as its href and each path reaches that URL, with the base path appearing once. The script and stylesheet load. Each arrival selects Branding and shows `[atlas, exhibit]`, 2 of 3, with zero filter navigation writes. An unlinked role tag is text without an anchor or navigation. |
+| C14 | In the same production install, follow an external link and a local fragment from the public default anchor renderer | The external anchor keeps the exact supplied href and reaches it with a stubbed response. Start the fragment check with an empty hash. The fragment anchor keeps the exact supplied href, sets that hash, and makes the expected element the browser's fragment target while keeping the path, query and document. Any base-path prefix on either href fails. |
 
 ### History cases
 
@@ -2071,11 +2096,18 @@ at 200 ms to `tags=data`, `[charts, portal]`, and the controls enabled again.
 
 ### Projects heading and results navigation
 
+For each scroll activation, record the target, scroll offset of its scroll
+container, and whether the target intersects the viewport before and after the
+action. Use the same recorded viewport in the reference and fixture. Arrange
+the initial position so the source is actionable and the target is entirely
+outside the viewport. An already-visible target or a missing measurement
+fails the setup. Compare focus with the reference after scrolling settles.
+
 | Case | Action | Pass criteria |
 | --- | --- | --- |
 | N1 | Load the four-project catalog in the default view and with Frontend selected | Top heading and category-summary subtitle match the exact reference strings for both views. Capture the results heading and grid separately. |
-| N2 | From the filters in a scrollable viewport, make effective changes with each dropdown and Updated | Results section becomes visible in the same document, with the recorded reference focus and no history calls beyond the filter action's expected write. Re-selecting the current dropdown option causes no new write or scroll. |
-| N3 | Use Back to Filters from a nonempty result and compare both unmatched views in U3 and U15 | Match the captured control visibility in each state. Where the reference shows it, pointer and keyboard activation make the filters section visible, with reference focus, the same document and zero writes. |
+| N2 | From the filters, make an effective change with each dropdown and Updated in separate runs | The scroll offset changes and the results section enters the viewport in the same document, with reference focus and no history calls beyond the filter action's expected write. In a separate no-op run with results offscreen, re-selecting the current dropdown option leaves the offset unchanged and causes zero writes. |
+| N3 | Use Back to Filters from a nonempty result and compare both unmatched views in U3 and U15 | Match the captured control visibility in each state. Where visible, start with the filters offscreen and activate Back to Filters by pointer and keyboard in separate runs. Each activation must change the scroll offset and bring filters into view with reference focus, the same document and zero writes. |
 
 ## Error semantics
 
