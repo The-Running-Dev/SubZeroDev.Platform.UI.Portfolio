@@ -341,3 +341,52 @@
     padding-inline-end: 0;
   }
 }
+
+/* The Projects page: its parts stand apart, and each label stands over its control. */
+.szd-portfolio-project-header {
+  display: grid;
+  gap: calc(var(--szd-portfolio-space, 1rem) / 2);
+}
+
+.szd-portfolio-projects-view {
+  gap: var(--szd-portfolio-space, 1rem);
+}
+
+.szd-portfolio-projects-heading,
+.szd-portfolio-results-count,
+.szd-portfolio-results-hint,
+.szd-portfolio-project-age {
+  margin: 0;
+}
+
+.szd-portfolio-project-stats .szd-portfolio-statistics {
+  gap: calc(var(--szd-portfolio-space, 1rem) * 2);
+}
+
+.szd-portfolio-search,
+.szd-portfolio-filter-bar {
+  align-items: flex-end;
+}
+
+.szd-portfolio-search label,
+.szd-portfolio-filter {
+  display: grid;
+  gap: calc(var(--szd-portfolio-space, 1rem) / 4);
+  min-width: 0;
+}
+
+.szd-portfolio-filter select,
+.szd-portfolio-search input {
+  max-width: 100%;
+}
+
+.szd-portfolio-project-age {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--szd-portfolio-space, 1rem) / 2);
+}
+
+.szd-portfolio-view-more,
+.szd-portfolio-back-to-filters {
+  justify-self: start;
+}

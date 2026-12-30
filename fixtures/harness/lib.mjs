@@ -55,8 +55,8 @@ export async function inputs(snapshotId, projectsCatalog) {
  * Opens a page in a fresh context. Public data comes only from `files`; any other
  * off-origin request is refused and recorded, so nothing can fall through to live data.
  */
-export async function openPage(browser, { origin, files, now = START.now, frozen = true, served = {}, viewport = { width: 1440, height: 900 }, colorScheme = 'light', scale = 1 }) {
-  const context = await browser.newContext({ viewport, timezoneId: START.timeZone, locale: START.locale, colorScheme, deviceScaleFactor: scale, serviceWorkers: 'block' });
+export async function openPage(browser, { origin, files, now = START.now, frozen = true, served = {}, viewport = { width: 1440, height: 900 }, colorScheme = 'light', scale = 1, timeZone = START.timeZone }) {
+  const context = await browser.newContext({ viewport, timezoneId: timeZone, locale: START.locale, colorScheme, deviceScaleFactor: scale, serviceWorkers: 'block' });
   const observed = [];
   const refused = [];
   const problems = [];

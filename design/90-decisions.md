@@ -1125,4 +1125,19 @@ both exactly** — it also changes the entry's markup for one line break.
 
 Reversibility: cheap before publication.
 
+### 2026-12-30 — A closed card says how many tags it hides and always has View more
+
+Context: the contract gave a card View more only when it hides tags, and no
+sign of how many. The live Projects page shows "+2" after the visible tags and
+has the button on every card, where it also opens a shortened summary.
+
+Chosen (by the owner): with `collapsedTagCount` a closed card ends its tag list
+with the hidden count, and every card has View more. Without it, nothing
+changes.
+
+Rejected: **the count alone** — the one project with fewer than four tags could
+not open its summary. **neither** — a visitor can't see that there is more.
+
+Reversibility: cheap before publication.
+
 ## Open

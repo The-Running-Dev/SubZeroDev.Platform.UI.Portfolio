@@ -1,7 +1,7 @@
 // Page templates: whole pages made from the same blocks a host can use one by one (P35).
 import React from "react";
-import { AchievementList, CareerTimeline, CategoryGrid, ContributionList, CVHeader, CVSummary, EducationList, FilterBar, Hero, ProjectCard, ProjectList, Quote, RecentProjects, ResultsHeader, RoleTimeline, SearchBox, SectionNav, StatGrid, TechOverview, TechStack } from "./blocks.js";
-import { ProjectCardView, labelsWith, linkElement } from "./elements.js";
+import { AchievementList, CareerTimeline, CategoryGrid, ContributionList, CVHeader, CVSummary, EducationList, FilterBar, Hero, ProjectCard, ProjectList, ProjectStats, Quote, RecentProjects, ResultsHeader, RoleTimeline, SearchBox, SectionNav, StatGrid, TechOverview, TechStack } from "./blocks.js";
+import { BackToFilters, ProjectCardView, labelsWith, linkElement } from "./elements.js";
 import { describeProjectAge, filterProjects, genericProjectsPolicyV1, selectProjects } from "./engine.js";
 import { checked, checkedProjectsQuery, composedItems, composedKinds, validateComposedPageViewModelV1, validateCVViewModelV1, validatePortfolioViewModelV1, validateProjectsViewModelV1, validateSiteChromeViewModelV1, validateVersionDisplayViewModelV1 } from "./validation.js";
 import { ValidationError } from "./errors.js";
@@ -101,8 +101,16 @@ function ProjectsSnapshot({ model, query, renderLink }) {
   ]);
 }
 
+/** The catalog's figures. One is left out when the model or the clock it needs is missing. */
+const statisticItems = ({ total, technologies, recentlyUpdated, averageAgeYears }, model, labels) => [
+  { id: "total", label: labels.total, value: String(total) },
+  recentlyUpdated === undefined ? undefined : { id: "recently-updated", label: labels.recentlyUpdated, value: String(recentlyUpdated) },
+  model.subcategories === undefined ? undefined : { id: "technologies", label: technologies === 1 ? labels.technology : labels.technologies, value: String(technologies) },
+  averageAgeYears === undefined ? undefined : { id: "average-age", label: labels.averageAge, value: `${averageAgeYears}y` },
+].filter(Boolean);
+
 /** The controlled page. The engine decides what is shown and the host owns the query. */
-function ProjectsWorkspace({ model, query, policy = genericProjectsPolicyV1, clock, onAction, renderLink, labels: given, collapsedTagCount, showClearAll = true, showSort = true }) {
+function ProjectsWorkspace({ model, query, policy = genericProjectsPolicyV1, clock, onAction, renderLink, labels: given, collapsedTagCount, showClearAll = true, showSort = true, resultsNavigation }) {
   const labels = labelsWith(given);
   // Held here and not in the cards, so a card stays open when filtering takes it away and brings it back.
   const [open, setOpen] = React.useState(() => new Set());
@@ -113,20 +121,25 @@ function ProjectsWorkspace({ model, query, policy = genericProjectsPolicyV1, clo
     if (policy.selection === "exclusive" && action.kind === "clear-facet") return onAction({ kind: action.facet === "tag" ? "select-tagged" : "select-all-categories" });
     return onAction(action);
   };
+  const filter = (action) => { act(action); if (action.kind !== "clear-all") resultsNavigation?.onShowResults(); };
+  const back = resultsNavigation && { label: resultsNavigation.backToFiltersLabel, onClick: resultsNavigation.onBackToFilters };
+  const empty = results.visibleCount === 0 && results.unmatchedFacet !== "subcategory";
   const expand = (id, expanded) => setOpen((current) => { const next = new Set(current); if (expanded) next.add(id); else next.delete(id); return next; });
-  const controls = ["category", "subcategory", "tag", "updated", ...(showSort ? ["sort"] : []), ...(showClearAll ? ["clear-all"] : [])];
+  const controls = ["updated", "category", "subcategory", "tag", ...(showSort ? ["sort"] : []), ...(showClearAll ? ["clear-all"] : [])];
   return React.createElement("section", { className: "szd-portfolio-projects-view", "aria-label": model.heading },
     React.createElement("h2", { className: "szd-portfolio-projects-heading" }, model.heading),
+    React.createElement(ProjectStats, { items: statisticItems(results.statistics, model, labels) }),
     React.createElement(SearchBox, { value: query.search, label: labels.search, clearLabel: labels.clearSearch, onChange: (value) => onAction({ kind: "search", value }) }),
-    React.createElement(FilterBar, { results, onAction: act, controls, labels, sort: { value: query.sortChoiceId, choices: model.sortChoices } }),
-    React.createElement(ResultsHeader, { visibleCount: results.visibleCount, totalCount: results.totalCount, search: query.search, labels, unmatchedFacet: results.unmatchedFacet }),
-    results.visibleCount === 0 && results.unmatchedFacet !== "subcategory" ? null : React.createElement("ul", { className: "szd-portfolio-project-grid" }, results.projects.map((project) =>
+    React.createElement(FilterBar, { results, onAction: filter, controls, labels, sort: { value: query.sortChoiceId, choices: model.sortChoices } }),
+    React.createElement(ResultsHeader, { visibleCount: results.visibleCount, totalCount: results.totalCount, search: query.search, labels, unmatchedFacet: results.unmatchedFacet, backToFilters: empty ? back : undefined }),
+    empty ? null : React.createElement("ul", { className: "szd-portfolio-project-grid" }, results.projects.map((project) =>
       React.createElement("li", { className: "szd-portfolio-entries-item", key: project.id }, React.createElement(ProjectCard, {
         project, tagLabels, collapsedTagCount, renderLink, labels,
         expanded: open.has(project.id), onExpandedChange: (expanded) => expand(project.id, expanded),
         activeTags: query.tags, tagsDisabled: results.disabled.cardTag, onTagSelect: (id) => onAction({ kind: "select-tag", id, from: "card" }),
         age: clock === undefined || project.updatedAt === undefined ? undefined : describeProjectAge(project.updatedAt, clock),
-      })))));
+      })))),
+    empty || back === undefined ? null : React.createElement(BackToFilters, back));
 }
 
 export function Projects(props) {

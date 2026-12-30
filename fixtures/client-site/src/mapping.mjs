@@ -56,7 +56,7 @@ export function pageModel(records, workLink) {
 
 export function workModel(records) {
   return {
-    version: 1, heading: 'Work',
+    version: 1, heading: 'Browse',
     categories: records.fields.map((item) => ({ id: item.key, label: item.name })),
     sortChoices: [{ id: 'title', label: 'Title' }],
     projects: records.work.map(card),

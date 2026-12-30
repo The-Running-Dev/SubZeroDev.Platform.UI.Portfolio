@@ -107,8 +107,11 @@ test("tags collapse only when asked", () => {
   const project = { ...minimal.card, tags: ["a", "b", "c"] };
   const count = (props) => (render(blocks.ProjectCard, { project, ...props }).match(/<li>/g) ?? []).length;
   assert.deepEqual([count({}), count({ collapsedTagCount: 2 }), count({ collapsedTagCount: 2, expanded: true }), count({ collapsedTagCount: 3 })], [3, 2, 3, 3]);
-  assert.match(render(blocks.ProjectCard, { project, collapsedTagCount: 2 }), /aria-expanded="false">View more/);
-  assert.doesNotMatch(render(blocks.ProjectCard, { project, collapsedTagCount: 3 }), /View more/);
+  assert.match(render(blocks.ProjectCard, { project, collapsedTagCount: 2 }), /<li class="szd-portfolio-more-tags">\+1<\/li><\/ul>/);
+  assert.doesNotMatch(render(blocks.ProjectCard, { project, collapsedTagCount: 2, expanded: true }) + render(blocks.ProjectCard, { project }), /more-tags/);
+  assert.match(render(blocks.ProjectCard, { project, collapsedTagCount: 2 }), /aria-expanded="false" aria-label="View more: [^"]+">View more</);
+  assert.match(render(blocks.ProjectCard, { project, collapsedTagCount: 3 }), /View more/, "the host may also shorten the summary");
+  assert.doesNotMatch(render(blocks.ProjectCard, { project }), /View more/);
 });
 
 test("sub-technologies can be reached without hovering", () => {
@@ -157,8 +160,10 @@ test("the filter bar and search box report actions and nothing else", () => {
   const values = [];
   const box = blocks.SearchBox({ value: "a", label: "Search", clearLabel: "Clear", onChange: (value) => values.push(value) });
   propsOf(box, "input").onChange({ target: { value: "ab" } });
-  propsOf(box, "button").onClick();
+  let focused = false;
+  propsOf(box, "button").onClick({ currentTarget: { parentElement: { querySelector: (name) => ({ focus: () => { focused = name === "input"; } }) } } });
   assert.deepEqual(values, ["ab", ""]);
+  assert.ok(focused, "the box takes the focus from the button that goes away");
 });
 
 test("S23.33 the composed page follows its layout exactly and refuses anything it cannot render", () => {
@@ -204,4 +209,53 @@ test("S24.4 TextSizeControl can be one button that moves through the sizes and r
   assert.deepEqual(["s", "m", "l", "gone"].map(after), ["m", "l", "s", "s"]);
   assert.equal(render(blocks.TextSizeControl, { model, value: "m", onChange() {}, presentation: "choices" }), render(blocks.TextSizeControl, { model, value: "m", onChange() {} }), "the default is unchanged");
   assert.throws(() => blocks.TextSizeControl({ model: {}, value: "m", onChange() {}, presentation: "cycle" }), { code: "view.validation_failed" });
+});
+
+const smallCatalog = () => ({
+  version: 1, heading: "Projects", categories: [{ id: "a", label: "A" }], subcategories: [{ id: "a/x", label: "X", categoryId: "a" }],
+  dateChoices: [{ id: "most-recent", label: "Most Recent" }, { id: "all-dates", label: "All Time" }], sortChoices: [{ id: "newest", label: "Newest" }],
+  projects: [["one", ["often", "twice", "once"]], ["two", ["often", "twice"]], ["three", ["often"]]].map(([id, tags], index) => ({ id, title: id, summary: "s", categoryIds: ["a"], subcategoryIds: ["a/x"], tags, technologies: [], links: [], updatedAt: `2025-0${index + 5}-01T00:00:00.000Z` })),
+});
+const clockedPolicy = { ...genericProjectsPolicyV1, defaultSortId: "newest", dates: { cleanDefault: "most-recent", narrowedDefault: "all-dates", namedTagsIgnoreCutoff: true } };
+const cleanQuery = { search: "", categoryIds: [], tags: [], sortChoiceId: "newest" };
+const projectsPage = (more) => render(Projects, { model: smallCatalog(), query: cleanQuery, policy: clockedPolicy, clock: { now: "2025-08-15T12:00:00Z", timeZone: "UTC" }, onAction() {}, ...more });
+
+test("S26.4 the tag choices are grouped by how many projects carry them, and an empty group is left out", () => {
+  const groups = (markup) => [...markup.matchAll(/<optgroup label="([^"]+)">(.*?)<\/optgroup>/g)].map(([, label, inner]) => [label, [...inner.matchAll(/<option[^>]*>([^<]+)/g)].map((match) => match[1])]);
+  assert.deepEqual(groups(projectsPage({ labels: { rare: "Less common" } })), [["Popular", ["often (3)"]], ["Common", ["twice (2)"]], ["Less common", ["once (1)"]]]);
+  const model = smallCatalog();
+  assert.deepEqual(groups(projectsPage({ model: { ...model, projects: model.projects.slice(1) } })).map(([label]) => label), ["Common", "Rare"]);
+});
+
+test("S26.6 the statistics show the whole catalog, and leave out what the model or a missing clock can't give", () => {
+  const figures = (markup) => [...markup.matchAll(/statistic-value">([^<]+)<\/p><p class="szd-portfolio-statistic-label">([^<]+)/g)].map((match) => `${match[2]} ${match[1]}`);
+  const all = ["Total 3", "Recently updated 3", "Technology 1", "Average age 0y"];
+  assert.deepEqual(figures(projectsPage()), all);
+  assert.deepEqual(figures(projectsPage({ query: { ...cleanQuery, search: "one" } })), all, "a search does not change them");
+  assert.deepEqual(figures(projectsPage({ clock: undefined, policy: { ...clockedPolicy, dates: undefined } })), ["Total 3", "Technology 1"]);
+  const { subcategories, ...model } = smallCatalog();
+  assert.deepEqual(figures(projectsPage({ model: { ...model, projects: model.projects.map(({ subcategoryIds, ...project }) => project) } })), ["Total 3", "Recently updated 3", "Average age 0y"]);
+});
+
+test("S26.13 Back to Filters stands where the results end", () => {
+  const calls = [];
+  const resultsNavigation = { backToFiltersLabel: "Back", onShowResults: () => calls.push("results"), onBackToFilters: () => calls.push("filters") };
+  const back = /class="szd-portfolio-back-to-filters">Back</g;
+  const places = (markup) => [...markup.matchAll(back)].length;
+  assert.equal(places(projectsPage()), 0, "a host without scrolling has no button");
+  const listed = projectsPage({ resultsNavigation });
+  assert.equal(places(listed), 1);
+  assert.ok(listed.indexOf("back-to-filters") > listed.indexOf("</ul></article>") && listed.endsWith("Back</button></section>"), "after the cards");
+  const empty = projectsPage({ resultsNavigation, query: { ...cleanQuery, search: "nothing" } });
+  assert.equal(places(empty), 1);
+  assert.match(empty, /results-hint">[^<]*<\/p><button type="button" class="szd-portfolio-back-to-filters">Back<\/button><\/div>/, "inside the empty message");
+  propsOf(blocks.ResultsHeader({ visibleCount: 0, totalCount: 1, backToFilters: { label: "Back", onClick: resultsNavigation.onBackToFilters } }), "button").onClick();
+  assert.deepEqual(calls, ["filters"]);
+});
+
+test("S26.1 the new Projects blocks show what they are given", () => {
+  assert.equal(render(blocks.ProjectHeader, { title: "Work", subtitle: "Signs" }), '<header class="szd-portfolio-project-header"><h1 class="szd-portfolio-entry-title szd-portfolio-title">Work</h1><p class="szd-portfolio-summary">Signs</p></header>');
+  assert.doesNotMatch(render(blocks.ProjectHeader, { title: "Work", headingLevel: 2 }), /<p|<h1/);
+  assert.equal(render(blocks.ProjectStats, { items: [] }), "");
+  assert.match(render(blocks.ProjectStats, { items: [{ id: "a", label: "Total", value: "3" }], className: "mine" }), /^<section class="szd-portfolio-section szd-portfolio-project-stats mine">/);
 });

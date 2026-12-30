@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { genericProjectsPolicyV1, Projects } from 'subzerodev-platform-ui-portfolio';
+import { ProjectHeader } from 'subzerodev-platform-ui-portfolio/blocks';
 import { createProjectsLocationController } from 'subzerodev-platform-ui-portfolio/browser';
 import { workLabels, workModel, workPolicy } from './mapping.mjs';
 import { bundledRecords } from './source.mjs';
@@ -13,7 +14,7 @@ const historyPort = {
 
 function Catalog({ controller, model, policy }) {
   const query = useSyncExternalStore(controller.subscribe, controller.get);
-  return <Projects model={model} query={query} policy={policy} onAction={controller.dispatch} labels={workLabels} showSort={false} />;
+  return <><ProjectHeader title="Work" subtitle="Signs, letters and books." /><Projects model={model} query={query} policy={policy} onAction={controller.dispatch} labels={workLabels} showSort={false} /></>;
 }
 
 export function Work({ settings }) {

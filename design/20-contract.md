@@ -1480,25 +1480,12 @@ The port, scheduler, controller and options are declared in source.
 
 ### Page templates
 
-The props S23 added are declared in source. S26 adds one more to `ProjectsProps`:
-
-~~~ts
-readonly resultsNavigation?: ProjectsResultsNavigationV1;
-~~~
-
-The host owns scrolling and focus through optional callbacks. After an effective
-dropdown or Updated change, the Portfolio integration requests scrolling to
-results. Back to Filters requests scrolling to the filters section. Use the
-reference's visibility and focus behavior. These callbacks do not write history.
-Other hosts may omit them.
-
-~~~ts
-export interface ProjectsResultsNavigationV1 {
-  readonly backToFiltersLabel: string;
-  readonly onShowResults: () => void;
-  readonly onBackToFilters: () => void;
-}
-~~~
+The props are declared in source. With `resultsNavigation` the host owns
+scrolling and focus through optional callbacks. After an effective dropdown or
+Updated change, the Portfolio integration requests scrolling to results. Back to
+Filters requests scrolling to the filters section. Use the reference's
+visibility and focus behavior. These callbacks do not write history. Other hosts
+may omit them.
 
 Without `onAction`, `Projects` renders as it does today. With it, the page is
 controlled: it renders the engine's results and reports actions. It holds only
@@ -1553,24 +1540,13 @@ source functions, including their fallback, accept this model.
 
 Exported from "./blocks". Every block also accepts the props of `BlockProps`,
 and a CV block those of `CVBlockProps`. All of them are declared in source.
-These are not built yet. S26 adds them:
-
-~~~ts
-export function ProjectHeader(props: BlockProps & {
-  readonly title: string;
-  readonly subtitle?: string;
-}): ReactElement;
-export function ProjectStats(props: BlockProps & {
-  readonly items: PortfolioViewModelV1["statistics"];
-}): ReactElement;
-// ResultsHeader adds
-readonly backToFilters?: { readonly label: string; readonly onClick: () => void };
-~~~
 
 - A card tag is a button when `onTagSelect` is given, a link when it has one,
   and text otherwise, in that order.
 - A card without `expanded` keeps its own open state. Without
-  `collapsedTagCount` it shows every tag and no View more button.
+  `collapsedTagCount` it shows every tag and no View more button. With it, every
+  card has the button, because the host may also shorten the summary of a closed
+  card, and a closed card ends its tags with how many are hidden, such as "+2".
 - A choice control holding several values shows the `multiple` label. All
   applied values appear in the active-filter summary.
 - During a search a choice's text shows found of total.

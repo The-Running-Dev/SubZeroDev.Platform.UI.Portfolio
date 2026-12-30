@@ -38,6 +38,8 @@ export function ProjectList(props: CVBlockProps & { readonly projects: readonly 
 export function Quote(props: CVBlockProps & { readonly body: CVTextV1 }): ReactElement;
 
 // Projects
+export function ProjectHeader(props: BlockProps & { readonly title: string; readonly subtitle?: string }): ReactElement;
+export function ProjectStats(props: BlockProps & { readonly items: PortfolioViewModelV1["statistics"] }): ReactElement;
 export function SearchBox(props: BlockProps & {
   readonly value: string; readonly label: string; readonly clearLabel: string;
   readonly onChange: (value: string) => void;
@@ -53,6 +55,7 @@ export function ResultsHeader(props: BlockProps & {
   readonly visibleCount: number; readonly totalCount: number;
   readonly search?: string; readonly labels?: Partial<ProjectsLabelsV1>;
   readonly unmatchedFacet?: ProjectsResultsV1["unmatchedFacet"];
+  readonly backToFilters?: { readonly label: string; readonly onClick: () => void };
 }): ReactElement;
 export function ProjectCard(props: BlockProps & {
   readonly project: ProjectCardViewModelV1;

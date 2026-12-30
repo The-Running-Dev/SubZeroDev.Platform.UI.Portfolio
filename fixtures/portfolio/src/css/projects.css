@@ -1,0 +1,93 @@
+/* The live Projects page's type, colours and spacing, on the package's class names. Values come from the live site's Projects styles. */
+:root { --surface: #17171a; }
+html[data-theme='light'] { --surface: #f2f4f6; }
+
+/* The page title and the package's own heading stay readable to screen readers, as the live title does. */
+.szd-portfolio-project-header, .szd-portfolio-projects-heading { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.szd-portfolio-projects-view { display: block; padding-top: 1.5rem; }
+.szd-portfolio-project-stats { margin-bottom: 1rem; }
+.szd-portfolio-project-stats .szd-portfolio-statistics { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
+.szd-portfolio-project-stats .szd-portfolio-statistic { padding: 1rem; border: 1px solid var(--rule); border-radius: 0.35rem; }
+.szd-portfolio-project-stats .szd-portfolio-statistic-value { margin-bottom: 0.35rem; font-size: 1.25rem; font-weight: 700; }
+.szd-portfolio-project-stats .szd-portfolio-statistic-label { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* The label lies in the empty box, where the live page has a placeholder. */
+.szd-portfolio-search { position: relative; display: block; margin-bottom: 1rem; }
+.szd-portfolio-search label { display: block; }
+.szd-portfolio-search label > span { position: absolute; top: calc(0.75rem + 1px); left: calc(1rem + 1px); color: #757575; font-family: Arial, sans-serif; line-height: normal; pointer-events: none; }
+.szd-portfolio-search:has(.szd-portfolio-search-clear) label > span { clip-path: inset(50%); }
+.szd-portfolio-search input { display: block; width: 100%; padding: 0.75rem 2.5rem 0.75rem 1rem; border: 1px solid var(--rule); border-radius: 0; background: var(--surface); color: var(--fg); font-family: Arial, sans-serif; font-size: 1rem; line-height: normal; appearance: none; }
+.szd-portfolio-search input::-webkit-search-cancel-button { display: none; }
+.szd-portfolio-search input:focus { border-color: var(--link); outline: 2px solid var(--link); outline-offset: 2px; }
+.szd-portfolio-search-clear { position: absolute; top: 50%; right: 0.75rem; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; overflow: hidden; border: 0; background: none; color: var(--fg-muted); font-size: 0; cursor: pointer; transform: translateY(-50%); }
+.szd-portfolio-search-clear::before { content: '×'; content: '×' / ''; font-size: 1.5rem; line-height: normal; }
+.szd-portfolio-search-clear:hover { color: var(--fg); }
+
+.szd-portfolio-filter-bar { gap: 0.75rem; margin-bottom: 1rem; }
+/* The live row ends in an empty item, which keeps the drop-downs one gap short of the edge. */
+.szd-portfolio-filter-bar::after { content: ''; }
+.szd-portfolio-filter { display: flex; flex: 1 1 11rem; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.szd-portfolio-filter > span { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.szd-portfolio-filter select { width: 100%; padding: 0.5rem 0.6rem; border: 1px solid var(--rule); border-radius: 0.35rem; background: var(--surface); color: var(--fg); font: inherit; font-size: 0.9rem; }
+.szd-portfolio-filter select:disabled { opacity: 0.55; }
+/* The controls show one choice each. The summary appears when a control holds several. */
+.szd-portfolio-active-filters { flex-basis: 100%; font-size: 0.85rem; }
+.szd-portfolio-filter-bar:not(:has(option[hidden])) .szd-portfolio-active-filters { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.szd-portfolio-results-header { display: block; margin-top: 0.75rem; }
+.szd-portfolio-results-count { margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+.szd-portfolio-results-header:has(.szd-portfolio-results-hint) { margin-top: 0; padding: 3rem 1rem; border: 1px solid var(--rule); color: var(--fg-muted); text-align: center; }
+.szd-portfolio-results-header:has(.szd-portfolio-results-hint) .szd-portfolio-results-count { font-size: 1.1rem; letter-spacing: normal; line-height: 1.45; }
+
+.szd-portfolio-project-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); align-items: start; gap: 0.75rem; }
+.szd-portfolio-project-grid .szd-portfolio-project { position: relative; grid-template-columns: 1fr auto; gap: 0; padding: 1rem; border: 1px solid var(--rule); border-radius: 0.35rem; transition: border-color 120ms ease; }
+.szd-portfolio-project-grid .szd-portfolio-project:hover { border-color: var(--link); }
+.szd-portfolio-project-grid .szd-portfolio-project > :is(h3, p, ul) { grid-column: 1 / -1; }
+.szd-portfolio-project-grid .szd-portfolio-project-title { display: grid; grid-row: 1; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 40px; margin-bottom: 0.5rem; padding-right: calc(40px + 0.5rem); font-size: 1.1rem; font-weight: 700; line-height: 1.45; overflow-wrap: break-word; }
+.szd-portfolio-project-grid .szd-portfolio-project-summary { margin-bottom: 0.75rem; color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; }
+.szd-portfolio-project:has([aria-expanded='false']) .szd-portfolio-project-summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+
+/* A project without a link has no icon to make room for. */
+.szd-portfolio-project-grid .szd-portfolio-project:not(:has(.szd-portfolio-project-links)) .szd-portfolio-project-title { min-height: 0; padding-right: 0; }
+
+/* The card's one link is the live page's round icon. Its words stay for screen readers. */
+.szd-portfolio-project-grid .szd-portfolio-project-links { grid-row: 1; grid-column: 1 / -1; place-self: center end; margin-bottom: 0.5rem; }
+.szd-portfolio-project-grid .szd-portfolio-project-links .szd-portfolio-link { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--rule); border-radius: 50%; color: var(--link); font-size: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+.szd-portfolio-project-grid .szd-portfolio-project-links .szd-portfolio-link:hover { border-color: var(--link); color: var(--fg); }
+.szd-portfolio-project-links .szd-portfolio-link::before { content: ''; flex: none; width: 24px; height: 24px; background: currentColor; clip-path: path('M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z'); transform: scale(calc(20 / 24)); }
+
+.szd-portfolio-project-grid .szd-portfolio-project-tags { align-items: center; gap: 0.35rem; margin-bottom: 0.75rem; }
+.szd-portfolio-project-grid .szd-portfolio-tag { padding: 0.2rem 0.55rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--link); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.05em; white-space: nowrap; cursor: pointer; }
+.szd-portfolio-project-grid .szd-portfolio-tag:is(:hover, [aria-pressed='true']) { border-color: var(--link); color: var(--fg); }
+/* During a search the live page fills every tag of the cards it found. */
+.szd-portfolio-project-grid .szd-portfolio-tag:disabled { border-color: var(--link); background: var(--link); color: #fff; cursor: not-allowed; opacity: 0.8; box-shadow: 0 1px 4px rgba(30, 64, 175, 0.2); }
+.szd-portfolio-more-tags { color: var(--fg-muted); font-size: 0.75rem; }
+
+.szd-portfolio-project-grid .szd-portfolio-project > .szd-portfolio-project-age { grid-column: 1; }
+.szd-portfolio-project-age { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.75rem; margin: 0; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.szd-portfolio-project-age > span { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+[data-theme='dark'] .szd-portfolio-project-age-label { color: #67666e; }
+[data-theme='dark'] .szd-portfolio-project-grid .szd-portfolio-project { background: var(--surface); }
+.szd-portfolio-project-recent { padding: 0.2rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; animation: recent-pulse 2s infinite; }
+@keyframes recent-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .szd-portfolio-project-recent { animation: none; } }
+.szd-portfolio-view-more { grid-column: 2; justify-self: stretch; padding: 0.6rem 0 0 0.75rem; border: 0; border-top: 1px solid var(--rule); background: transparent; color: var(--link); font: inherit; font-size: 0.85rem; text-decoration: underline; white-space: nowrap; cursor: pointer; }
+.szd-portfolio-view-more:hover { color: var(--fg); }
+:not(.szd-portfolio-project-age) + .szd-portfolio-view-more { grid-column: 1 / -1; text-align: right; }
+
+.szd-portfolio-back-to-filters { display: block; margin: 3rem auto; padding: 0.75rem 1.5rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--link); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.05em; cursor: pointer; }
+.szd-portfolio-back-to-filters:hover { border-color: var(--link); color: var(--fg); }
+
+.szd-portfolio-results-hint { margin-bottom: 1.25rem; }
+.szd-portfolio-results-header .szd-portfolio-back-to-filters { margin-block: 0; }
+
+@media (max-width: 768px) {
+  .szd-portfolio-project-grid { grid-template-columns: 1fr; margin-block: 1rem; }
+  .szd-portfolio-project-grid .szd-portfolio-project-title { min-height: 36px; padding-right: calc(36px + 0.5rem); }
+  .szd-portfolio-project-grid .szd-portfolio-project-links .szd-portfolio-link { width: 36px; height: 36px; }
+  .szd-portfolio-project-links .szd-portfolio-link::before { transform: scale(calc(18 / 24)); }
+}
+@media (max-width: 576px) {
+  .szd-portfolio-project-stats .szd-portfolio-statistics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
