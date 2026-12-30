@@ -18,7 +18,7 @@ Developers building client sites. Portfolio is the parity consumer; a fictional 
 
 ## Non-goals
 - The live Portfolio cutover.
-- A client-facing editing interface.
+- A client-facing editing interface. Clients choose and order sections in JSON, without an editor.
 - Standalone builder composition.
 - Real client adoption.
 - Template admin editing, bulk actions and the debug panel.
@@ -30,6 +30,8 @@ Developers building client sites. Portfolio is the parity consumer; a fictional 
 - The client installs and serves its production output from a directory outside the repository and uses only the documented API. It maps its own full catalog and owns routes and history. It uses no Docusaurus, workspace aliases, repository symlinks, Portfolio adapter or data, or copied filtering logic.
 - The client still works with its base path, Projects path and one tag renamed, using the same tarball.
 - Default templates are composed from the same blocks exported through `/blocks`.
+- The client combines an intro, project cards and individual experience and education entries on one page, in an order Portfolio does not use. The page renders the same from bundled JSON and from the same payload over HTTP, with no change to its page or mapping code.
+- A client can choose, omit, repeat and reorder sections, and the entries in them, by editing JSON only. An invalid layout is rejected with the path of each problem and renders no partial page. Developers can still arrange the same blocks in code.
 - Portfolio legacy views match the reproducible reference and frozen inputs. The canonical URL, history and independent client cases pass against their own fixed expectations. The contract specifies exact result IDs, counts, rendered states and writes, including the four Projects statistics and results navigation.
 - Visual checks pass at 1440×900 and 390×844, light and dark, with approved exceptions recorded.
 - Existing builder commands and supported inputs keep working.
@@ -41,6 +43,10 @@ in both hosts. The four gate checks cover parent-qualified subcategories,
 colliding tag aliases, in-place card tags with search, and same-document
 history restoration. The Portfolio gate commits the real Updated control.
 Portfolio orders by last modified and has no sort control.
+
+Alongside those checks, the gate proves composition from small pieces across
+Home, Projects and CV, a change of data source for that composition, and a
+client reordering it in JSON.
 
 The gate deliberately includes significant Projects behavior because that
 behavior shapes the public API. Full Projects parity, remaining features and

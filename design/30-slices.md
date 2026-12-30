@@ -445,7 +445,7 @@ explicit go. A failing item is repaired within S22–S23 or the scope is revised
 for review. Full parity, remaining features and release verification follow
 the gate. The gate already covers a meaningful part of Projects engineering.
 
-Case ids (U, D, B, C, H, G, L, N) refer to the
+Case ids (U, D, B, C, H, G, L, N, M) refer to the
 [fixed acceptance cases](20-contract.md#fixed-acceptance-cases). `Blocked by:` names a decision only the owner can make.
 Every slice also runs `npm run check` and reports its result.
 
@@ -476,14 +476,17 @@ Acceptance:
   - S22.9 Save independent canonical expectations for U1-U16, D1-D5, C1-C14, H1-H8 and the canonical halves of G1-G4 before running package code. Record both hosts' expected history URLs and timer deadlines. Record supported runtimes.
   - S22.10 Pass when each checkpoint names its comparison under [Evidence records](20-contract.md#evidence-records), and all mismatches with provisional legacy expectations are resolved and documented. Score reference URL and history observations as evidence for the legacy behavior carried over. Record the intentional differences for canonical search, Updated, initial load, reload and traversal in the independent expectations. A missing comparison or unresolved legacy mismatch fails this slice. A specified canonical difference requires its own fixture assertion.
   - S22.11 Removing one checkpoint, or changing one id, makes the comparison fail and name the case.
+  - S22.12 Capture the M1 outline from the reference Home and CV pages: headings with levels, text, links, and card and entry order. Save the client payload with its checksum and the expected results for M2-M7 before running package code. Removing or swapping one outline item makes the comparison fail and name it.
 Out of scope: package source changes, and approving visual exceptions.
 
 ## S23 — Prove one working composition in two sites
 Status: todo
 Delivers: A developer can use the same package in two unrelated sites, with a shared
-          timeline and working project links, filters and history. The owner gets one
-          record to decide from.
-Touches: link rule, filter engine, location controller, view models, public blocks, page templates, thin controls, both fixtures, Portfolio adapter, evidence records
+          timeline and working project links, filters and history, and can combine an
+          intro, project cards and single CV entries on one page from a file or a
+          URL. A client can reorder that page in JSON. The owner gets one record to
+          decide from.
+Touches: link rule, filter engine, location controller, view models, public blocks, page templates, composed page, thin controls, both fixtures, Portfolio adapter, evidence records
 Depends on: S22
 Blocked by: the owner's authorization to start plan slices 1 and 2
 Acceptance:
@@ -512,6 +515,13 @@ Acceptance:
   - S23.23 The report states what the proof establishes, what remains, and every contract change the two sites needed.
   - S23.24 No work on S24 or later exists in the repository.
   - S23.25 For every Portfolio checkpoint that uses a public or synthetic reference dataset, prove the fixture consumed the same recorded inputs as the reference under S22.3-S22.4. Capture checksums from actual responses in fresh browser contexts. Any mismatch or missing observation fails the gate before scoring parity for that case.
+  - S23.26 M1 passes: `Hero`, `ProjectCard`, `RoleEntry` and `EducationEntry` render in Portfolio's existing layouts from the installed package and match the recorded outline.
+  - S23.27 M2 and M3 pass in the isolated client with one tarball, one payload checksum, and unchanged page and mapping source files. Any difference in headings, text, cards, links, entries or their order fails the gate.
+  - S23.28 M4 passes, proving that the HTTP run reads the served payload and the bundled run does not.
+  - S23.29 M5 passes with no rebuild: the order, choice and omission of sections and items change through the served JSON alone.
+  - S23.30 M6 passes for every listed invalid layout, and the validator's unit tests exercise each rejection branch with a valid counterpart.
+  - S23.31 M7 passes, so a developer-arranged page and a JSON-arranged page give the same outline from the same blocks.
+  - S23.32 `ComposedPage` renders the kinds hero, roles, education and projects. The remaining kinds are not accepted by the validator until the slice that renders them.
 Out of scope: finished styling, remaining blocks and controls, full Projects
 matrices, final stats, heading and scroll parity, and starting S24. Thin
 fixture pages and controls are sufficient for S23's specified observations.
@@ -535,7 +545,7 @@ Out of scope: page content, and moving Masthead into the package.
 Status: todo
 Delivers: A developer can publish the full Portfolio CV or a compact version
           with only the sections they want.
-Touches: view models, public blocks, page templates, stylesheet, both fixtures
+Touches: view models, public blocks, page templates, composed page, stylesheet, both fixtures
 Depends on: S24
 Acceptance:
   - S25.1 Every CV block in the contract renders in the Portfolio fixture from the frozen snapshot, including plain-text phone, focus line, side dates, location, company link, badges, chips, impact, years and quote.
@@ -544,7 +554,9 @@ Acceptance:
   - S25.4 Rich text appears only through named slots, and plain strings containing markup render as text.
   - S25.5 `/client-demo/about` shows header, selected roles and contributions in its own order, with no element, gap or link for the omitted sections.
   - S25.6 CV screenshots match at both sizes and in both modes, or the difference is a recorded, approved exception.
-Out of scope: public blocks for summary, achievements and education.
+  - S25.7 `CVSummary`, `AchievementList` and `EducationList` are exported from "./blocks", render on a client page without a CV model, and are the modules the CV page uses.
+  - S25.8 `ComposedPage` accepts and renders summary, quote, achievements, tech-overview, contributions and career-timeline sections, each with positive and negative validator tests.
+Out of scope: loading CV data inside the package.
 
 ## S26 — Complete Projects
 Status: todo
@@ -573,7 +585,7 @@ Out of scope: filter features the site and the plan do not have.
 Status: todo
 Delivers: A visitor can go from Home to the right projects, and a developer can
           build a different Home from the same pieces.
-Touches: view models, public blocks, page templates, stylesheet, both fixtures
+Touches: view models, public blocks, page templates, composed page, stylesheet, both fixtures
 Depends on: S25, S26
 Acceptance:
   - S27.1 `Hero`, `StatGrid`, `CategoryGrid`, `TechStack` and `RecentProjects` render in the Portfolio fixture from the frozen snapshot, with icons, descriptions and category labels.
@@ -582,6 +594,7 @@ Acceptance:
   - S27.4 The client Home shows an introduction, selected case studies in a grid and a brief timeline with its own theme, and reflows at 390 px with no horizontal overflow.
   - S27.5 Home screenshots match at both sizes and in both modes, or the difference is a recorded, approved exception.
   - S27.6 Before enabling the client theme, render the client Home's `ProjectCard` grid and `RoleTimeline` from the installed public blocks with only the package stylesheet applied. At 1440 and 390 px, require a visible client-owned timeline heading, the expected headings, links and role entries in the accessibility tree, and no overlapping or clipped content. At 390 px, require every card to fit within the layout, with the same count and order as desktop and no horizontal page overflow. Record the active stylesheets, DOM assertions and screenshots at both widths. Missing evidence, a layout or markup failure, or client theme CSS in this run fails S27.6. S27.4 separately checks the same composition with the client theme.
+  - S27.7 `ComposedPage` accepts and renders statistics, categories and technologies sections, each with positive and negative validator tests. M2-M7 still pass.
 Out of scope: deriving Home links inside the package.
 
 ## S28 — Verify the consumers and release
@@ -596,7 +609,7 @@ Acceptance:
   - S28.2 The package checks pass on React 18 and 19 and on Node 18.15, separately from the fixtures.
   - S28.3 The builder fixture satisfies P47, reported separately from the React results.
   - S28.4 The report uses the manifest's label, `deployed-site parity` or `pinned reference parity`.
-  - S28.5 Documentation lists the supported blocks, props, slots and tokens, and marks "./blocks" as prerelease.
+  - S28.5 Documentation lists the supported blocks, props, slots and tokens, documents the JSON section list with a complete example, and marks "./blocks" as prerelease.
   - S28.6 The package carries the approved licence text and metadata, a real prerelease version, and a prerelease dist-tag.
   - S28.7 A dry run lists the files of the tarball that passed S28.1-S28.5.
   - S28.8 The published archive's checksum equals the verified one.

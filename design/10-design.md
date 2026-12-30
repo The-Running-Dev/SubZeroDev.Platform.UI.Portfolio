@@ -344,6 +344,8 @@ writer detects and reports it rather than guessing which tree is authoritative.
 | filter engine | parsing, precedence, selection, date rules, actions, serialization, results | view models | pure functions |
 | internal primitives | section, row, card, tag list, link list, statistic and empty-state layout | link rule, React | nothing public |
 | public blocks | one section or control each, its markup, accessibility and class names | primitives, view-model types, React | individually importable components |
+| host data source (host-owned) | where the client's JSON comes from, its validation, and the mapping to block props | host loader | typed content for the host's page |
+| composed page | rendering the sections a layout lists, in its order; layout validation | public blocks, view-model types | one page component and its validator |
 | page templates | default order and composition of Home, CV and Projects; model validation | blocks, engine, validators | the three existing page components |
 | location controller | current query, the pending write, incoming navigation, subscriptions | engine, host ports | one controller in the browser entry |
 | package stylesheet | block layout defaults and tokens | public class names | the existing stylesheet entry |
@@ -463,11 +465,32 @@ client tree matches the server's.
 A template validates its model, asks the engine for results where it needs
 them, and composes blocks. A section that is absent from the model produces no
 markup and no navigation entry. A client page skips templates and places
-blocks in its own layout with the same props. Projects has separate heading,
+blocks in its own layout with the same props. It can place a single role,
+education entry or project card on its own: list blocks render each item
+through the public entry block, so one entry looks the same alone or in a list.
+Projects has separate heading,
 statistics, results and card blocks. Portfolio supplies the category-summary
 subtitle and the callbacks for showing results after an effective dropdown or
 Updated change and returning to filters. The host owns the scroll targets and
 focus. Both callbacks leave history writes to the filter controller.
+
+### A client page gets its content
+
+1. The host obtains one JSON payload from its configured source, either a file
+   bundled with the site or a URL.
+2. The host validates its own records and maps them to typed content. It passes
+   the payload's section list through unchanged. This step does not know which
+   source was used.
+3. The package validates the content and the section list together: known kinds,
+   unique section ids, and only items the content supplies.
+4. The composed page renders the listed sections in order. Until validation
+   succeeds the host shows its own loading or error state and no partial page.
+
+A developer who wants a layout JSON cannot express skips steps 3 and 4 and
+places the blocks in code.
+
+Changing the source changes one host setting. Blocks take content through props
+and never load it, so the package has no part in the choice.
 
 ### Standing builder
 
@@ -737,6 +760,27 @@ Chosen: tags stay strings and links are attached by label.
 Rejected: **turning each tag into an object**, which changes the type existing
 inputs use. Rejected: **a second linked-tag list**, which can disagree with the
 list used for filtering.
+
+### Host-owned loading versus blocks that load data
+
+Chosen: the host loads and maps JSON, and blocks receive props.
+
+Rejected: **blocks that accept a URL or source id**. Each block would need
+loading, error and cache behavior, and one page could show data from two
+moments. Rejected: **requiring the Data.Json entry**, which would force a loader
+on hosts that already have one. A host may still use it.
+
+### A section list that selects content versus other JSON layouts
+
+Chosen: JSON lists sections by kind, with an optional heading and item ids. The
+content sits beside it, so reordering never edits content.
+
+Rejected: **sections that carry their own content**. Moving a card would mean
+moving its record, and one item shown twice would be stored twice. Rejected:
+**a component tree with props in JSON**. It would make every block prop a
+persisted format and let a client build an inaccessible page. Rejected:
+**skipping sections that fail validation**. A typing error would silently
+remove part of a published page.
 
 ### Two sites versus one parity site
 

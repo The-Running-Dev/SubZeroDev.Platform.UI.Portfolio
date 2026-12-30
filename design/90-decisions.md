@@ -980,4 +980,42 @@ client install before the go or no-go. The earlier gate decision remains in
 effect with this scope clarification. Full Projects parity, the remaining
 features and release follow only after a passing gate and the owner's go.
 
+### 2026-12-30 — The gate proves composition from small pieces and a data-source switch
+
+Context: S23 proved that a client can reuse a whole `RoleTimeline`. It did not
+prove that a client can assemble one page from pieces of Home, Projects and CV,
+or change where that page's data comes from. Summary, achievements and education
+had no public block.
+
+Chosen (proposed by the owner): add composition and data-source cases (M1-M4, M7) to S22 and S23 beside the existing
+parity checks. Single roles and education entries become public blocks, and
+every CV section gets one. The host loads and maps its JSON, bundled or over
+HTTP.
+
+Rejected: **`RoleTimeline` with one role as the single entry** — it brings the
+list's markup with it. **blocks that load their own data** — each would need
+loading and error behavior, and a page could mix data from two moments. **leave
+the case to S27** — the owner would decide on the gate without knowing whether
+free composition works.
+
+Reversibility: cheap before publication.
+
+### 2026-12-30 — Clients can choose and reorder sections in JSON
+
+Context: the composition proposal assumed that developers own layout and JSON
+supplies only content. The owner was asked who controls page layout.
+
+Chosen (by the owner): clients too, through JSON. `ComposedPage` renders a
+validated section list that selects from supplied content by kind and item id.
+M5 and M6 test reordering and rejection in S23. Developers can still arrange
+blocks in code. An editing interface remains a non-goal.
+
+Rejected: **developer-owned layout only** — clients would need a code change to
+move a section. **content inside each section** — reordering would edit
+content. **a component tree with props in JSON** — every block prop would
+become a persisted format. **skip invalid sections** — part of a page would
+vanish without an error.
+
+Reversibility: moderate; client JSON files depend on the format once published.
+
 ## Open
