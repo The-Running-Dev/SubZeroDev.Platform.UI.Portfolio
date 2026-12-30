@@ -185,3 +185,12 @@ test("every class, custom property and attribute of the blocks is in the package
   const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
   assert.match(css, /@media \(hover: none\) \{\s*\.szd-portfolio-technology-more \{\s*display: block/);
 });
+
+test("S24.2 ThemeToggle shows the theme it is given and asks for the other one", () => {
+  const labels = { light: "Light theme", dark: "Dark theme" };
+  assert.equal(render(blocks.ThemeToggle, { value: "dark", labels, onChange() {} }), '<button type="button" class="szd-portfolio-theme-toggle" data-szd-portfolio-theme="dark"><span>Dark theme</span></button>');
+  assert.equal(render(blocks.ThemeToggle, { value: "light", labels, onChange() {}, id: "t", className: "mine" }), '<button type="button" id="t" class="szd-portfolio-theme-toggle mine" data-szd-portfolio-theme="light"><span>Light theme</span></button>');
+  const asked = [];
+  for (const value of ["light", "dark", "dark"]) blocks.ThemeToggle({ value, labels, onChange: (next) => asked.push(next) }).props.onClick();
+  assert.deepEqual(asked, ["dark", "light", "light"], "it holds no value of its own");
+});

@@ -1,6 +1,6 @@
 # Fixtures
 
-Evidence for slices S22 and S23. Nothing here is packed: `package.json` ships `src` only.
+Evidence for slices S22 to S24. Nothing here is packed: `package.json` ships `src` only.
 [`design/20-contract.md`](../design/20-contract.md), "Evidence records", owns the record formats and the comparison rules.
 
 | Folder | Holds |
@@ -15,7 +15,7 @@ Evidence for slices S22 and S23. Nothing here is packed: `package.json` ships `s
 | `expected/composition` | the M1 reference outline and the expected M2-M11 runs |
 | `portfolio` | the Portfolio site (Docusaurus) built from the package: its data mapping, old links, router and pages |
 | `client-site` | an unrelated client site (Vite) built from the package: its own records, routes and JSON layout |
-| `harness` | the browser harness, the comparisons and the S23 gate |
+| `harness` | the browser harness, the comparisons, the S23 gate and the S24 header and Node 18.15 checks |
 
 `expected/legacy-differences.json` lists every place where the fixture is meant to differ from the reference, or where the reference surprised the plan.
 
@@ -34,6 +34,14 @@ node fixtures/harness/gate.mjs           # run the gate and write evidence/gate-
 node fixtures/harness/gate.mjs --check   # run the gate and leave the record alone
 ```
 
+The S24 checks cover the two headers. `header.mjs` drives the reading settings and the phone menu in both built sites, takes their header screenshots and compares Portfolio's with the live site's. `node18.mjs` installs the packed package on Node 18.15 in an empty project without Masthead and runs its tests there.
+
+```bash
+node fixtures/harness/header.mjs                 # build both sites, run the checks, write evidence/header-record.json
+node fixtures/harness/header.mjs --work <folder> # the same on the build that gate.mjs --work <folder> left
+node fixtures/harness/node18.mjs
+```
+
 An item that is missing, skipped or inconclusive fails the gate. `lib.mjs` starts each browser clock one minute early and moves it to the fixed time, because a clock cannot be paused at a time it has already passed.
 
 They need Playwright with Chromium, which is not a dependency of this package. `npm test` needs no browser: `test/baseline.test.mjs` checks the stored records.
@@ -48,6 +56,15 @@ The manifest pins each part. Run the build image by digest, unpack the overlay (
 - The clock is fixed at `2025-08-15T12:00:00Z`, UTC. History cases advance it by hand, so 199 ms and 200 ms are exact. Screenshots use the snapshot's capture time, so that card ages read as they did on the live site.
 - `effective.Updated` is inferred from the visible results: it is `All Time` when a result lies outside the displayed range, and the displayed range otherwise.
 - M1 covers the page content. The site header and footer are left out, as the contract says.
+
+## The two headers (S24)
+
+- Both sites use Masthead themselves. The package neither imports nor asks for it.
+- The package draws the text-size, reader-mode and theme controls. Each site owns the values, the storage keys and what a value changes on the page.
+- Portfolio's live header has no reader-mode control, so the fixture offers it at the foot of the page and the header stays comparable.
+- The reference's phone menu opens as a strip 36 px high. The open menu is therefore compared with `evidence/screenshots/portfolio-bcc4f78-menu-fix`: the same reference with the one style rule from the Portfolio repository's PR 26. Only the menu itself is compared, because the page beside it is styled in later slices.
+- A pixel counts as different when a colour channel is more than 8 of 255 apart. `evidence/header-exceptions.json` lists the approved differences.
+- Docusaurus opens and closes its phone menu but leaves the focus where it was. Portfolio's header moves the focus in, keeps it there, closes on Escape and gives it back.
 
 ## The S18.5 timeout (S22.6)
 

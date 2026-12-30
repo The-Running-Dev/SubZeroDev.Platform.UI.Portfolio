@@ -45,13 +45,16 @@ await guard('S23.2/client-install', 'installed outside the repository from the a
   const problems = [];
   if (folder.startsWith(await realpath(join(root, '..')))) problems.push('the install is inside the repository');
   const installed = Object.keys((await JSON.parse(await readFile(join(folder, 'node_modules/.package-lock.json'), 'utf8'))).packages);
-  for (const name of installed) if (/docusaurus|masthead|data-json/.test(name)) problems.push(`installed ${name}`);
+  for (const name of installed) if (/docusaurus|data-json/.test(name)) problems.push(`installed ${name}`);
+  // From S24 the client's own header uses Masthead. The client asks for it; the package never does.
+  const { dependencies, peerDependencies, optionalDependencies } = JSON.parse(await readFile(join(packageIn(folder), 'package.json'), 'utf8'));
+  if (/masthead/.test(JSON.stringify({ dependencies, peerDependencies, optionalDependencies }))) problems.push('the package asks for Masthead');
   if ((await lstat(packageIn(folder))).isSymbolicLink()) problems.push('the package is a link');
   const same = await checksum(join(packageIn(folder), 'src')) === await checksum(join(packageIn(portfolio.folder), 'src'));
   if (!same) problems.push('the two sites hold different package files');
   const imports = new Set();
   for (const file of await listing(join(folder, 'src'))) for (const [, name] of (await readFile(file, 'utf8')).matchAll(/(?:from|import)\s+'([^'.][^']*)'/g)) imports.add(name);
-  const allowed = ['react', 'react-dom/client', 'subzerodev-platform-ui-portfolio', 'subzerodev-platform-ui-portfolio/blocks', 'subzerodev-platform-ui-portfolio/browser', 'subzerodev-platform-ui-portfolio/styles.css'];
+  const allowed = ['react', 'react-dom/client', 'subzerodev-platform-ui-portfolio', 'subzerodev-platform-ui-portfolio/blocks', 'subzerodev-platform-ui-portfolio/browser', 'subzerodev-platform-ui-portfolio/styles.css', 'subzerodev-platform-ui-masthead/react', 'subzerodev-platform-ui-masthead/masthead.css'];
   for (const name of imports) if (!allowed.includes(name)) problems.push(`the client imports ${name}`);
   item('S23.2/client-install', 'one archive in both sites, installed outside the repository; the client uses public entries only', `${archive.digest}; ${installed.length} installed packages; client imports ${[...imports].sort().join(', ')}`, problems);
 });
@@ -175,11 +178,17 @@ await guard('C13/unlinked', 'research is text', async () => {
 });
 await guard('S23.4/shared-timeline', 'the same timeline in both sites', async () => {
   const { page, context } = await clientPage('/');
-  const seen = await page.evaluate(() => ({ heading: document.querySelector('.szd-portfolio-role-timeline h2')?.textContent, sheets: document.styleSheets.length, foreign: [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).flatMap((rule) => rule.selectorText ?? []).filter((selector) => !selector.includes('szd-portfolio')) }));
+  const seen = await page.evaluate(() => ({ heading: document.querySelector('.szd-portfolio-role-timeline h2')?.textContent, ...(() => {
+    // The site's own styles are for its header. A selector of theirs that matches the timeline is a second stylesheet for it.
+    const selectors = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).flatMap((rule) => rule.selectorText ?? [...(rule.cssRules ?? [])].map((inner) => inner.selectorText));
+    const parts = [...document.querySelectorAll('.szd-portfolio-role-timeline, .szd-portfolio-role-timeline *')];
+    const reaching = selectors.filter((selector) => parts.some((part) => part.matches(selector)));
+    return { own: reaching.filter((selector) => selector.includes('szd-portfolio')).length, foreign: reaching.filter((selector) => !selector.includes('szd-portfolio')) };
+  })() }));
   const timeline = await readFile(join(packageIn(client.demo.folder), 'src/blocks.js'), 'utf8');
   const pages = await readFile(join(packageIn(portfolio.folder), 'src/pages.js'), 'utf8');
   const shared = /export function RoleTimeline\b/.test(timeline) && /import \{[^}]*\bRoleTimeline\b[^}]*\} from ["']\.\/blocks\.js["']/.test(pages);
-  item('S23.4/shared-timeline', 'RoleTimeline comes from blocks.js in both sites; the client shows it under its own heading with only the package stylesheet', `client heading "${seen.heading}", ${seen.sheets} stylesheet`, [...(shared ? [] : ['the CV page uses another timeline']), ...(seen.heading === 'Where I have worked' ? [] : ['the client heading is missing']), ...(seen.sheets === 1 ? [] : ['more than one stylesheet']), ...seen.foreign.map((selector) => `styles ${selector}`)]);
+  item('S23.4/shared-timeline', 'RoleTimeline comes from blocks.js in both sites; the client shows it under its own heading and only the package styles reach it', `client heading "${seen.heading}", ${seen.own} package rules`, [...(shared ? [] : ['the CV page uses another timeline']), ...(seen.heading === 'Where I have worked' ? [] : ['the client heading is missing']), ...(seen.own > 0 ? [] : ['the package stylesheet is missing']), ...seen.foreign.map((selector) => `styles ${selector}`)]);
   await context.close();
 });
 

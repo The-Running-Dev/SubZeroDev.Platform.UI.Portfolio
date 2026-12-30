@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RoleTimeline, SectionNav } from 'subzerodev-platform-ui-portfolio/blocks';
 import 'subzerodev-platform-ui-portfolio/styles.css';
+import { Header } from './header.jsx';
 import { pageModel } from './mapping.mjs';
 import { Profile, ProfileFromSource, ProfileInCode } from './profile.jsx';
 import { bundledRecords, readSettings } from './source.mjs';
@@ -34,8 +35,7 @@ function Site() {
   const [settings, setSettings] = useState();
   useEffect(() => { readSettings().then(setSettings); }, []);
   const Page = pages[route()];
-  if (!Page) return <main><h1>Not found</h1></main>;
-  return <main>{settings ? <Page settings={settings} /> : <p>Loading</p>}</main>;
+  return <><Header /><main>{!Page ? <h1>Not found</h1> : settings ? <Page settings={settings} /> : <p>Loading</p>}</main></>;
 }
 
 createRoot(document.getElementById('app')).render(<Site />);

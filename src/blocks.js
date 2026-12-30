@@ -1,6 +1,6 @@
 // Display blocks. They show values and report actions: no filter, date, URL or loading logic lives here (P39).
 import React from "react";
-import { ReaderModeControl, TextSizeControl } from "./controls.js";
+import { ReaderModeControl, TextSizeControl, ThemeToggle } from "./controls.js";
 import { CVText, EntryList, LabelList, ProjectCardView, Section, Title, entryLevel, itemId, labelsWith, linkElement, names, nothing, paragraph, periodText, slotMap } from "./elements.js";
 import { dateRangeLabels } from "./engine.js";
 import { selectLinkDestination } from "./links.js";
@@ -214,4 +214,4 @@ export function RecentProjects({ projects, collapsedTagCount, ...block }) {
   return h(EntryList, { block, name: "szd-portfolio-recent-projects", listName: "szd-portfolio-project-grid", items: projects, render: (project) => h(ProjectCard, { project, collapsedTagCount, renderLink: block.renderLink, headingLevel: entryLevel(block) }) });
 }
 
-export { ReaderModeControl, TextSizeControl };
+export { ReaderModeControl, TextSizeControl, ThemeToggle };
