@@ -180,12 +180,12 @@
   {
    "id": "portfolio/screenshot/portfolio-cv-side-dates-390x844-dark.png",
    "result": "pass",
-   "detail": "1988 pixels differ in 30,157,267,205 (phone-location)"
+   "detail": "1994 pixels differ in 30,157,267,205 (phone-location)"
   },
   {
    "id": "portfolio/screenshot/portfolio-cv-side-dates-390x844-light.png",
    "result": "pass",
-   "detail": "2006 pixels differ in 30,157,267,205 (phone-location)"
+   "detail": "2011 pixels differ in 30,157,267,205 (phone-location)"
   },
   {
    "id": "portfolio/screenshot/portfolio-cv-side-dates-1440x900-dark.png",
@@ -200,22 +200,22 @@
   {
    "id": "portfolio/whole-page/390-dark",
    "result": "pass",
-   "detail": "443 texts and pictures match in place, size and style, and 1 differs (phone-location)"
+   "detail": "443 texts and pictures match in place, size and style, and 1 differs (phone-location); 146 pixels differ, at the arrows after links"
   },
   {
    "id": "portfolio/whole-page/390-light",
    "result": "pass",
-   "detail": "443 texts and pictures match in place, size and style, and 1 differs (phone-location)"
+   "detail": "443 texts and pictures match in place, size and style, and 1 differs (phone-location); 147 pixels differ, at the arrows after links"
   },
   {
    "id": "portfolio/whole-page/1440-dark",
    "result": "pass",
-   "detail": "444 texts and pictures match in place, size and style"
+   "detail": "444 texts and pictures match in place, size and style; 138 pixels differ, at the arrows after links"
   },
   {
    "id": "portfolio/whole-page/1440-light",
    "result": "pass",
-   "detail": "444 texts and pictures match in place, size and style"
+   "detail": "444 texts and pictures match in place, size and style; 137 pixels differ, at the arrows after links"
   }
  ],
  "screenshots": [
@@ -237,7 +237,7 @@
   },
   {
    "file": "portfolio-cv-side-dates-1440x900-dark.png",
-   "digest": "sha256:d4bef34f344c4cb06d4219bfe6ede84d4d5825e81a3a8555739b9d58584578f2"
+   "digest": "sha256:e062dc143417253a742aa43b419e50d0c6acb0c323783899619403e35e0d12a0"
   },
   {
    "file": "client-about-1440x900-dark.png",
@@ -261,7 +261,7 @@
   },
   {
    "file": "portfolio-cv-side-dates-390x844-dark.png",
-   "digest": "sha256:8285ac97cbee0dc9d1643383ffde09b1a4c38b5295d53978b35335b0c45845b9"
+   "digest": "sha256:fec4db6b1e556bb19eb969b70e4ac5a8821d3253d373f9370a4e4d7cc3942e6b"
   },
   {
    "file": "client-about-390x844-dark.png",

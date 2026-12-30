@@ -218,7 +218,10 @@ export function TechStack({ technologies, renderIcon, ...block }) {
     // The names show on hover and focus, and always where the device cannot hover (see the stylesheet).
     return h("li", { className: "szd-portfolio-technology", key: technology.id, ...itemId(technology.id), tabIndex: more.length > 0 && !linked ? 0 : undefined },
       linkElement(technology.link ?? { label: technology.label }, content, block.renderLink),
-      more.length === 0 ? null : h("p", { className: "szd-portfolio-technology-more" }, more.join(", ")));
+      more.length === 0 ? null : h("div", { className: "szd-portfolio-technology-more" },
+        // The box repeats the name for the eye only.
+        h("p", { className: "szd-portfolio-technology-more-title", "aria-hidden": "true" }, technology.label),
+        h("ul", { className: "szd-portfolio-technology-names" }, more.map((name, index) => h("li", { key: `${index}-${name}` }, name)))));
   })));
 }
 

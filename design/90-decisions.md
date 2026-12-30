@@ -1140,4 +1140,20 @@ not open its summary. **neither** — a visitor can't see that there is more.
 
 Reversibility: cheap before publication.
 
+### 2026-12-30 — The names under a technology are a list in a box
+Context: `TechStack` showed the names under a technology, such as Dapper under
+ORM, as one line of text separated by commas. The live Home page shows them as
+labels in a box titled with the technology's name. The live box opens only on
+hover, and tapping a linked technology on a touch screen leaves the page.
+Chosen: a list in a box that opens on hover and on keyboard focus, with the
+technology's name repeated at the top for the eye only. A device without hover
+lists the names under the technology all the time. The owner chose this.
+Rejected:
+- **A separate arrow button that opens the box on touch screens** — the phone
+  page would keep the live length, but the arrow would have to leave the link
+  and every technology would gain a second control.
+- **The line of text** — it does not match the live page.
+Reversibility: moderate. The markup under a technology changes, in an entry
+point that is still a prerelease.
+
 ## Open

@@ -5,7 +5,7 @@ module.exports = {
   baseUrl: '/',
   // The saved text size and reader mode apply before the first paint. The controls take over once the scripts load.
   headTags: [{ tagName: 'script', attributes: {}, innerHTML: "try{var d=document.documentElement,s=localStorage.getItem('portfolio-text-size');if(s==='small'||s==='large')d.setAttribute('data-szd-portfolio-text-size',s);if(localStorage.getItem('portfolio-reader-mode')==='true')d.setAttribute('data-szd-portfolio-reader-mode','true')}catch(e){}" }],
-  presets: [['classic', { docs: false, blog: false, sitemap: false, theme: { customCss: [require.resolve('subzerodev-platform-ui-portfolio/styles.css'), './src/css/site.css', './src/css/cv.css', './src/css/projects.css'] } }]],
+  presets: [['classic', { docs: false, blog: false, sitemap: false, theme: { customCss: [require.resolve('subzerodev-platform-ui-portfolio/styles.css'), './src/css/site.css', './src/css/cv.css', './src/css/projects.css', './src/css/home.css'] } }]],
   themeConfig: {
     colorMode: { defaultMode: 'dark', disableSwitch: false, respectPrefersColorScheme: false },
     navbar: { hideOnScroll: false, items: [

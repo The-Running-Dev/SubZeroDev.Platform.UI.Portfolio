@@ -177,7 +177,7 @@ await guard('C13/unlinked', 'research is text', async () => {
   await context.close();
 });
 await guard('S23.4/shared-timeline', 'the same timeline in both sites', async () => {
-  const { page, context } = await clientPage('/');
+  const { page, context } = await clientPage('/plain.html');
   const seen = await page.evaluate(() => ({ heading: document.querySelector('.szd-portfolio-role-timeline h2')?.textContent, ...(() => {
     // The site's own styles are for its header. A selector of theirs that matches the timeline is a second stylesheet for it.
     const selectors = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).flatMap((rule) => rule.selectorText ?? [...(rule.cssRules ?? [])].map((inner) => inner.selectorText));

@@ -1,6 +1,6 @@
 # Fixtures
 
-Evidence for slices S22 to S26. Nothing here is packed: `package.json` ships `src` only.
+Evidence for slices S22 to S27. Nothing here is packed: `package.json` ships `src` only.
 [`design/20-contract.md`](../design/20-contract.md), "Evidence records", owns the record formats and the comparison rules.
 
 | Folder | Holds |
@@ -56,6 +56,13 @@ node fixtures/harness/projects.mjs --site <built reference>   # run the checks, 
 node fixtures/harness/projects.mjs --check                    # the same without the live page, and leave the record alone
 ```
 
+The S27 checks cover Home. `home.mjs` compares Portfolio's Home with the live page, clicks every link on it and compares what opens, reads the names under each technology by pointer, keyboard and touch, and checks the client's Home with its theme and with the package's stylesheet alone. With `--site` it also compares the whole page and records what each live link opens.
+
+```bash
+node fixtures/harness/home.mjs --site <built reference>   # run the checks, write evidence/home-record.json and expected/home-links.json
+node fixtures/harness/home.mjs --check                    # the same without the whole page, and leave the record alone
+```
+
 An item that is missing, skipped or inconclusive fails the gate. `lib.mjs` starts each browser clock one minute early and moves it to the fixed time, because a clock cannot be paused at a time it has already passed.
 
 They need Playwright with Chromium, which is not a dependency of this package. `npm test` needs no browser: `test/baseline.test.mjs` checks the stored records.
@@ -95,6 +102,17 @@ The manifest pins each part. Run the build image by digest, unpack the overlay (
 - Screenshots are compared down to the end of the page's content. The footers differ: the fixture's holds the reader-mode control.
 - `evidence/projects-record.json` names the differences from the live page. In the dark theme Back to Filters can be read, where the live button has blue text on the same blue. View more stays on one line beside a long date, where the live page breaks it in two.
 - Portfolio scrolls and moves the focus itself. The package only says when.
+
+## Home (S27)
+
+- `expected/home-links.json` holds what each link of the live Home opens: the address, the count, the choice in each drop-down and the projects in order.
+- The live SQL link opens an empty page: its tag matches part of "PostgreSQL" when the link is made and no whole tag when the page opens. The fixture keeps the link as it is.
+- `fixtures/portfolio/src/css/home.css` holds Portfolio's own look, with the box under a technology.
+- `evidence/home-record.json` names the differences from the live page. A long project title breaks over two lines, where the live title pushes the round link out of its card. On a touch screen the names under a technology are always listed.
+- `harness/pixels.mjs` also reports pale areas. An earlier version passed colours up to 8 of 255 apart, and missed faint dark-theme backgrounds on the CV and Projects pages. S27 corrected both pages.
+- The first difference moves what lies below it by part of a pixel. Where a screenshot differs, the check gives the titles one line, as on the live page, and compares again.
+- The client's `plain.html` renders the same Home component with the package's stylesheet and no other. The gate checks the shared timeline there. `home.css` is the client's theme.
+- The single CV blocks without a CV model moved from the client's Home to `/notebook`.
 
 ## The S18.5 timeout (S22.6)
 

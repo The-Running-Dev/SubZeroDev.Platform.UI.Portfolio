@@ -137,7 +137,7 @@
   {
    "id": "portfolio/screenshot/projects-empty-390x844-dark.png",
    "result": "pass",
-   "detail": "8779 pixels differ in 87,675,302,719 (dark-back-button)"
+   "detail": "9780 pixels differ in 84,674,304,724 (dark-back-button)"
   },
   {
    "id": "portfolio/screenshot/projects-empty-390x844-light.png",
@@ -147,7 +147,7 @@
   {
    "id": "portfolio/screenshot/projects-empty-1440x900-dark.png",
    "result": "pass",
-   "detail": "8779 pixels differ in 612,670,827,714 (dark-back-button)"
+   "detail": "9780 pixels differ in 609,669,829,719 (dark-back-button)"
   },
   {
    "id": "portfolio/screenshot/projects-empty-1440x900-light.png",
@@ -341,7 +341,7 @@
   {
    "id": "portfolio/whole-page/empty-1440-dark",
    "result": "pass",
-   "detail": "15 texts and 4 drop-downs match, 8779 pixels differ in 612,694,827,738 (dark-back-button)"
+   "detail": "15 texts and 4 drop-downs match, 9780 pixels differ in 609,693,829,743 (dark-back-button)"
   },
   {
    "id": "portfolio/whole-page/empty-1440-light",
@@ -401,7 +401,7 @@
   {
    "id": "portfolio/whole-page/unmatched-technology-1440-dark",
    "result": "pass",
-   "detail": "14 texts and 4 drop-downs match, 8779 pixels differ in 612,646,827,690 (dark-back-button)"
+   "detail": "14 texts and 4 drop-downs match, 8992 pixels differ in 609,645,829,690 (dark-back-button)"
   },
   {
    "id": "portfolio/whole-page/unmatched-technology-1440-light",
@@ -869,7 +869,7 @@
   },
   {
    "file": "projects-expanded-1440x900-light.png",
-   "digest": "sha256:b9988bd6a44d85ce9813ea4ba9d85847e93f5b0c8c03388e1d451497e87acdde"
+   "digest": "sha256:52878a28ebaa757419a5f981610bb01073f2d85d32ed20d3fc6a14ea8f073c84"
   },
   {
    "file": "projects-default-1440x900-dark.png",
@@ -885,7 +885,7 @@
   },
   {
    "file": "projects-expanded-1440x900-dark.png",
-   "digest": "sha256:40994bf25f7658d37f2df17f692bb7d3d37bb7a2abda78b541f1227cfb9b1e70"
+   "digest": "sha256:f0a65179c7d2666645fa3a083ab945f52fb1735359aa2946d15e2ceaaf838ecf"
   },
   {
    "file": "projects-default-390x844-light.png",
@@ -901,7 +901,7 @@
   },
   {
    "file": "projects-expanded-390x844-light.png",
-   "digest": "sha256:059b888febc05b97482c67e7c5d6bec0bff64cc91f0810495be4a7e7986e6a64"
+   "digest": "sha256:92f5e03f114fbb048d39142ea074648af47c16863a34d1f0756f7041bafd8c9a"
   },
   {
    "file": "projects-default-390x844-dark.png",
@@ -917,7 +917,7 @@
   },
   {
    "file": "projects-expanded-390x844-dark.png",
-   "digest": "sha256:36979254359b549b10055930346efb7c4695795c7b48e138d5fbfa19fb52a12b"
+   "digest": "sha256:a39d52d16a1a0efb2dbe785d51153c15fdd90fffa933526660bf2126a39e2548"
   }
  ]
 }

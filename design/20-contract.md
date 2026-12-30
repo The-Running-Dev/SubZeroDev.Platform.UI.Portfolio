@@ -1557,7 +1557,10 @@ and a CV block those of `CVBlockProps`. All of them are declared in source.
   whether it names the theme in use or what a click does.
 - Control labels have short English defaults and every one can be replaced.
   They name controls; no product copy has a default.
-- Sub-technologies are reachable by keyboard and touch, not only by hover.
+- Sub-technologies are reachable by keyboard and touch, not only by hover. They
+  are a list in a box that opens on hover and on focus. The box repeats the
+  technology's name for the eye only. A device without hover shows the list in
+  place all the time, without the repeated name.
 - Every CV section kind has a public block, and the CV page uses it.
 - `RoleTimeline` renders each role through `RoleEntry`, `EducationList` each item
   through `EducationEntry`, and `RecentProjects` each project through
