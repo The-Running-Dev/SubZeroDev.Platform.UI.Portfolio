@@ -854,4 +854,230 @@ Context: `.claude/settings.json` ran `pwsh … tools/Measure-Session.ps1` on `Se
 Chosen: remove this repository's `hooks.SessionEnd` entry, in the AgentKit sync to `v2026.10.06.1`. Nothing else in `settings.json` changes.
 Rejected: point it at `measure-session.ts` — the global hook already runs that script, so every session would be logged twice; leave it — it keeps failing at every session end.
 
+### 2026-12-29 — The brief becomes composable UI for client sites
+
+Context: the CV, Projects and Home features live outside the package, and the
+package cannot be used to assemble a different site.
+
+Chosen: replace the builder brief. The builder is built and keeps its
+obligations; its design and contract text stays in the documents under its own
+headings.
+
+Rejected: **a separate package for blocks** — templates and blocks must share
+one implementation. **remove the builder's design text** — the code still has to
+meet it.
+
+Reversibility: moderate. Nothing is published.
+
+### 2026-12-29 — One filter engine, simple blocks
+
+Context: default pages and hand-assembled pages must filter identically, and
+history timing must be provable.
+
+Chosen (by the owner): one pure engine for parsing, selection, dates and
+results; blocks that display values and report actions; one controller that owns
+the pending write.
+
+Rejected: **extend the current URL controller** — each host would wire
+selection and dates itself. **a React provider with connected blocks** — filter
+blocks would work only inside it, and timing would be tested through rendering.
+
+Reversibility: expensive after publication, since both the blocks' props and the
+engine are public.
+
+### 2026-12-29 — Version-one models grow by optional fields
+
+Context: Portfolio needs fields the models lack, and the validators are strict.
+
+Chosen: optional fields, new CV section kinds, and a wider CV period. Links
+attach by label to the existing string lists.
+
+Rejected: **version-two models** — two validators and render paths for no
+published consumer. **tags as objects** — it changes the type inputs use today.
+
+Reversibility: moderate until the first release.
+
+### 2026-12-29 — Site differences are policy options
+
+Context: Portfolio and the client search, select, date and write history
+differently.
+
+Chosen: a closed policy with a generic default. Old-link translation is one
+resolver function supplied by the host, and unmatched old links use a hidden
+category that the host declares under a constant id.
+
+Rejected: **a Portfolio mode** — a consumer's rules in shared code. **a callback
+per rule** — tested logic would move into each site.
+
+Reversibility: moderate. New options are additive; changing one is not.
+
+### 2026-12-29 — Hosts report only navigations they did not make for the controller
+
+Context: a delayed write must never reach a history entry the person has left.
+
+Chosen: the port excludes the controller's own writes, so every report cancels
+the pending write.
+
+Rejected: **compare URLs to spot an echo** — neighbouring entries can share a
+URL. **listen to browser history directly** — it bypasses the host's router.
+
+Reversibility: moderate; it is part of every host's integration.
+
+### 2026-12-29 — Descending title is a recognized sort
+
+Context: the reviewed plan's gate cases choose descending title. The live site
+has no sort control, and only `newest` and `title` were recognized (2026-08-22).
+
+Chosen (by the owner): add `title-desc`. Only the Portfolio test site shows the
+control.
+
+Rejected: **force the same writes with a facet or Updated** — the owner
+kept the plan as written.
+
+Reversibility: cheap before publication.
+
+### 2026-12-29 — Clear All keeps the sort choice
+
+Context: the plan defines Clear All as a return to the clean selection and does
+not mention sort.
+
+Chosen: clear search, facets and Updated only. Sort orders results; it does not
+hide any.
+
+Rejected: **reset sort too** — a person would lose an ordering that filters
+nothing.
+
+Reversibility: cheap.
+
+### 2026-12-29 — A go or no-go decision separates proof from extraction
+
+Context: most cost follows the first working composition.
+
+Chosen: S22 and S23 end in a gate record. S24 waits for the owner's decision,
+and S28 waits for licence, ownership and authorization to publish.
+
+Rejected: **run the plan straight through** — the owner would decide after the
+cost was spent.
+
+Reversibility: cheap.
+
+### 2026-12-29 — Round 4 Portfolio parity and the decision gate
+
+Portfolio has Updated and orders projects by last-modified date. S23 uses
+Updated to force the child and colliding-tag round trips. The existing
+`newest` and `title` ids remain available to hosts. This supersedes “Descending
+title is a recognized sort.”
+
+Portfolio registers distinct fixed missing-category and missing-subcategory ids
+through public policy on every load. Both survive canonical reload and retain
+their distinct empty presentations. This supersedes the single hidden-category
+approach in “Site differences are policy options.” The case tables in the
+[public contract](20-contract.md#fixed-acceptance-cases) own the expected
+rendering, filter behavior and canonical history evidence.
+
+S22 and S23 deliberately cover the high-risk Projects behavior and independent
+client install before the go or no-go. The earlier gate decision remains in
+effect with this scope clarification. Full Projects parity, the remaining
+features and release follow only after a passing gate and the owner's go.
+
+### 2026-12-30 — The gate proves composition from small pieces and a data-source switch
+
+Context: S23 proved that a client can reuse a whole `RoleTimeline`. It did not
+prove that a client can assemble one page from pieces of Home, Projects and CV,
+or change where that page's data comes from. Summary, achievements and education
+had no public block.
+
+Chosen (proposed by the owner): add composition and data-source cases (M1-M4, M7) to S22 and S23 beside the existing
+parity checks. Single roles and education entries become public blocks, and
+every CV section gets one. The host loads and maps its JSON, bundled or over
+HTTP.
+
+Rejected: **`RoleTimeline` with one role as the single entry** — it brings the
+list's markup with it. **blocks that load their own data** — each would need
+loading and error behavior, and a page could mix data from two moments. **leave
+the case to S27** — the owner would decide on the gate without knowing whether
+free composition works.
+
+Reversibility: cheap before publication.
+
+### 2026-12-30 — Clients can choose and reorder sections in JSON
+
+Context: the composition proposal assumed that developers own layout and JSON
+supplies only content. The owner was asked who controls page layout.
+
+Chosen (by the owner): clients too, through JSON. `ComposedPage` renders a
+validated section list that selects from supplied content by kind and item id.
+M5 and M6 test reordering and rejection in S23. Developers can still arrange
+blocks in code. An editing interface remains a non-goal.
+
+Rejected: **developer-owned layout only** — clients would need a code change to
+move a section. **content inside each section** — reordering would edit
+content. **a component tree with props in JSON** — every block prop would
+become a persisted format. **skip invalid sections** — part of a page would
+vanish without an error.
+
+Reversibility: moderate; client JSON files depend on the format once published.
+
+### 2026-12-30 — Red-team corrections to composition and JSON layout
+
+Context: a review of the two decisions above found 18 problems. The owner
+decided F1-F5 and F7-F16 one at a time. F6 and F17 are settled by F4. F18 was a
+formatting error.
+
+Chosen (by the owner):
+- F1: entries keep the package's title-first markup and are styled to match
+  Portfolio. The order difference is recorded.
+- F2: education is titled by school, with the degree as an option.
+- F3: the expected result lists all text on the client page.
+- F4: S23 compares the whole Home and CV pages, so S23 builds their blocks.
+- F5: the JSON layout has a required version.
+- F7: category ids are checked only when the page supplies categories.
+- F8: the package's source functions support the composed page.
+- F9: items can be selected in every list, including achievements, badges and
+  chips.
+- F10: a section with empty content is left out.
+- F11: a missing rich-text slot rejects the page.
+- F12: the intro is first or absent.
+- F13: section ids are restricted and are link targets.
+- F14: the page is a neutral container.
+- F15: composition cases have their own evidence record.
+- F16: a failed HTTP load shows the bundled page with a visible notice. This
+  also applies when the served layout or content is invalid.
+
+Rejected: **the reference's markup order, or an order setting** (F1). **degree or
+school everywhere** (F2). **checking only listed items** (F3). **comparing only
+four pieces before the gate** (F4). **an optional version** (F5). **never or always
+checking categories** (F7). **client-only loading** (F8). **whole-list
+achievements and chips** (F9). **rejecting empty sections** (F10). **dropping the
+text silently** (F11). **an intro anywhere, or always required** (F12). **ids that
+only tell sections apart** (F13). **a main element in the page** (F14).
+**loosening the Projects record** (F15). **an error state on every failed load**
+(F16).
+
+Reversibility: F1, F2, F5, F9 and F13 are moderate once clients publish JSON or
+styles against them. The rest are cheap before publication.
+
+### 2026-12-30 — Four gate checks closed after the owner's review
+
+Context: the owner reviewed the corrected design and found four checks that
+could pass without proving what the plan promises.
+
+Chosen (by the owner):
+- M7 requires single entries and cards imported from the installed package and
+  rendered outside a list block.
+- M10 requires the package's source functions to load the composed page, with a
+  valid response and a validated fallback that retains the error.
+- M11 makes the missing rich-text slot a gate case.
+- The composition record is a tree with section ids. The orders M1 may accept
+  within an entry are listed and frozen before scoring.
+
+The list applies the title-first decision (F1) to CV projects and career
+periods too, because the reference also puts their year or period first.
+The owner confirmed both.
+
+Rejected: **matching text alone** — a one-item list or an empty wrapper would
+pass. **a comparator that reorders any entry** — it would hide a real move.
+
+Reversibility: cheap; evidence is not published.
+
 ## Open

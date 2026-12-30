@@ -1,92 +1,69 @@
-# Portfolio Builder brief
+# Brief — SubZeroDev.Platform.UI.Portfolio: composable UI for client sites
+
+This directory is the authoritative Round 4 plan. The brief defines scope.
+The [public contract](20-contract.md#fixed-acceptance-cases) owns the expected
+results and pass criteria, the [architecture](10-design.md) explains the
+integration, and the [slice plan](30-slices.md#outstanding) defines when to
+prove each case. The [decision log](90-decisions.md#2026-12-29--round-4-portfolio-parity-and-the-decision-gate)
+records which earlier decisions Round 4 supersedes.
 
 ## Problem
+Developers should be able to build a client site from the package's default Home, CV and Projects templates, or assemble their own layouts from individually importable components. Both paths support the client's content, theme, navigation and section order. The features already built for Portfolio are extracted into the package, and Portfolio is the reference for parity.
 
-The current Portfolio site is assembled by overlaying a small consumer checkout
-onto a Docusaurus template. Its effective CV, Portfolio, Projects, navigation,
-and visual behavior are therefore coupled to the template runtime, generated
-consumer data, and a deployment image whose contents are not recorded in the
-consumer repository. `SubZeroDev.Platform.UI.LandingPage` already supplies an
-auditable Node/Vite build, preview, merge, package, documentation, and delivery
-process, but its README/changelog site model does not render the Portfolio.
+## What we do instead today (and what it costs)
+The CV, Projects and Home features live in Docs-Template with Portfolio overrides. The package renders thinner versions of those pages and has no individually importable blocks.
 
-Create `subzerodev-platform-ui-portfolio` by transferring that delivery process
-onto a Portfolio-specific React/Vite builder. The builder reproduces the
-effective Portfolio presentation from a recorded clean overlay baseline while
-leaving Portfolio data, copy, branding, links, route composition, hosting, and
-deployment choices outside the package.
-
-## Required outcome
-
-The package provides:
-
-- a root React surface of strict, versioned Portfolio view models, validators,
-  pure renderers, deterministic selectors, and namespaced styles;
-- separate Node/Vite builder, browser, and Data.Json entrypoints;
-- `build`, `dev`, `preview`, `check`, and `merge` commands; package
-  documentation; a composite action; and a reusable Pages workflow adapted from
-  the clean LandingPage baseline;
-- an explicit Portfolio site configuration that declares routes, metadata,
-  source timing, consumer raw validation, projection, package validation,
-  styles, navigation, and branding capabilities;
-- build-time and browser-time source resolution that validates before rendering,
-  preserves explicit fallback provenance, and collects failures in declaration
-  order; and
-- provenance recording for the LandingPage baseline, Portfolio baseline, and
-  effective template-overlay inputs used to derive the implementation.
-
-## Ownership boundary
-
-Consumers own every product value and raw type, source identifier and source
-map, cache/refresh policy, copy, visual branding, assets, icon selection, route
-composition, links, host, credentials, and deployment decision. A consumer
-configuration declares every route beyond `/` and supplies every cross-route
-destination.
-
-The package owns the builder's control flow, the public Portfolio view models,
-validation of those models, projection timing and failure reporting, reusable
-presentation, safe defaults, the package DOM/CSS/export surface, and the
-auditable delivery mechanics. A consumer raw validator earns `TRaw`; its
-projection returns a package candidate; the package validator earns the view
-model. A cast cannot replace either validation boundary.
-
-## In scope
-
-- Porting the effective Portfolio overlay's masthead, CV, portfolio,
-  viewer-only Projects, enabled supporting controls, and visual behavior to
-  React/Vite without Docusaurus runtime imports
-- explicit per-source `build` or `browser` timing with validated external data
-- static build, development, preview, validation, merge, packed-consumer,
-  documentation, action, and reusable delivery workflows
-- strict model validation, explicit fallback, SSR/hydration, accessibility,
-  DOM/CSS namespace, visual-parity, and dependency-isolation fixtures
-- a recorded extraction provenance manifest
+## Who it is for
+Developers building client sites. Portfolio is the parity consumer; a fictional designer site proves independent use.
 
 ## Non-goals
-
-- embedding Portfolio JSON, authored YAML, generated data, remote URLs, copy,
-  branding, routes, icons, assets, credentials, or hosting defaults
-- README/changelog generic-site modes, arbitrary LandingPage adapters, and
-  their public compatibility promise
-- Docusaurus runtime dependencies, theme swizzles, private framework APIs, or
-  global Infima CSS ownership
-- Projects administration, editing, bulk actions, drag/drop, authentication,
-  API mutation, storage, sync, or audit history
-- silently accepting invalid input, partial source sets, implicit fallback,
-  inferred `/projects` or `/cv` routes, or unsafe raw HTML
-- modifying `SubZeroDev.Platform.UI.LandingPage` or `Portfolio`, migrating the
-  Portfolio consumer, publishing an npm version, deploying, or merging a pull
-  request as part of this work
+- The live Portfolio cutover.
+- A client-facing editing interface. Clients choose and order sections in JSON, without an editor.
+- Standalone builder composition.
+- Real client adoption.
+- Template admin editing, bulk actions and the debug panel.
+- Shipping Portfolio data, route names, aliases, theme or either fixture in the package archive.
+- Docusaurus runtime dependencies in the package.
 
 ## Definition of done
+- One package tarball installs into two separate app roots: a Docusaurus Portfolio fixture and a small React client host under `/client-demo/`.
+- The client installs and serves its production output from a directory outside the repository and uses only the documented API. It maps its own full catalog and owns routes and history. It uses no Docusaurus, workspace aliases, repository symlinks, Portfolio adapter or data, or copied filtering logic.
+- The client still works with its base path, Projects path and one tag renamed, using the same tarball.
+- Default templates are composed from the same blocks exported through `/blocks`.
+- The client combines an intro, project cards and individual experience and education entries on one page, in an order Portfolio does not use. The page renders the same from bundled JSON and from the same payload over HTTP, with no change to its page or mapping code.
+- A client can choose, omit and reorder sections and the items in every list, and repeat any section kind except the intro, by editing JSON only. The JSON layout carries a version. An invalid layout is rejected with the path of each problem and never renders in part. Developers can still arrange the same blocks in code.
+- When content over HTTP fails to load or validate, the client shows its bundled page with a visible notice that it isn't current.
+- Portfolio legacy views match the reproducible reference and frozen inputs. The canonical URL, history and independent client cases pass against their own fixed expectations. The contract specifies exact result IDs, counts, rendered states and writes, including the four Projects statistics and results navigation.
+- Visual checks pass at 1440×900 and 390×844, light and dark, with approved exceptions recorded.
+- Existing builder commands and supported inputs keep working.
+- Publication happens only after all release checks pass and the distribution and license terms are approved.
 
-The package is built from the recorded clean LandingPage and effective Portfolio
-baselines, is installable as a packed tarball, and has no Docusaurus dependency
-in its runtime graph. The builder validates build-time sources before rendering
-and browser-time sources before hydration; every exported validator has positive
-and rejection coverage; failures are ordered and visible; and no renderer
-receives partial or unvalidated data. The current Portfolio route set is proven
-through an explicit consumer fixture, while a root-only fixture proves no route
-is inferred. React 18 and 19 SSR/hydration, accessibility, DOM/CSS namespace,
-visual parity, action/workflow, and delivery checks pass. No source repository,
-consumer site, hosted deployment, or npm registry state changes.
+## Narrowest useful version
+Slices 1 and 2 (S22 and S23) capture the baseline and prove one working composition
+in both hosts. The four gate checks cover parent-qualified subcategories,
+colliding tag aliases, in-place card tags with search, and same-document
+history restoration. The Portfolio gate commits the real Updated control.
+Portfolio orders by last modified and has no sort control.
+
+Alongside those checks, the gate proves composition from small pieces across
+Home, Projects and CV, a change of data source for that composition, and a
+client reordering it in JSON. Portfolio's whole Home and CV page content is
+compared with the reference, so every Home and CV block is built before the gate.
+
+The gate deliberately includes significant Projects behavior because that
+behavior shapes the public API. Full Projects parity, finished styling and
+release verification follow only after a passing gate and the owner's explicit
+go decision.
+
+## Environment
+- React package; React 18 and 19. Package Node support is >=18.15; Masthead needs Node 22 and stays a host dependency.
+- Fixtures: Docusaurus (Portfolio) and a plain React host with browser links and the History API.
+- Public data: `projects.json`, `portfolioData.json`, `cvData.json`, frozen for parity runs.
+
+## Lifespan
+Maintained.
+
+## Assumptions and open questions
+- Assumed: lifespan is "maintained", since the plan ends in a published package for client sites.
+- Assumed: the builder keeps its current obligations (validated sources, explicit routes, no consumer defaults).
+- Assumed: slices 1 and 2 are not authorized to start by this brief.
