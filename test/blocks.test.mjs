@@ -111,7 +111,8 @@ test("tags collapse only when asked", () => {
   assert.doesNotMatch(render(blocks.ProjectCard, { project, collapsedTagCount: 2, expanded: true }) + render(blocks.ProjectCard, { project }), /more-tags/);
   assert.match(render(blocks.ProjectCard, { project, collapsedTagCount: 2 }), /aria-expanded="false" aria-label="View more: [^"]+">View more</);
   assert.match(render(blocks.ProjectCard, { project, collapsedTagCount: 3 }), /View more/, "the host may also shorten the summary");
-  assert.doesNotMatch(render(blocks.ProjectCard, { project }), /View more/);
+  assert.doesNotMatch(render(blocks.ProjectCard, { project }), /View more|project-footer/);
+  assert.match(render(blocks.ProjectCard, { project, collapsedTagCount: 2, age: { label: "Today" } }), /<div class="szd-portfolio-project-footer"><p class="szd-portfolio-project-age">.*<\/p><button.*<\/button><\/div><\/article>$/);
 });
 
 test("sub-technologies can be reached without hovering", () => {

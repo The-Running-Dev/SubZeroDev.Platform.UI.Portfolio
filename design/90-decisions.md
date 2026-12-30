@@ -1140,4 +1140,21 @@ not open its summary. **neither** — a visitor can't see that there is more.
 
 Reversibility: cheap before publication.
 
+### 2026-12-30 — Projects matches the live page exactly
+Context: S26.12 asks for matching Projects screenshots or a recorded, approved
+exception. Two differences were offered: a readable Back to Filters in the dark
+theme, and View more on one line beside a long date.
+Chosen (by the owner): neither. The Portfolio fixture copies the live button,
+whose dark text has the colour of its background, and lets View more break in
+two. To lay out both as the live page does, a card's date and View more now
+share a `szd-portfolio-project-footer` element. The package's own stylesheet
+gives it no layout.
+Rejected:
+- **Accept both** and **only the readable button** — the page would differ from
+  the live one.
+- **Style the two siblings without the element** — a grid does not shrink the
+  date and the button in the live proportions, so they break at other widths.
+Reversibility: cheap before publication. The colour and line break are the
+Portfolio's own styling.
+
 ## Open

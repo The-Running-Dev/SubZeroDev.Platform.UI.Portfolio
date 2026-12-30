@@ -31,10 +31,10 @@ test("S26.9 every independent case passes in the gate", async () => {
   assert.deepEqual([...ids, "C14/external", "C14/fragment", "G4"].filter((id) => !passed(gate.items, id)), []);
 });
 
-test("S26.12 only the named differences from the live page are accepted", () => {
-  assert.deepEqual(Object.keys(record.exceptions), ["dark-back-button", "view-more-line"]);
-  for (const item of record.items.filter((one) => /pixels differ/.test(one.detail ?? ""))) { assert.match(item.id, /dark/); assert.match(item.detail, /\(dark-back-button\)/); }
-  for (const item of record.items.filter((one) => /view-more-line/.test(one.detail ?? ""))) assert.match(item.id, /^portfolio\/whole-page\//);
+test("S26.12 no pixel differs from the live page", () => {
+  const compared = record.items.filter((item) => /^portfolio\/(screenshot|whole-page)\//.test(item.id));
+  assert.equal(compared.length, 40);
+  for (const item of compared) assert.match(item.detail, /no pixel differs/, item.id);
 });
 
 test("S26.12 every Projects screenshot is the recorded one", async () => {

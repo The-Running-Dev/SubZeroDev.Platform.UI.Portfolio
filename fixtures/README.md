@@ -93,7 +93,7 @@ The manifest pins each part. Run the build image by digest, unpack the overlay (
 - What the page read is checked before a case is scored. A run on other bytes fails.
 - `fixtures/portfolio/src/css/projects.css` holds Portfolio's own look. The package's stylesheet only sets the parts apart.
 - Screenshots are compared down to the end of the page's content. The footers differ: the fixture's holds the reader-mode control.
-- `evidence/projects-record.json` names the differences from the live page. In the dark theme Back to Filters can be read, where the live button has blue text on the same blue. View more stays on one line beside a long date, where the live page breaks it in two.
+- `evidence/projects-record.json` allows no differing pixel. That includes the live page's dark Back to Filters, whose text has the colour of its background, and View more, which breaks in two beside a long date. The owner chose to match both.
 - Portfolio scrolls and moves the focus itself. The package only says when.
 
 ## The S18.5 timeout (S22.6)

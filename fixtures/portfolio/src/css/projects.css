@@ -64,20 +64,23 @@ html[data-theme='light'] { --surface: #f2f4f6; }
 .szd-portfolio-project-grid .szd-portfolio-tag:disabled { border-color: var(--link); background: var(--link); color: #fff; cursor: not-allowed; opacity: 0.8; box-shadow: 0 1px 4px rgba(30, 64, 175, 0.2); }
 .szd-portfolio-more-tags { color: var(--fg-muted); font-size: 0.75rem; }
 
-.szd-portfolio-project-grid .szd-portfolio-project > .szd-portfolio-project-age { grid-column: 1; }
-.szd-portfolio-project-age { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.75rem; margin: 0; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+/* The date, Recent and View more are one flex line, as on the live page, where View more breaks in two beside a long date. */
+.szd-portfolio-project-footer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.szd-portfolio-project-age { display: contents; }
 .szd-portfolio-project-age > span { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
 [data-theme='dark'] .szd-portfolio-project-age-label { color: #67666e; }
 [data-theme='dark'] .szd-portfolio-project-grid .szd-portfolio-project { background: var(--surface); }
 .szd-portfolio-project-recent { padding: 0.2rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; animation: recent-pulse 2s infinite; }
 @keyframes recent-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .szd-portfolio-project-recent { animation: none; } }
-.szd-portfolio-view-more { grid-column: 2; justify-self: stretch; padding: 0.6rem 0 0 0.75rem; border: 0; border-top: 1px solid var(--rule); background: transparent; color: var(--link); font: inherit; font-size: 0.85rem; text-decoration: underline; white-space: nowrap; cursor: pointer; }
+.szd-portfolio-view-more { margin-left: auto; padding: 0; border: 0; background: transparent; color: var(--link); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
 .szd-portfolio-view-more:hover { color: var(--fg); }
-:not(.szd-portfolio-project-age) + .szd-portfolio-view-more { grid-column: 1 / -1; text-align: right; }
 
-.szd-portfolio-back-to-filters { display: block; margin: 3rem auto; padding: 0.75rem 1.5rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--link); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.05em; cursor: pointer; }
+.szd-portfolio-back-to-filters { display: block; margin: 3rem auto; padding: 0.75rem 1.5rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--link); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.05em; cursor: pointer; transition: 0.3s; }
 .szd-portfolio-back-to-filters:hover { border-color: var(--link); color: var(--fg); }
+/* The live button's text has the colour of its background in the dark theme. The owner chose to match it. */
+[data-theme='dark'] .szd-portfolio-back-to-filters { background: var(--link); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+[data-theme='dark'] .szd-portfolio-back-to-filters:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
 
 .szd-portfolio-results-hint { margin-bottom: 1.25rem; }
 .szd-portfolio-results-header .szd-portfolio-back-to-filters { margin-block: 0; }
