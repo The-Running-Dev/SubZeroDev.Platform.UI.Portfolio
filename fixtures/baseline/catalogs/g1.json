@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Frontend",
+    "subCategories": [
+      {
+        "name": "React",
+        "projects": [
+          {
+            "title": "FE React",
+            "lastModified": "2025-07-20T00:00:00.000Z",
+            "summary": "FE React summary."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Tooling",
+    "subCategories": [
+      {
+        "name": "React",
+        "projects": [
+          {
+            "title": "Tools React",
+            "lastModified": "2025-07-15T00:00:00.000Z",
+            "summary": "Tools React summary."
+          }
+        ]
+      }
+    ]
+  }
+]

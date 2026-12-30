@@ -1,0 +1,138 @@
+{
+  "owner": {
+    "name": "Mira Vale",
+    "line": "Identity and editorial design."
+  },
+  "jobs": [
+    {
+      "key": "lead",
+      "position": "Lead Designer",
+      "studio": "Studio North",
+      "from": "2021",
+      "current": true,
+      "topics": [
+        {
+          "name": "branding",
+          "work": true
+        },
+        {
+          "name": "research"
+        }
+      ]
+    },
+    {
+      "key": "independent",
+      "position": "Independent Designer",
+      "studio": "Self-employed",
+      "from": "2018",
+      "to": "2021",
+      "topics": []
+    }
+  ],
+  "studies": [
+    {
+      "key": "mdes",
+      "school": "Harbor School of Design",
+      "award": "MDes, Communication Design",
+      "years": "2016–2018"
+    }
+  ],
+  "work": [
+    {
+      "key": "exhibit",
+      "name": "Civic Exhibit",
+      "about": "Wayfinding for a public gallery.",
+      "field": "studio",
+      "topics": [
+        "branding",
+        "editorial"
+      ],
+      "url": "https://example.test/exhibit",
+      "urlLabel": "View exhibit"
+    },
+    {
+      "key": "atlas",
+      "name": "Atlas Identity",
+      "about": "Identity system for a map publisher.",
+      "field": "studio",
+      "topics": [
+        "branding"
+      ],
+      "url": "https://example.test/atlas",
+      "urlLabel": "View identity"
+    },
+    {
+      "key": "journal",
+      "name": "Book Journal",
+      "about": "Layouts for a quarterly journal.",
+      "field": "publishing",
+      "topics": [
+        "editorial"
+      ],
+      "updated": "2024-01-01",
+      "url": "https://example.test/journal",
+      "urlLabel": "View journal"
+    }
+  ],
+  "fields": [
+    {
+      "key": "studio",
+      "name": "Studio"
+    },
+    {
+      "key": "publishing",
+      "name": "Publishing"
+    }
+  ],
+  "layout": {
+    "version": 1,
+    "sections": [
+      {
+        "kind": "hero",
+        "id": "intro"
+      },
+      {
+        "kind": "roles",
+        "id": "now",
+        "heading": "Now",
+        "itemIds": [
+          "lead"
+        ]
+      },
+      {
+        "kind": "projects",
+        "id": "selected",
+        "heading": "Selected work",
+        "itemIds": [
+          "exhibit",
+          "atlas"
+        ],
+        "className": "wide"
+      },
+      {
+        "kind": "education",
+        "id": "training",
+        "heading": "Training",
+        "itemIds": [
+          "mdes"
+        ]
+      },
+      {
+        "kind": "roles",
+        "id": "earlier",
+        "heading": "Earlier",
+        "itemIds": [
+          "independent"
+        ]
+      },
+      {
+        "kind": "projects",
+        "id": "also",
+        "heading": "Also",
+        "itemIds": [
+          "journal"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "category": "Delivery",
+    "subCategories": [
+      {
+        "name": "Pipelines",
+        "projects": [
+          {
+            "title": "Recent",
+            "lastModified": "2025-07-01T00:00:00.000Z",
+            "summary": "Recent summary.",
+            "tags": [
+              "CI CD"
+            ]
+          },
+          {
+            "title": "Older",
+            "lastModified": "2024-12-01T00:00:00.000Z",
+            "summary": "Older summary.",
+            "tags": [
+              "CI-CD"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

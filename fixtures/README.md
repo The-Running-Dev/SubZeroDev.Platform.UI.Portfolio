@@ -1,0 +1,46 @@
+# Fixtures
+
+Evidence for slices S22 and S23. Nothing here is packed: `package.json` ships `src` only.
+[`design/20-contract.md`](../design/20-contract.md), "Evidence records", owns the record formats and the comparison rules.
+
+| Folder | Holds |
+| --- | --- |
+| `baseline/snapshots` | the frozen public data and the CV badge images |
+| `baseline/catalogs` | synthetic catalogs in the reference's own record shape |
+| `client` | the client's one payload and every input the composition cases serve |
+| `evidence` | what was run: reference manifest, checksums, real links, harness setup, screenshots |
+| `expected/legacy` | what the reference does (L, B, N and the reference halves of G) |
+| `expected/canonical` | independent expectations (U, D, C, H and the canonical halves of G), with the steps that drive them |
+| `expected/composition` | the M1 reference outline and the expected M2-M11 runs |
+| `harness` | the browser harness and the comparisons |
+
+`expected/legacy-differences.json` lists every place where the fixture is meant to differ from the reference, or where the reference surprised the plan.
+
+## Commands
+
+```bash
+node fixtures/harness/capture.mjs --site <built reference> --check   # run the reference again and compare
+node fixtures/harness/capture.mjs --site <built reference>           # replace the frozen records
+node fixtures/harness/screenshots.mjs --site <built reference>
+```
+
+They need Playwright with Chromium, which is not a dependency of this package. `npm test` needs no browser: `test/baseline.test.mjs` checks the stored records.
+
+## Build the reference
+
+The manifest pins each part. Run the build image by digest, unpack the overlay (`git archive` of the Portfolio repository at the manifest's revision) over `/app/docs-template`, delete `src/pages/index.md`, then run `.github/scripts/install-masthead.sh` and `pnpm run build:prod`. The site is in `artifacts/`.
+
+## How a run works
+
+- Each case opens a fresh browser context. The two data hosts are answered from the snapshot or catalog, every other outside request is refused, and the checksum of each consumed response is recorded.
+- The clock is fixed at `2025-08-15T12:00:00Z`, UTC. History cases advance it by hand, so 199 ms and 200 ms are exact. Screenshots use the snapshot's capture time, so that card ages read as they did on the live site.
+- `effective.Updated` is inferred from the visible results: it is `All Time` when a result lies outside the displayed range, and the displayed range otherwise.
+- M1 covers the page content. The site header and footer are left out, as the contract says.
+
+## The S18.5 timeout (S22.6)
+
+Reproduced. `S18.5 closing while a generation is still in flight` timed out in the full suite on 2 of 3 runs and in `test/builder.test.mjs` on 8 of 15 runs, and on 0 of 8 runs when it ran without the other tests.
+
+Cause: `loadPortfolioConfig` in `src/builder.js` imports the configuration as `?build=<milliseconds>`. Saving a file can raise two change events within one millisecond. The second reload then asks for the same address, Node returns the module it already holds, and the new content is never read. The test waits for that content until it times out.
+
+Evidence: with only that key changed to a unique one in a scratch copy, 0 of 12 runs failed, against 6 of 12 without the change. The same fault can make the development server miss a real edit. S22 changes no package source, so the fix is separate work.

@@ -1,0 +1,6 @@
+[
+  { "entryKind": "role", "referenceParts": ["period", "location", "title", "organization", "website", "summary", "achievements", "technologies"], "packageParts": ["title", "organization", "website", "period", "location", "summary", "achievements", "technologies"] },
+  { "entryKind": "project-card", "referenceParts": ["title", "link", "summary", "tags"], "packageParts": ["title", "summary", "tags", "link"] },
+  { "entryKind": "cv-project", "referenceParts": ["year", "title", "summary", "technologies"], "packageParts": ["title", "year", "summary", "technologies"] },
+  { "entryKind": "career-period", "referenceParts": ["period", "label", "focus", "projects"], "packageParts": ["label", "period", "focus", "projects"] }
+]

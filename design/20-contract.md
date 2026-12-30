@@ -2364,8 +2364,8 @@ mounted controller, one recorder and one clock, proved by tokens.
 
 **G3 search.** Start with Frontend, search `plain`, and wait for one delayed
 replace. Require `[plain]`, 1 of 4, with Frontend `(0 of 2)`, Backend
-`(1 of 2)`, React `(0 of 1)` and Tools `(1 of 1)`, confirmed against the
-reference in S22. Categories, Technologies, Updated and card tags are disabled
+`(1 of 2)`, React `(0 of 1)` and Tools `(1 of 1)`. S22 found that the reference
+shows 0 found for every choice during a search; the owner kept these counts. Categories, Technologies, Updated and card tags are disabled
 and cause zero writes. Tags stays enabled. Choose Data in Tags. Require one
 replace at 200 ms containing both `tags=data` and `search=plain`, Data alone
 stored and shown, and `[plain]` unchanged. Clear search. Require one replace

@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "id": "M11",
+ "host": "client",
+ "runs": [
+  {
+   "id": "missing-slot",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m11-missing-slot.json",
+     "digest": "sha256:674745fef0bd8ab7c3f20aac4f2e10317331ceb6c79f229b5a57d86ce40782ce"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "error",
+   "noticeVisible": false,
+   "issues": [
+    {
+     "code": "view.unknown_rich_text_slot",
+     "path": [
+      "content",
+      "roles",
+      0,
+      "summary",
+      "slotId"
+     ]
+    }
+   ],
+   "outline": [],
+   "errorCode": "view.validation_failed"
+  }
+ ]
+}

@@ -1,0 +1,4554 @@
+{
+ "version": 1,
+ "id": "M6",
+ "host": "client",
+ "runs": [
+  {
+   "id": "version-missing",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-version-missing.json",
+     "digest": "sha256:3970d07c7ed55a30a61ea068edab34d8fdf840eeba821d952493ff23de1b5742"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.unsupported_version",
+     "path": [
+      "layout",
+      "version"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "version-2",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-version-2.json",
+     "digest": "sha256:a72b1c097c9ee4ffea3b8ed0ef4ec28e71fb8d51252294d5b288b93b83254864"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.unsupported_version",
+     "path": [
+      "layout",
+      "version"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "gallery",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-gallery.json",
+     "digest": "sha256:3d8f9cb960e6cfaa02f1e8826cbe9ce9230e6837184b49ac16490161c9f92a0b"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.unknown_section",
+     "path": [
+      "layout",
+      "sections",
+      2,
+      "kind"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "unknown-item",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-unknown-item.json",
+     "digest": "sha256:42f7bf72b2b10a04afd8da77cbc6324717b7f9d2d78d90fcf49f5d532939bd0f"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.unknown_item",
+     "path": [
+      "layout",
+      "sections",
+      2,
+      "itemIds",
+      1
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "duplicate-item",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-duplicate-item.json",
+     "digest": "sha256:451a4844a61242d7abe68a075a4700c42f2e492882e82d29efd279826056b397"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.duplicate_item",
+     "path": [
+      "layout",
+      "sections",
+      2,
+      "itemIds",
+      1
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "duplicate-section",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-duplicate-section.json",
+     "digest": "sha256:fbf8b91705824f2efe4b15332292cca5ff19325e04c674018c9384cd56248899"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.duplicate_id",
+     "path": [
+      "layout",
+      "sections",
+      4,
+      "id"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "invalid-section-id",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-invalid-section-id.json",
+     "digest": "sha256:ec97ccc601862b65d61d8b1b3dbaf49f946fb3f8ebf546454cac3b4d29386520"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.invalid_section_id",
+     "path": [
+      "layout",
+      "sections",
+      2,
+      "id"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "missing-content",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-missing-content.json",
+     "digest": "sha256:72979c8e74793dcd1dd99504b23ca6dd0f846484e5cb07b3296e6d2933d93cbb"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.missing_content",
+     "path": [
+      "layout",
+      "sections",
+      6,
+      "kind"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "two-heroes",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-two-heroes.json",
+     "digest": "sha256:4eab3a07615c64dc69265aa61fabd0543e50b506e81b93c4ae7904ad83a3d38d"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.duplicate_hero",
+     "path": [
+      "layout",
+      "sections",
+      1,
+      "kind"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "hero-second",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-hero-second.json",
+     "digest": "sha256:fa3a89bae8415ca4c9fc3929db369d7fdec5f14451ef2a5c80c402a558af4d96"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.misplaced_hero",
+     "path": [
+      "layout",
+      "sections",
+      1,
+      "kind"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "empty-items",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-empty-items.json",
+     "digest": "sha256:07f9fe193a08bfa448af494f7bdf52c3ddf65a4702460bbbb6805abe4b3d3a74"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.empty_selection",
+     "path": [
+      "layout",
+      "sections",
+      2,
+      "itemIds"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "empty-sections",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-empty-sections.json",
+     "digest": "sha256:13581c74f351a8315db363db2451d5b44dacde8c2de5e6b37c7ca94a930133bc"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.empty_selection",
+     "path": [
+      "layout",
+      "sections"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "class-name",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-class-name.json",
+     "digest": "sha256:1b8db81d8cc2a9adaec25c54d38251024f436c0be7d8ac29f91f1c094c634805"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.unknown_field",
+     "path": [
+      "layout",
+      "sections",
+      2,
+      "className"
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  },
+  {
+   "id": "unknown-category",
+   "source": "http",
+   "inputs": [
+    {
+     "name": "m6-unknown-category.json",
+     "digest": "sha256:598063a2bab6c1a72153de4e56fbad1c53745100520c7cc14839075d7df3f577"
+    }
+   ],
+   "payloadRequests": 1,
+   "state": "fallback",
+   "noticeVisible": true,
+   "issues": [
+    {
+     "code": "view.unknown_category",
+     "path": [
+      "content",
+      "projects",
+      2,
+      "categoryIds",
+      0
+     ]
+    }
+   ],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Earlier"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "errorCode": "view.validation_failed"
+  }
+ ]
+}

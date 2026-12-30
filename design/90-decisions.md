@@ -1080,4 +1080,18 @@ pass. **a comparator that reorders any entry** — it would hide a real move.
 
 Reversibility: cheap; evidence is not published.
 
+### 2026-12-30 — Filters show correct found counts during a search
+
+Context: the contract expected the reference to confirm the found counts in G3
+search. The S22 capture shows that the reference counts 0 for every category and
+technology during any search, even when results are listed.
+
+Chosen (by the owner): the package shows the correct counts, as G3 search
+already states. The reference's zeros are recorded as an intended difference in
+`fixtures/expected/legacy-differences.json`.
+
+Rejected: **copying the zeros** — it matches the reference and misleads visitors.
+
+Reversibility: cheap before publication.
+
 ## Open

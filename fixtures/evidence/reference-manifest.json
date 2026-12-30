@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "portfolio-bcc4f78",
+  "label": "deployed-site parity",
+  "revision": "bcc4f78e531216fec26df5713124a2c6d0d45d70",
+  "workflowRun": { "id": "52139597913", "attempt": 1 },
+  "imageDigest": "sha256:9fe344a4d2c5a8c529457deeeec41bb81be6ea7d664243814c625666a4b82511",
+  "buildImageDigest": "sha256:5f85b8e5ec44db00ae6f1d1f6ba49fe090773a10a0291d7cd2f7cd6cead2001c",
+  "templateCommit": "7097444a7253177edc1555118319b79939d4635b",
+  "overlayDigest": "sha256:523bbcd7dc763d61d0fa9c73a3014214aae6b2e0311058efc6e5a79cdf1f13df",
+  "gaps": [
+    "The deployed image could not be pulled (the registry answered UNAUTHORIZED). The site was rebuilt from the same build image, template and overlay, and compared with the live files instead: 192 of 194 script, style and page files are byte-identical. The two others, 404.html and demos/version-display.html, differ only in a build number and a build date, and no case uses them."
+  ]
+}

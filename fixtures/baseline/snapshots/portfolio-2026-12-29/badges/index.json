@@ -1,0 +1,13 @@
+[
+{"file": "c.svg", "sourceUrl": "https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white", "digest": "sha256:2cdb7313cb95164befc70e08e2c38c4cc883e0eb6226e80d105b48187be4b5a8"},
+{"file": "react.svg", "sourceUrl": "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB", "digest": "sha256:f99c01410ee0b547cc547e6e63bef4fdf2dea9e8c6441b33571e47908e95efa9"},
+{"file": "node-js.svg", "sourceUrl": "https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node-dot-js&logoColor=white", "digest": "sha256:ed6209ad9f5c44a4e4f4bca06ae0e3932bc30fe4a5a10b9795b1397c90940954"},
+{"file": "docker.svg", "sourceUrl": "https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white", "digest": "sha256:3612e436a224d25043a183bc4f3be50fb5b58e758f42e6aafa44baa4676568a2"},
+{"file": "aws.svg", "sourceUrl": "https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white", "digest": "sha256:90761fc697114696e70b439422987bb57123bcebf4e0a252792425accaa619d7"},
+{"file": "azure.svg", "sourceUrl": "https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white", "digest": "sha256:f5e33622e071b4c0159e2709aac34ffe2b5d324ecf4effe01426755ee222fd57"},
+{"file": "typescript.svg", "sourceUrl": "https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white", "digest": "sha256:73aa748edf9e0462d7b82c89365ce230f540ddb797d418e8f7ba6b62b6dd2f8d"},
+{"file": "angular.svg", "sourceUrl": "https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white", "digest": "sha256:382e0c26f1d763a649995f2a219b1f0ffdf01adc34a33869838ce87baf5b5fe8"},
+{"file": "powershell.svg", "sourceUrl": "https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white", "digest": "sha256:a2b89f06147520467f1f4bb30bf523dd71b0d4b10f834bd72588672c757e6cb4"},
+{"file": "python.svg", "sourceUrl": "https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white", "digest": "sha256:160618ad38b02f49d2cc2ed6b1402bf16840e1e578a1c35cc1baf392af939af1"},
+{"file": "github-actions.svg", "sourceUrl": "https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white", "digest": "sha256:b1206fdcb7147d18a641465f3c99cf53c0ff45e41f940d7e2f70906bbc071391"}
+]
