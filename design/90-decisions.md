@@ -1073,6 +1073,7 @@ Chosen (by the owner):
 
 The list applies the title-first decision (F1) to CV projects and career
 periods too, because the reference also puts their year or period first.
+The owner confirmed both.
 
 Rejected: **matching text alone** — a one-item list or an empty wrapper would
 pass. **a comparator that reorders any entry** — it would hide a real move.
