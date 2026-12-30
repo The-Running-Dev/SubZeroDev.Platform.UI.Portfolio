@@ -170,7 +170,7 @@ export interface VersionDisplayProps { readonly model: VersionDisplayViewModelV1
 /** The words on the Projects controls. Each has a short English default. */
 export interface ProjectsLabelsV1 {
   readonly search: string; readonly clearSearch: string; readonly clearAll: string;
-  readonly categories: string; readonly technologies: string; readonly tags: string;
+  readonly categories: string; readonly technologies: string; readonly technology: string; readonly tags: string;
   readonly updated: string; readonly sort: string; readonly all: string;
   readonly anyTagged: string; readonly multiple: string; readonly activeFilters: string;
   readonly popular: string; readonly common: string; readonly rare: string;
@@ -178,6 +178,12 @@ export interface ProjectsLabelsV1 {
   readonly result: string; readonly results: string;
   readonly emptyTitle: string; readonly emptyHint: string;
   readonly total: string; readonly recentlyUpdated: string; readonly averageAge: string;
+}
+/** The host scrolls. `onShowResults` follows a change in a dropdown, and neither callback writes history. */
+export interface ProjectsResultsNavigationV1 {
+  readonly backToFiltersLabel: string;
+  readonly onShowResults: () => void;
+  readonly onBackToFilters: () => void;
 }
 /** Without `onAction` the page shows one state. With it, the page shows the engine's results and reports actions. */
 export interface ProjectsProps {
@@ -191,6 +197,7 @@ export interface ProjectsProps {
   readonly collapsedTagCount?: number;
   readonly showClearAll?: boolean;
   readonly showSort?: boolean;
+  readonly resultsNavigation?: ProjectsResultsNavigationV1;
 }
 export interface TextSizeControlProps { readonly model: TextSizeViewModelV1; readonly value: string; readonly onChange: (choiceId: string) => void; /** "choices" shows every size, and "cycle" one button that moves to the next. Default "choices". */ readonly presentation?: "choices" | "cycle"; }
 export interface ReaderModeControlProps { readonly model: ReaderModeViewModelV1; readonly enabled: boolean; readonly onChange: (enabled: boolean) => void; }

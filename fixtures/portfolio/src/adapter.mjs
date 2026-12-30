@@ -49,11 +49,24 @@ function linkRules(catalog) {
 
 const dateChoices = [['most-recent', 'Most Recent'], ['last-month', 'Last Month'], ['last-3-months', 'Last 3 Months'], ['last-6-months', 'Last 6 Months'], ['last-year', 'Last Year'], ['older', 'Older than 1 Year'], ['all-dates', 'All Time']].map(([id, label]) => ({ id, label }));
 
-export function projectsModel(catalog) {
+/** The live page lists the largest category or technology first. */
+const bySize = (items, sizeOf) => [...items].sort((a, b) => sizeOf(b) - sizeOf(a));
+const sizeOfCategory = (item) => item.subCategories.reduce((sum, sub) => sum + sub.projects.length, 0);
+const arranged = (catalog) => bySize(catalog, sizeOfCategory).map((item) => ({ ...item, subCategories: bySize(item.subCategories, (sub) => sub.projects.length) }));
+
+/** The live page's introduction, which names every category. */
+export function projectsSubtitle(catalog) {
+  const names = arranged(catalog).map((item) => item.category.toLowerCase());
+  const all = names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names.at(-1)}` : names.join('');
+  return `Explore my comprehensive ${all} development portfolio showcasing projects built with diverse technologies and frameworks`;
+}
+
+export function projectsModel(data) {
+  const catalog = arranged(data);
   return {
     version: 1, heading: 'Projects',
     categories: catalog.map((item) => ({ id: item.category.toLowerCase(), label: item.category })),
-    subcategories: catalog.flatMap((item) => item.subCategories.map((sub) => ({ id: `${item.category}/${sub.name}`.toLowerCase(), label: sub.name, categoryId: item.category.toLowerCase() }))),
+    subcategories: bySize(catalog.flatMap((item) => item.subCategories.map((sub) => ({ item, sub }))), ({ sub }) => sub.projects.length).map(({ item, sub }) => ({ id: `${item.category}/${sub.name}`.toLowerCase(), label: sub.name, categoryId: item.category.toLowerCase() })),
     dateChoices,
     sortChoices: [{ id: 'newest', label: 'Newest' }, { id: 'title', label: 'Title' }],
     projects: withIds(flatten(catalog), (project) => project.title).map(card),
@@ -67,10 +80,10 @@ const missingSubcategoryId = '__portfolio_missing_subcategory__';
 export function resolveFilter(pairs, model) {
   const filter = pairs.find(([key]) => key === 'filter')?.[1] ?? '';
   if (filter === '' || filter === 'most-recent') return {};
-  if (filter === 'all') return { allCategories: true };
+  if (filter.toLowerCase() === 'all') return { allCategories: true };
   if (filter === 'all-tags') return { tagged: true };
   if (filter.startsWith('tag-')) {
-    const key = tagKey(filter.slice('tag-'.length));
+    const key = filter.slice('tag-'.length).toLowerCase();
     const tags = [...new Set(model.projects.flatMap((project) => project.tags))].filter((tag) => tagKey(tag) === key);
     return { tags: tags.length > 0 ? tags : [filter.slice('tag-'.length)] };
   }
@@ -96,7 +109,7 @@ export const portfolioPolicy = {
   writes: { facet: soon, search: soon, updated: atOnce, sort: atOnce, clear: soon },
 };
 
-export const projectsLabels = { search: 'Search projects', emptyTitle: 'No Projects Found', emptyHint: 'Try another search or filter.' };
+export const projectsLabels = { search: 'Search projects...', rare: 'Less common', recentlyUpdated: 'Recent', averageAge: 'Average Age', emptyTitle: 'No Projects Found', emptyHint: 'Try adjusting your search terms or filters.' };
 
 // --- Home -------------------------------------------------------------------
 

@@ -124,7 +124,7 @@ function checkpoint(action, state, { catalog, now, startedAt, writes, tokens, sc
 export async function runCase(browser, { host, origin, script, snapshotId, client, contract = 'legacy' }) {
   const now = script.now ?? START.now;
   const files = client ? {} : await inputs(snapshotId, script.catalog);
-  const session = await openPage(browser, { origin, files, now, frozen: script.frozen ?? false, served: client?.served });
+  const session = await openPage(browser, { origin, files, now, frozen: script.frozen ?? false, served: client?.served, timeZone: script.timeZone });
   const { page } = session;
   const catalog = client?.catalog ?? flatten(files['projects.json'].bytes);
   const portWrites = [];
@@ -223,7 +223,7 @@ export async function runCase(browser, { host, origin, script, snapshotId, clien
   return {
     record: {
       id: script.id, contract, snapshotId: client?.id ?? (script.catalog ? `catalog:${script.catalog}` : snapshotId),
-      start: { url: script.steps[0].url ?? script.steps[0].from, now, timeZone: START.timeZone, locale: START.locale, viewport: START.viewport, session: START.session },
+      start: { url: script.steps[0].url ?? script.steps[0].from, now, timeZone: script.timeZone ?? START.timeZone, locale: START.locale, viewport: START.viewport, session: START.session },
       checkpoints,
     },
     setup: setup.map(({ method, to }) => ({ method, to })),

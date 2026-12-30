@@ -1,7 +1,7 @@
 // Display blocks. They show values and report actions: no filter, date, URL or loading logic lives here (P39).
 import React from "react";
 import { ReaderModeControl, TextSizeControl, ThemeToggle } from "./controls.js";
-import { CVText, EntryList, LabelList, ProjectCardView, Section, Title, entryLevel, itemId, labelsWith, linkElement, names, nothing, paragraph, periodText, slotMap } from "./elements.js";
+import { BackToFilters, CVText, EntryList, LabelList, ProjectCardView, Section, Title, entryLevel, itemId, labelsWith, linkElement, names, nothing, paragraph, periodText, slotMap } from "./elements.js";
 import { dateRangeLabels } from "./engine.js";
 import { selectLinkDestination } from "./links.js";
 
@@ -110,15 +110,18 @@ export function Quote({ body, richTextSlots, ...block }) {
 // --- Projects ----------------------------------------------------------------
 
 export function SearchBox({ id, className, value, label, clearLabel, onChange }) {
+  // The button goes away with the text, so the reader's place moves to the box.
+  const clear = (event) => { event.currentTarget.parentElement.querySelector("input").focus(); onChange(""); };
   return h("div", { id, className: names("szd-portfolio-search", className) },
     h("label", null, h("span", null, label), h("input", { type: "search", value, onChange: (event) => onChange(event.target.value) })),
-    value === "" ? null : h("button", { type: "button", className: "szd-portfolio-search-clear", onClick: () => onChange("") }, clearLabel));
+    value === "" ? null : h("button", { type: "button", className: "szd-portfolio-search-clear", onClick: clear }, clearLabel));
 }
 
 const several = "several";
-function FilterSelect({ name, label, value, options, disabled, onChange }) {
+function FilterSelect({ name, label, value, options, groups = [], disabled, onChange }) {
+  const show = (option) => h("option", { key: option.value, value: option.value, disabled: option.unavailable, hidden: option.unavailable }, option.text);
   return h("label", { className: names("szd-portfolio-filter", `szd-portfolio-filter-${name}`) }, h("span", null, label),
-    h("select", { value, disabled, onChange: (event) => onChange(event.target.value) }, options.map((option) => h("option", { key: option.value, value: option.value, disabled: option.unavailable, hidden: option.unavailable }, option.text))));
+    h("select", { value, disabled, onChange: (event) => onChange(event.target.value) }, options.map(show), groups.filter((group) => group.options.length > 0).map((group) => h("optgroup", { key: group.label, label: group.label }, group.options.map(show)))));
 }
 
 /** A range without projects is not offered. When an address asks for one, the control still names it and not another. */
@@ -130,13 +133,15 @@ function dateOptions({ choices, displayed }) {
 export function FilterBar({ id, className, results, onAction, controls = ["category", "subcategory", "tag", "updated", "sort", "clear-all"], sort, labels: given }) {
   const labels = labelsWith(given);
   // Values are prefixed, so no catalog id can be mistaken for "all" or "several".
-  const facet = (name, label, choices, allCount, allFound, disabled, choose) => {
+  const facet = (name, label, choices, allCount, allFound, disabled, choose, groupNames) => {
     const selected = choices.filter((choice) => choice.selected);
     const text = (title, count, found) => `${title} (${found === undefined ? count : `${found} of ${count}`})`;
+    const option = (choice) => ({ value: `id:${choice.id}`, text: text(choice.label, choice.count, choice.searchCount) });
     return h(FilterSelect, {
       key: name, name, label, disabled,
       value: selected.length === 0 ? "all" : selected.length === 1 ? `id:${selected[0].id}` : several,
-      options: [{ value: "all", text: text(labels.all, allCount, allFound) }, ...(selected.length > 1 ? [{ value: several, text: labels.multiple, unavailable: true }] : []), ...choices.map((choice) => ({ value: `id:${choice.id}`, text: text(choice.label, choice.count, choice.searchCount) }))],
+      options: [{ value: "all", text: text(labels.all, allCount, allFound) }, ...(selected.length > 1 ? [{ value: several, text: labels.multiple, unavailable: true }] : []), ...(groupNames ? [] : choices.map(option))],
+      groups: groupNames?.map((group) => ({ label: labels[group], options: choices.filter((choice) => choice.frequency === group).map(option) })),
       onChange: (value) => onAction(value === "all" ? { kind: "clear-facet", facet: name } : choose(value.slice(3))),
     });
   };
@@ -145,7 +150,7 @@ export function FilterBar({ id, className, results, onAction, controls = ["categ
   const render = {
     category: () => results.categories.length === 0 ? null : facet("category", labels.categories, results.categories, results.totalCount, found(results.disabled.category), results.disabled.category, (choice) => ({ kind: "select-category", id: choice })),
     subcategory: () => results.subcategories.length === 0 ? null : facet("subcategory", labels.technologies, results.subcategories, results.totalCount, found(results.disabled.subcategory), results.disabled.subcategory, (choice) => ({ kind: "select-subcategory", id: choice })),
-    tag: () => facet("tag", labels.tags, results.tags, results.tagged.count, undefined, false, (choice) => ({ kind: "select-tag", id: choice, from: "control" })),
+    tag: () => facet("tag", labels.tags, results.tags, results.tagged.count, undefined, false, (choice) => ({ kind: "select-tag", id: choice, from: "control" }), ["popular", "common", "rare"]),
     updated: () => results.dates === undefined ? null : h(FilterSelect, { key: "updated", name: "updated", label: labels.updated, disabled: results.disabled.updated, value: results.dates.displayed, options: dateOptions(results.dates), onChange: (range) => onAction({ kind: "set-updated", range }) }),
     sort: () => sort === undefined || sort.choices.length === 0 ? null : h(FilterSelect, { key: "sort", name: "sort", label: labels.sort, value: sort.value, options: sort.choices.map((choice) => ({ value: choice.id, text: choice.label })), onChange: (choice) => onAction({ kind: "set-sort", id: choice }) }),
     "clear-all": () => h("button", { key: "clear-all", type: "button", className: "szd-portfolio-clear-all", onClick: () => onAction({ kind: "clear-all" }) }, labels.clearAll),
@@ -155,13 +160,18 @@ export function FilterBar({ id, className, results, onAction, controls = ["categ
     results.activeFilters.length === 0 ? null : h("div", { className: "szd-portfolio-active-filters" }, h("span", null, labels.activeFilters), h("ul", null, results.activeFilters.map((filter) => h("li", { key: `${filter.facet}-${filter.id}` }, filter.label)))));
 }
 
-export function ResultsHeader({ id, className, headingLevel = 3, visibleCount, search = "", labels: given, unmatchedFacet }) {
+export function ResultsHeader({ id, className, headingLevel = 3, visibleCount, search = "", labels: given, unmatchedFacet, backToFilters }) {
   const labels = labelsWith(given);
   const empty = visibleCount === 0 && unmatchedFacet !== "subcategory";
   const count = `${visibleCount === 1 ? labels.result : labels.results}: ${visibleCount}`;
   return h("div", { id, className: names("szd-portfolio-results-header", className), role: "status" },
     h(`h${headingLevel}`, { className: "szd-portfolio-results-count" }, empty ? labels.emptyTitle : search === "" ? count : `"${search}" ${count}`),
-    empty ? paragraph("szd-portfolio-results-hint", labels.emptyHint) : null);
+    empty ? paragraph("szd-portfolio-results-hint", labels.emptyHint) : null,
+    backToFilters === undefined ? null : h(BackToFilters, backToFilters));
+}
+
+export function ProjectHeader({ id, className, headingLevel = 1, title, subtitle }) {
+  return h("header", { id, className: names("szd-portfolio-project-header", className) }, h(Title, { level: headingLevel, className: "szd-portfolio-title" }, title), paragraph("szd-portfolio-summary", subtitle));
 }
 
 /** One project. A tag is a button when it can be selected, a link when it has one, and text otherwise. */
@@ -175,11 +185,13 @@ export function Hero({ id, className, headingLevel = 1, title, summary }) {
   return h("header", { id, className: names("szd-portfolio-hero", className) }, h(Title, { level: headingLevel, className: "szd-portfolio-title" }, title), paragraph("szd-portfolio-summary", summary));
 }
 
-export function StatGrid({ items, ...block }) {
+const statistics = (name) => ({ items, ...block }) => {
   if (items.length === 0) return nothing();
-  return h(Section, { ...block, name: "szd-portfolio-stat-grid" }, h("ul", { className: "szd-portfolio-statistics" }, items.map((item) => h("li", { className: "szd-portfolio-statistic", key: item.id, ...itemId(item.id) },
+  return h(Section, { ...block, name }, h("ul", { className: "szd-portfolio-statistics" }, items.map((item) => h("li", { className: "szd-portfolio-statistic", key: item.id, ...itemId(item.id) },
     h("p", { className: "szd-portfolio-statistic-value" }, item.value), h("p", { className: "szd-portfolio-statistic-label" }, item.label)))));
-}
+};
+export const StatGrid = statistics("szd-portfolio-stat-grid");
+export const ProjectStats = statistics("szd-portfolio-project-stats");
 
 export function CategoryGrid({ categories, renderIcon, ...block }) {
   if (categories.length === 0) return nothing();

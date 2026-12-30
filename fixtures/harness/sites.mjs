@@ -28,8 +28,10 @@ const packageHost = {
   activeClass: 'none',
   viewMore: '.szd-portfolio-view-more',
   activeFilters: '.szd-portfolio-active-filters li',
-  heading: '.szd-portfolio-projects-heading',
-  summary: 'none', statistic: 'none', statisticValue: 'none', statisticLabel: 'none', backToFilters: 'none',
+  heading: '.szd-portfolio-project-header h1',
+  summary: '.szd-portfolio-project-header .szd-portfolio-summary',
+  statistic: '.szd-portfolio-project-stats .szd-portfolio-statistic', statisticValue: '.szd-portfolio-statistic-value', statisticLabel: '.szd-portfolio-statistic-label',
+  backToFilters: '.szd-portfolio-back-to-filters',
 };
 export const portfolioHost = { ...packageHost, name: 'portfolio' };
 export const clientHost = { ...packageHost, name: 'client', itemId: 'data-szd-portfolio-item' };

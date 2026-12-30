@@ -35,8 +35,8 @@ html[data-szd-portfolio-reader-mode='true'] .fixture-content { max-width: 40rem;
 .fixture-content, .site-footer { padding-inline: 1.618rem; }
 .site-footer { padding-block: 1rem; border-top: 1px solid var(--rule); }
 
-/* Docusaurus's navbar inside Masthead's navigation slot. */
-.mh-masthead .navbar.navbar--fixed-top { position: static; box-sizing: content-box; width: 100%; height: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+/* Docusaurus's navbar inside Masthead's navigation slot. It is positioned, so its open phone menu lies above the page. */
+.mh-masthead .navbar.navbar--fixed-top { position: relative; box-sizing: content-box; width: 100%; height: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
 .mh-masthead .navbar__inner { align-items: center; min-height: 2rem; }
 .mh-masthead .navbar__brand { display: none; }
 .mh-masthead .navbar__items { flex-wrap: wrap; gap: clamp(0.5rem, 1.5vw, 0.75rem); }

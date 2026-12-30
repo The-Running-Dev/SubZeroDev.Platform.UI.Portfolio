@@ -1125,4 +1125,36 @@ both exactly** — it also changes the entry's markup for one line break.
 
 Reversibility: cheap before publication.
 
+### 2026-12-30 — A closed card says how many tags it hides and always has View more
+
+Context: the contract gave a card View more only when it hides tags, and no
+sign of how many. The live Projects page shows "+2" after the visible tags and
+has the button on every card, where it also opens a shortened summary.
+
+Chosen (by the owner): with `collapsedTagCount` a closed card ends its tag list
+with the hidden count, and every card has View more. Without it, nothing
+changes.
+
+Rejected: **the count alone** — the one project with fewer than four tags could
+not open its summary. **neither** — a visitor can't see that there is more.
+
+Reversibility: cheap before publication.
+
+### 2026-12-30 — Projects matches the live page exactly
+Context: S26.12 asks for matching Projects screenshots or a recorded, approved
+exception. Two differences were offered: a readable Back to Filters in the dark
+theme, and View more on one line beside a long date.
+Chosen (by the owner): neither. The Portfolio fixture copies the live button,
+whose dark text has the colour of its background, and lets View more break in
+two. To lay out both as the live page does, a card's date and View more now
+share a `szd-portfolio-project-footer` element. The package's own stylesheet
+gives it no layout.
+Rejected:
+- **Accept both** and **only the readable button** — the page would differ from
+  the live one.
+- **Style the two siblings without the element** — a grid does not shrink the
+  date and the button in the live proportions, so they break at other widths.
+Reversibility: cheap before publication. The colour and line break are the
+Portfolio's own styling.
+
 ## Open

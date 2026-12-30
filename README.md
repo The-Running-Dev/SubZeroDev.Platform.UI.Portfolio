@@ -128,6 +128,7 @@ table, retry guidance, and caller action per code.
 `CVCareerPeriodV1`, `CVSectionV1`, `EducationTitleFieldV1`,
 `ProjectsPolicyV1`, `ProjectsClockV1`, `ProjectsActionV1`,
 `ProjectsResultsV1`, `ProjectsDateRangeV1`, `ProjectsLabelsV1`,
+`ProjectsResultsNavigationV1`,
 `ComposedPageViewModelV1`, `PageContentV1`, `PageLayoutV1`, `PageSectionV1`,
 `ComposedPageProps`. `src/index.d.ts` has the rest.
 
@@ -145,7 +146,10 @@ renders nothing.
 
 **Home** — `Hero`, `StatGrid`, `CategoryGrid`, `TechStack`, `RecentProjects`.
 
-**Projects** — `SearchBox`, `FilterBar`, `ResultsHeader`, `ProjectCard`.
+**Projects** — `ProjectHeader`, `ProjectStats`, `SearchBox`, `FilterBar`,
+`ResultsHeader`, `ProjectCard`. The `Projects` page places all but the header,
+which is the host's page title. With `resultsNavigation` it tells the host when
+to scroll to the results, and shows a button that leads back to the filters.
 
 **Reading controls** — `TextSizeControl`, `ReaderModeControl`, `ThemeToggle`.
 Each shows a value and reports a change; the host keeps the value and saves

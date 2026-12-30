@@ -1,6 +1,6 @@
 # Fixtures
 
-Evidence for slices S22 to S24. Nothing here is packed: `package.json` ships `src` only.
+Evidence for slices S22 to S26. Nothing here is packed: `package.json` ships `src` only.
 [`design/20-contract.md`](../design/20-contract.md), "Evidence records", owns the record formats and the comparison rules.
 
 | Folder | Holds |
@@ -49,6 +49,13 @@ node fixtures/harness/cv.mjs --site <built reference>   # run the checks, write 
 node fixtures/harness/cv.mjs --check                    # the same without the whole page, and leave the record alone
 ```
 
+The S26 checks cover the Projects page. `projects.mjs` runs every recorded case of the live page (L, B, N and the reference halves of G) on Portfolio's page, and checks counts, tags, cards and statistics in both sites. With `--site` it also compares whole pages, text by text, and runs the live page in other time zones.
+
+```bash
+node fixtures/harness/projects.mjs --site <built reference>   # run the checks, write evidence/projects-record.json
+node fixtures/harness/projects.mjs --check                    # the same without the live page, and leave the record alone
+```
+
 An item that is missing, skipped or inconclusive fails the gate. `lib.mjs` starts each browser clock one minute early and moves it to the fixed time, because a clock cannot be paused at a time it has already passed.
 
 They need Playwright with Chromium, which is not a dependency of this package. `npm test` needs no browser: `test/baseline.test.mjs` checks the stored records.
@@ -79,6 +86,15 @@ The manifest pins each part. Run the build image by digest, unpack the overlay (
 - The one achievement with a bold heading comes in through a named rich-text slot. The data has no other markup.
 - `evidence/cv-record.json` names the two differences from the live page that the owner approved, and the checks accept nothing else. On a phone, a place that does not fit beside its dates moves to the next line whole. The label "Impact:" is not bold, because the package takes the impact as plain text.
 - The client's `/about` lists its contributions first, then its chosen roles, from single blocks. The other parts of a CV are not on the page.
+
+## The Projects page (S26)
+
+- `harness/legacy-expected.mjs` turns each recorded checkpoint into what the fixture must show. It changes the record only where `expected/legacy-differences.json` names the case, and takes the correct found counts from the public catalog. Addresses are scored by the independent cases in the gate.
+- What the page read is checked before a case is scored. A run on other bytes fails.
+- `fixtures/portfolio/src/css/projects.css` holds Portfolio's own look. The package's stylesheet only sets the parts apart.
+- Screenshots are compared down to the end of the page's content. The footers differ: the fixture's holds the reader-mode control.
+- `evidence/projects-record.json` allows no differing pixel. That includes the live page's dark Back to Filters, whose text has the colour of its background, and View more, which breaks in two beside a long date. The owner chose to match both.
+- Portfolio scrolls and moves the focus itself. The package only says when.
 
 ## The S18.5 timeout (S22.6)
 
