@@ -77,7 +77,7 @@ The manifest pins each part. Run the build image by digest, unpack the overlay (
 
 - The package's stylesheet places dates, places and short headings at the side, and folds them on a narrow screen. `fixtures/portfolio/src/css/cv.css` holds Portfolio's own type, colours, spacing and icons.
 - The one achievement with a bold heading comes in through a named rich-text slot. The data has no other markup.
-- `evidence/cv-record.json` names the two differences from the live page, and the checks accept nothing else. On a phone, a place that does not fit beside its dates moves to the next line whole. The label "Impact:" is not bold, because the package takes the impact as plain text.
+- `evidence/cv-record.json` names the two differences from the live page that the owner approved, and the checks accept nothing else. On a phone, a place that does not fit beside its dates moves to the next line whole. The label "Impact:" is not bold, because the package takes the impact as plain text.
 - The client's `/about` lists its contributions first, then its chosen roles, from single blocks. The other parts of a CV are not on the page.
 
 ## The S18.5 timeout (S22.6)
