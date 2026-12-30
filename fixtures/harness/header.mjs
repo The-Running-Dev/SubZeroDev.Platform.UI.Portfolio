@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium, digest, fromPool, inputs, openPage, readJson, root, serve } from './lib.mjs';
+import { comparePixels } from './pixels.mjs';
 import { buildClient, buildPortfolio, clientInput, pack } from './sites.mjs';
 
 const { values: options } = parseArgs({ options: { work: { type: 'string' }, check: { type: 'boolean', default: false } } });
@@ -178,19 +179,6 @@ async function navigation(name) {
 
 // --- Screenshots (S24.4) ---------------------------------------------------------------
 
-/** Compares the top left part of two screenshots, and returns the box around the pixels that differ. */
-const compare = (page, reference, actual, width, height) => page.evaluate(async ([a, b, columns, rows]) => {
-  const pixels = async (data) => { const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode(); const canvas = new OffscreenCanvas(columns, rows); const context = canvas.getContext('2d'); context.drawImage(image, 0, 0); return context.getImageData(0, 0, columns, rows).data; };
-  const [one, two] = [await pixels(a), await pixels(b)];
-  const found = [];
-  for (let at = 0; at < one.length; at += 4) if (Math.max(...[0, 1, 2].map((channel) => Math.abs(one[at + channel] - two[at + channel]))) > 8) found.push([(at / 4) % columns, Math.floor(at / 4 / columns)]);
-  if (!found.length) return { pixels: 0 };
-  const xs = found.map(([x]) => x); const ys = found.map(([, y]) => y);
-  const span = (list) => list.reduce(([low, high], value) => [Math.min(low, value), Math.max(high, value)], [Infinity, -Infinity]);
-  const [[left, right], [top, bottom]] = [span(xs), span(ys)];
-  return { pixels: found.length, box: [left, top, right, bottom] };
-}, [reference.toString('base64'), actual.toString('base64'), width, height]);
-
 const folder = 'evidence/screenshots/s24-headers';
 if (!options.check) { await rm(join(root, folder), { recursive: true, force: true }); await mkdir(join(root, folder), { recursive: true }); }
 const views = Object.entries(hosts).flatMap(([name, host]) => Object.keys(host.pages).flatMap((page) => [wide, narrow].flatMap((viewport) => ['light', 'dark'].flatMap((theme) => [false, ...(viewport === narrow ? [true] : [])].map((menuOpen) => ({ name, page, viewport, theme, menuOpen }))))));
@@ -209,7 +197,7 @@ const shots = await fromPool(views, 4, async ({ name, page: id, viewport, theme,
     const reference = await readFile(join(root, 'evidence/screenshots', menuOpen ? `${manifest.id}-menu-fix/${id}-header-open-${shot}` : `${manifest.id}/${id === 'cv' ? 'cv-section-navigation' : `${id}-default`}-${shot}`));
     // Beside the open menu lies the page itself, which later slices style.
     const columns = menuOpen ? await page.locator(host.menu).evaluate((menu) => Math.floor(menu.getBoundingClientRect().right)) : viewport.width;
-    const match = await compare(page, reference, bytes, columns, menuOpen ? viewport.height : height);
+    const match = await comparePixels(page, reference, bytes, columns, menuOpen ? viewport.height : height);
     check(`portfolio/screenshot/${file}`, match.pixels === 0, match.pixels === 0 ? 'no pixel differs' : `${match.pixels} pixels differ in ${match.box}`);
   }
   await context.close();

@@ -1110,4 +1110,19 @@ this header would repeat it.
 
 Reversibility: cheap before publication.
 
+### 2026-12-30 — Two differences from the live CV are accepted
+
+Context: S25.6 asks for matching CV screenshots or a recorded, approved
+exception. Two differences remained, named in `fixtures/evidence/cv-record.json`.
+
+Chosen (by the owner): both stay. On a phone, a place that does not fit beside
+its dates moves to the next line whole, where the live page breaks it after the
+slash. The label "Impact:" is not bold, because the package takes the impact as
+plain text.
+
+Rejected: **a bold label only** — it adds to the public interface. **matching
+both exactly** — it also changes the entry's markup for one line break.
+
+Reversibility: cheap before publication.
+
 ## Open

@@ -1,9 +1,9 @@
 /* Mira Vale's colours, type and header. No rule here reaches the package's blocks in the page. */
-:root { --mh-color-background: #fbf7f0; --mh-color-text: #2b1d14; --mh-color-text-muted: #6b5545; --mh-color-rule: #c9b8a6; --mh-color-link: #8a3b12; --mh-color-focus: #8a3b12; --mh-font-body: Georgia, 'Times New Roman', serif; --mh-size-brand: 1.75rem; color-scheme: light; }
+:root { --mh-color-background: #fbf7f0; --mh-color-text: #2b1d14; --mh-color-text-muted: #6b5545; --mh-color-rule: #c9b8a6; --mh-color-link: #8a3b12; --mh-color-focus: #8a3b12; --mh-font-body: Georgia, 'Times New Roman', serif; --mh-size-brand: 1.75rem; color-scheme: light; --szd-portfolio-rule: var(--mh-color-rule); --szd-portfolio-rail: 9rem; }
 html[data-theme='dark'] { --mh-color-background: #1d1613; --mh-color-text: #f6ece1; --mh-color-text-muted: #c2ab99; --mh-color-rule: #57453a; --mh-color-link: #f0a779; --mh-color-focus: #f0a779; color-scheme: dark; }
 html { background: var(--mh-color-background); color: var(--mh-color-text); font-family: var(--mh-font-body); }
 body { margin: 0; }
-main { padding: 1rem; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1rem; }
 html[data-szd-portfolio-text-size='big'] { font-size: 125%; }
 html[data-szd-portfolio-reader-mode='true'] main { max-width: 36rem; margin-inline: auto; line-height: 1.7; }
 

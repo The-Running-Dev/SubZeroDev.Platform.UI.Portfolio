@@ -144,11 +144,18 @@ function years(period, now) {
   return { start: found[0], end: /present|now/i.test(period) ? new Date(now).getFullYear() : found[1] ?? found[0] };
 }
 
+/** Roles from the most recent one, each with its id. */
+function datedRoles(cv, now) {
+  return withIds([...cv.roles].sort((a, b) => { const [left, right] = [years(a.period, now), years(b.period, now)]; return right.end - left.end || right.start - left.start; }), (item) => item.title);
+}
+
+/** The achievements with a heading of their own. The page draws them, because the package takes no markup in text. */
+export const headedAchievements = (cv, now) => datedRoles(cv, now).flatMap(([id, role]) => (role.achievements ?? []).flatMap((entry, index) => (typeof entry === 'string' ? [] : [{ id: `${id}-${index + 1}`, parts: Object.entries(entry) }])));
+
 export function cvModel(cv, catalog, now) {
   const links = linkRules(catalog);
   const technologies = (value) => { const names = value ? list(value) : []; return { technologies: names, technologyLinks: links.labelled([...new Set(names)]) }; };
   const [name, ...focus] = cv.header.title.split('|').map((part) => part.trim());
-  const roles = [...cv.roles].sort((a, b) => { const [left, right] = [years(a.period, now), years(b.period, now)]; return right.end - left.end || right.start - left.start; });
   const linked = (item) => (item.link ? { link: external(item.title, item.link) } : {});
   return {
     version: 1,
@@ -160,10 +167,10 @@ export function cvModel(cv, catalog, now) {
     sections: [
       { kind: 'summary', id: 'about', heading: cv.about.title, body: text(cv.about.body) },
       { kind: 'tech-overview', id: 'tech', heading: '🛠️ Tech at a Glance', navigationLabel: '🛠️ Tech Stack', badges: withIds(cv.badges, (item) => item.alt).map(([id, item]) => ({ id, label: item.alt, imageUrl: item.src })), chips: cv.chips },
-      { kind: 'roles', id: 'experience', heading: cv.timelineTitle, navigationLabel: '💼 Experience', roles: withIds(roles, (item) => item.title).map(([id, item]) => ({
+      { kind: 'roles', id: 'experience', heading: cv.timelineTitle, navigationLabel: '💼 Experience', roles: datedRoles(cv, now).map(([id, item]) => ({
         id, title: item.title, organization: item.company, period: { display: item.period },
         ...(item.location ? { location: item.location } : {}), ...(item.website ? { website: external('🔗 Visit Site', item.website) } : {}), ...(item.summary ? { summary: text(item.summary) } : {}),
-        achievements: (item.achievements ?? []).map((entry) => text(typeof entry === 'string' ? entry : Object.entries(entry).map(([heading, detail]) => `${heading}: ${detail}`).join(''))),
+        achievements: (item.achievements ?? []).map((entry, index) => (typeof entry === 'string' ? text(entry) : { kind: 'rich-text-slot', slotId: `${id}-${index + 1}` })),
         ...technologies(item.tech),
       })) },
       { kind: 'projects', id: 'projects', heading: cv.projectsTitle, navigationLabel: '🚀 Projects', projects: withIds(cv.projects, (item) => item.title).map(([id, item]) => ({ id, name: item.title, ...(item.year ? { year: String(item.year) } : {}), summary: text(item.description), ...technologies(item.tech), ...linked(item) })) },

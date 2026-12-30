@@ -42,6 +42,13 @@ node fixtures/harness/header.mjs --work <folder> # the same on the build that ga
 node fixtures/harness/node18.mjs
 ```
 
+The S25 checks cover the CV. `cv.mjs` compares Portfolio's CV with the live page, follows its links, and checks the client's short CV. With `--site` it also compares the whole page: the place, size, colour and type of every text and picture.
+
+```bash
+node fixtures/harness/cv.mjs --site <built reference>   # run the checks, write evidence/cv-record.json
+node fixtures/harness/cv.mjs --check                    # the same without the whole page, and leave the record alone
+```
+
 An item that is missing, skipped or inconclusive fails the gate. `lib.mjs` starts each browser clock one minute early and moves it to the fixed time, because a clock cannot be paused at a time it has already passed.
 
 They need Playwright with Chromium, which is not a dependency of this package. `npm test` needs no browser: `test/baseline.test.mjs` checks the stored records.
@@ -65,6 +72,13 @@ The manifest pins each part. Run the build image by digest, unpack the overlay (
 - The reference's phone menu opens as a strip 36 px high. The open menu is therefore compared with `evidence/screenshots/portfolio-bcc4f78-menu-fix`: the same reference with the one style rule from the Portfolio repository's PR 26. Only the menu itself is compared, because the page beside it is styled in later slices.
 - A pixel counts as different when a colour channel is more than 8 of 255 apart.
 - Docusaurus opens and closes its phone menu but leaves the focus where it was. Portfolio's header moves the focus in, keeps it there, closes on Escape and gives it back.
+
+## The CV (S25)
+
+- The package's stylesheet places dates, places and short headings at the side, and folds them on a narrow screen. `fixtures/portfolio/src/css/cv.css` holds Portfolio's own type, colours, spacing and icons.
+- The one achievement with a bold heading comes in through a named rich-text slot. The data has no other markup.
+- `evidence/cv-record.json` names the two differences from the live page that the owner approved, and the checks accept nothing else. On a phone, a place that does not fit beside its dates moves to the next line whole. The label "Impact:" is not bold, because the package takes the impact as plain text.
+- The client's `/about` lists its contributions first, then its chosen roles, from single blocks. The other parts of a CV are not on the page.
 
 ## The S18.5 timeout (S22.6)
 

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { RoleTimeline, SectionNav } from 'subzerodev-platform-ui-portfolio/blocks';
+import { AchievementList, CVSummary, EducationList, RoleTimeline, SectionNav } from 'subzerodev-platform-ui-portfolio/blocks';
 import 'subzerodev-platform-ui-portfolio/styles.css';
+import { About } from './about.jsx';
 import { Header } from './header.jsx';
 import { pageModel } from './mapping.mjs';
 import { Profile, ProfileFromSource, ProfileInCode } from './profile.jsx';
@@ -12,7 +13,7 @@ import { Work } from './work.jsx';
 const content = (settings) => pageModel(bundledRecords(settings.bundled), workLink).content;
 
 function Home({ settings }) {
-  const { roles, projects } = content(settings);
+  const { roles, projects, education } = content(settings);
   const [exhibit] = projects;
   return (
     <>
@@ -20,16 +21,15 @@ function Home({ settings }) {
       <SectionNav label="On this page" items={[{ targetId: 'contact', label: 'Contact' }]} />
       <RoleTimeline heading="Where I have worked" roles={roles} />
       <RoleTimeline heading="Elsewhere" roles={[{ ...roles[1], id: 'elsewhere', website: exhibit.links[0] }]} />
+      <CVSummary heading="In short" body={{ kind: 'text', value: 'Letters first, then everything around them.' }} />
+      <AchievementList heading="Proud of" items={[{ kind: 'text', value: 'Drew the street names of a whole town.' }]} />
+      <EducationList heading="Training" items={education} titleField="qualification" />
       <section id="contact" style={{ marginTop: '120vh' }}><h2>Contact</h2><p>Write to the studio.</p></section>
     </>
   );
 }
 
-function About({ settings }) {
-  return <><h1>About</h1><RoleTimeline heading="Now" roles={content(settings).roles.slice(0, 1)} /></>;
-}
-
-const pages = { '/': Home, '/about': About, [workPath]: Work, '/profile': Profile, '/profile-source': ProfileFromSource, '/profile-in-code': ProfileInCode };
+const pages = { '/': Home, '/about': ({ settings }) => <About roles={content(settings).roles.slice(0, 1)} />, [workPath]: Work, '/profile': Profile, '/profile-source': ProfileFromSource, '/profile-in-code': ProfileInCode };
 
 function Site() {
   const [settings, setSettings] = useState();

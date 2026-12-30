@@ -1,0 +1,271 @@
+{
+ "version": 1,
+ "referenceId": "portfolio-bcc4f78",
+ "snapshotId": "portfolio-2026-12-29",
+ "exceptions": {
+  "phone-location": "On a phone a place that does not fit beside its dates moves to the next line whole. The live page breaks it after the slash.",
+  "impact-label": "The word \"Impact:\" has the weight of the rest of its line. On the live page it is bold."
+ },
+ "items": [
+  {
+   "id": "client/about/headings",
+   "result": "pass",
+   "detail": "H1 Mira Vale,H2 Given away,H2 Selected roles"
+  },
+  {
+   "id": "client/about/links",
+   "result": "pass",
+   "detail": "#given,#selected-roles"
+  },
+  {
+   "id": "client/about/links/given",
+   "result": "pass"
+  },
+  {
+   "id": "client/about/links/selected-roles",
+   "result": "pass"
+  },
+  {
+   "id": "client/about/nothing-left-behind",
+   "result": "pass",
+   "detail": "0 empty elements, gaps 24,24,24"
+  },
+  {
+   "id": "client/about/order",
+   "result": "pass",
+   "detail": "szd-portfolio-cv-header,szd-portfolio-section-nav,szd-portfolio-contribution-list,szd-portfolio-role-timeline"
+  },
+  {
+   "id": "client/blocks-without-a-cv-model",
+   "result": "pass",
+   "detail": "1,1,1"
+  },
+  {
+   "id": "client/errors",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/320",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/390",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/768",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/769",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/1440",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/errors",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/320",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/390",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/768",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/769",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/1440",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/links/education",
+   "result": "pass",
+   "detail": "{\"count\":1,\"hash\":\"education\",\"top\":387,\"covered\":false,\"end\":true,\"ring\":\"auto\"}"
+  },
+  {
+   "id": "portfolio/links/experience",
+   "result": "pass",
+   "detail": "{\"count\":1,\"hash\":\"experience\",\"top\":19,\"covered\":false,\"end\":false,\"ring\":\"auto\"}"
+  },
+  {
+   "id": "portfolio/links/listed",
+   "result": "pass",
+   "detail": "🛠️ Tech Stack, 💼 Experience, 🚀 Projects, 🌟 Open Source, 📈 Timeline, 🎓 Education"
+  },
+  {
+   "id": "portfolio/links/opensource",
+   "result": "pass",
+   "detail": "{\"count\":1,\"hash\":\"opensource\",\"top\":19,\"covered\":false,\"end\":false,\"ring\":\"auto\"}"
+  },
+  {
+   "id": "portfolio/links/projects",
+   "result": "pass",
+   "detail": "{\"count\":1,\"hash\":\"projects\",\"top\":19,\"covered\":false,\"end\":false,\"ring\":\"auto\"}"
+  },
+  {
+   "id": "portfolio/links/tech",
+   "result": "pass",
+   "detail": "{\"count\":1,\"hash\":\"tech\",\"top\":19,\"covered\":false,\"end\":false,\"ring\":\"auto\"}"
+  },
+  {
+   "id": "portfolio/links/timeline-projects",
+   "result": "pass",
+   "detail": "{\"count\":1,\"hash\":\"timeline-projects\",\"top\":19,\"covered\":false,\"end\":false,\"ring\":\"auto\"}"
+  },
+  {
+   "id": "portfolio/links/top",
+   "result": "pass",
+   "detail": "{\"count\":1,\"hash\":\"top\",\"top\":0,\"covered\":false,\"end\":false,\"ring\":\"auto\"}"
+  },
+  {
+   "id": "portfolio/parts/count",
+   "result": "pass",
+   "detail": "{\"focus\":1,\"contact\":4,\"summary\":1,\"badge\":11,\"chip\":9,\"role\":9,\"period\":9,\"location\":9,\"website\":4,\"project\":12,\"year\":12,\"contribution\":7,\"impact\":7,\"career\":5,\"education\":2,\"quote\":1}"
+  },
+  {
+   "id": "portfolio/parts/dates-as-given",
+   "result": "pass",
+   "detail": "2023 - Present, 2023 - 2024, 2022 – 2023, 2019 – 2022, 2017 – 2018, 2016 – 2017, 2014 – 2016, 2013 – 2014, 2007 – 2013"
+  },
+  {
+   "id": "portfolio/parts/dates-at-the-side",
+   "result": "pass",
+   "detail": "0 beside the title"
+  },
+  {
+   "id": "portfolio/parts/phone-is-text",
+   "result": "pass",
+   "detail": "Available Remote / International"
+  },
+  {
+   "id": "portfolio/parts/pictures-load",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/rich-text/named-slot",
+   "result": "pass",
+   "detail": "Owned technical delivery end-to-end"
+  },
+  {
+   "id": "portfolio/screenshot/portfolio-cv-section-navigation-390x844-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/portfolio-cv-section-navigation-390x844-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/portfolio-cv-section-navigation-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/portfolio-cv-section-navigation-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/portfolio-cv-side-dates-390x844-dark.png",
+   "result": "pass",
+   "detail": "1988 pixels differ in 30,157,267,205 (phone-location)"
+  },
+  {
+   "id": "portfolio/screenshot/portfolio-cv-side-dates-390x844-light.png",
+   "result": "pass",
+   "detail": "2006 pixels differ in 30,157,267,205 (phone-location)"
+  },
+  {
+   "id": "portfolio/screenshot/portfolio-cv-side-dates-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/portfolio-cv-side-dates-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/390-dark",
+   "result": "pass",
+   "detail": "443 texts and pictures match in place, size and style, and 1 differs (phone-location)"
+  },
+  {
+   "id": "portfolio/whole-page/390-light",
+   "result": "pass",
+   "detail": "443 texts and pictures match in place, size and style, and 1 differs (phone-location)"
+  },
+  {
+   "id": "portfolio/whole-page/1440-dark",
+   "result": "pass",
+   "detail": "444 texts and pictures match in place, size and style"
+  },
+  {
+   "id": "portfolio/whole-page/1440-light",
+   "result": "pass",
+   "detail": "444 texts and pictures match in place, size and style"
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "portfolio-cv-section-navigation-1440x900-light.png",
+   "digest": "sha256:d483a5344664af14a0fe9c7fc8a25a4a7ec90b84f5c7e9a4c75846ac8a136bf2"
+  },
+  {
+   "file": "portfolio-cv-side-dates-1440x900-light.png",
+   "digest": "sha256:8807a1a858f0d25a17655b1bba7e6d6a151285937887eabeeb869ea1ad9d1d0c"
+  },
+  {
+   "file": "client-about-1440x900-light.png",
+   "digest": "sha256:7a260857d92206747a50a542336d34c0d44213af773afb296fd53793fe5297e0"
+  },
+  {
+   "file": "portfolio-cv-section-navigation-1440x900-dark.png",
+   "digest": "sha256:11be11d5659145fafb46a894c88f0583bd8fdb6e0ba4e6f1196cbbe6d15fd5bd"
+  },
+  {
+   "file": "portfolio-cv-side-dates-1440x900-dark.png",
+   "digest": "sha256:d4bef34f344c4cb06d4219bfe6ede84d4d5825e81a3a8555739b9d58584578f2"
+  },
+  {
+   "file": "client-about-1440x900-dark.png",
+   "digest": "sha256:4ec56dd148b7390a83a5e0b7c9c3e1b39a5eeb432d334b978d6016c19f0d3244"
+  },
+  {
+   "file": "portfolio-cv-section-navigation-390x844-light.png",
+   "digest": "sha256:2f2f2b34141dc93df206f1402a319121a28bb5cc62536d6c30cd8f6b3f59518f"
+  },
+  {
+   "file": "portfolio-cv-side-dates-390x844-light.png",
+   "digest": "sha256:a37544f35f1064e1ac6fc469a957777e8b67d85040d0029b23985347efab89b1"
+  },
+  {
+   "file": "client-about-390x844-light.png",
+   "digest": "sha256:7da8feb3fbcbea9ab5b543006843c7863634b7bc953ed0bf586d1e7dd63da744"
+  },
+  {
+   "file": "portfolio-cv-section-navigation-390x844-dark.png",
+   "digest": "sha256:31048b8a68a71a5f8e28adab4443c5f8a43995ab235b1ab048c4c7149457aab1"
+  },
+  {
+   "file": "portfolio-cv-side-dates-390x844-dark.png",
+   "digest": "sha256:8285ac97cbee0dc9d1643383ffde09b1a4c38b5295d53978b35335b0c45845b9"
+  },
+  {
+   "file": "client-about-390x844-dark.png",
+   "digest": "sha256:3f305f88cc4b42bdb14b4bc6546cf6e589d14d24eb5092947e048b02e8de19b3"
+  }
+ ]
+}
