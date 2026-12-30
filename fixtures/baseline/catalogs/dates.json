@@ -1,0 +1,22 @@
+[
+  {
+    "category": "Frontend",
+    "subCategories": [
+      {
+        "name": "React",
+        "projects": [
+          {
+            "title": "Current",
+            "lastModified": "2025-07-01T00:00:00.000Z",
+            "summary": "Current summary."
+          },
+          {
+            "title": "Older",
+            "lastModified": "2024-12-01T00:00:00.000Z",
+            "summary": "Older summary."
+          }
+        ]
+      }
+    ]
+  }
+]

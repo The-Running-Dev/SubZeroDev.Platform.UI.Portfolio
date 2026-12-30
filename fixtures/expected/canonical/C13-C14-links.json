@@ -1,0 +1,36 @@
+{
+  "C13": {
+    "from": [
+      "/client-demo/",
+      "/client-demo/about"
+    ],
+    "linkText": "branding",
+    "href": "/client-demo/work?tags=branding",
+    "basePathOccurrences": 1,
+    "scriptAndStylesheetLoad": true,
+    "unlinkedTag": {
+      "text": "research",
+      "anchor": false
+    }
+  },
+  "C14": [
+    {
+      "kind": "external",
+      "href": "https://example.test/exhibit",
+      "reaches": "https://example.test/exhibit",
+      "response": "stubbed"
+    },
+    {
+      "kind": "fragment",
+      "href": "#contact",
+      "startHash": "",
+      "endHash": "#contact",
+      "target": "contact",
+      "keeps": [
+        "path",
+        "query",
+        "document"
+      ]
+    }
+  ]
+}

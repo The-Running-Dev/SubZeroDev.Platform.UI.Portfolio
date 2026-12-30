@@ -1,0 +1,77 @@
+[
+  {
+    "category": "Frontend",
+    "subCategories": [
+      {
+        "name": "React",
+        "projects": [
+          {
+            "title": "Z Canvas",
+            "lastModified": "2025-07-20T00:00:00.000Z",
+            "summary": "Z Canvas summary.",
+            "tags": [
+              "ui"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Vue",
+        "projects": [
+          {
+            "title": "M Charts",
+            "lastModified": "2025-07-15T00:00:00.000Z",
+            "summary": "M Charts summary.",
+            "tags": [
+              "data"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Backend",
+    "subCategories": [
+      {
+        "name": "Tools",
+        "projects": [
+          {
+            "title": "B Plain",
+            "lastModified": "2025-07-10T00:00:00.000Z",
+            "summary": "B Plain summary."
+          }
+        ]
+      },
+      {
+        "name": "API",
+        "projects": [
+          {
+            "title": "A Portal",
+            "lastModified": "2025-07-05T00:00:00.000Z",
+            "summary": "A Portal summary.",
+            "tags": [
+              "data",
+              "ui"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Research",
+    "subCategories": [
+      {
+        "name": "Field",
+        "projects": [
+          {
+            "title": "Field Notes",
+            "lastModified": "2025-07-01T00:00:00.000Z",
+            "summary": "Field Notes summary."
+          }
+        ]
+      }
+    ]
+  }
+]

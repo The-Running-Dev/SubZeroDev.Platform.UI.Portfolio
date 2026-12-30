@@ -1,0 +1,1478 @@
+{
+ "version": 1,
+ "id": "M9",
+ "host": "client",
+ "runs": [
+  {
+   "id": "items-omitted",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-items-omitted.json",
+     "digest": "sha256:f61b90fb6b5fdba2f47a61444cb58f564cb8bc8b848051af188a0abfce273ae5"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "roles",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Roles"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "work",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "journal",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Book Journal"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Layouts for a quarterly journal."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/journal",
+           "text": "View journal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empty-roles",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-empty-roles.json",
+     "digest": "sha256:54fca6772c3f5ffe80aa1df2290e8dd2baa3a0cb73c76eba0fa9f479c0d10a9d"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "card-twice",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-card-twice.json",
+     "digest": "sha256:8cf324de042f0dc5a399dc7cd65a0c7701688d277821e49ac3f1d798b0e51c70"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "also",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Also"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "exhibit",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Civic Exhibit"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Wayfinding for a public gallery."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "editorial"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/exhibit",
+           "text": "View exhibit"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-heading",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-no-heading.json",
+     "digest": "sha256:fdda9c1ef3f5091149b83fefdced1188d58e54c2d16f99edcea4b80f5e0932bc"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 2,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "earlier",
+     "children": [
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "independent",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 2,
+           "text": "Independent Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Self-employed"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2018 – 2021"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-hero",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-no-hero.json",
+     "digest": "sha256:8c5036b326fb75dfac010705e2a1fc255179b082a203f71756bc3eb1cd593b62"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "selected-parts",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-selected-parts.json",
+     "digest": "sha256:4231f391c0149d3956e1f554a2978b4c290bb0fb252a33a4478ae3e96ae04fcf"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "wins",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Highlights"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "text",
+         "part": "achievements",
+         "text": "Spoke at a design school."
+        },
+        {
+         "kind": "text",
+         "part": "achievements",
+         "text": "Won a city design award."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "tools",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Tools"
+      },
+      {
+       "kind": "list",
+       "part": "badges",
+       "children": [
+        {
+         "kind": "image",
+         "part": "badges",
+         "text": "Print"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "part": "chips",
+       "children": [
+        {
+         "kind": "text",
+         "part": "chips",
+         "text": "Signage"
+        },
+        {
+         "kind": "text",
+         "part": "chips",
+         "text": "Identity"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qualification",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-qualification.json",
+     "digest": "sha256:b41e963790330c4be9a5bd2a8f79266ee9036e73fb33690ca3bcd4b4b50f8251"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "institution",
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "every-kind",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-every-kind.json",
+     "digest": "sha256:33176c2d67e49a3560d9b02b498ac9e6f3f02e3c09ad0950eb4f3c87cd8f5b93"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "about",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "About"
+      },
+      {
+       "kind": "text",
+       "part": "body",
+       "text": "Works between print and place."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "numbers",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Numbers"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "years",
+         "part": "statistic",
+         "children": [
+          {
+           "kind": "text",
+           "part": "value",
+           "text": "8"
+          },
+          {
+           "kind": "text",
+           "part": "label",
+           "text": "Years"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "fields",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Fields"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "studio",
+         "part": "category",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Studio"
+          }
+         ]
+        },
+        {
+         "kind": "entry",
+         "id": "publishing",
+         "part": "category",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Publishing"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "tools",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Tools"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "figma",
+         "part": "technology",
+         "children": [
+          {
+           "kind": "text",
+           "part": "label",
+           "text": "Figma"
+          },
+          {
+           "kind": "text",
+           "part": "category",
+           "text": "Design"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "badges",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Badges"
+      },
+      {
+       "kind": "list",
+       "part": "badges",
+       "children": [
+        {
+         "kind": "image",
+         "part": "badges",
+         "text": "Figma"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "part": "chips",
+       "children": [
+        {
+         "kind": "text",
+         "part": "chips",
+         "text": "Identity"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "selected",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Selected work"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "atlas",
+         "part": "project-card",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Atlas Identity"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Identity system for a map publisher."
+          },
+          {
+           "kind": "list",
+           "part": "tags",
+           "children": [
+            {
+             "kind": "text",
+             "part": "tags",
+             "text": "branding"
+            }
+           ]
+          },
+          {
+           "kind": "link",
+           "part": "link",
+           "href": "https://example.test/atlas",
+           "text": "View identity"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "helped",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Contributions"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "type-guide",
+         "part": "contribution",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Open Type Guide"
+          },
+          {
+           "kind": "text",
+           "part": "description",
+           "text": "Edited the spacing chapter."
+          },
+          {
+           "kind": "text",
+           "part": "impact",
+           "text": "Used in two schools."
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "typography"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "eras",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Eras"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "north",
+         "part": "career-period",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "label",
+           "level": 3,
+           "text": "Studio North years"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "text",
+           "part": "focus",
+           "text": "Public signage"
+          },
+          {
+           "kind": "list",
+           "part": "projects",
+           "children": [
+            {
+             "kind": "text",
+             "part": "projects",
+             "text": "Civic Exhibit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "wins",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Highlights"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "text",
+         "part": "achievements",
+         "text": "Won a city design award."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "closing",
+     "children": [
+      {
+       "kind": "text",
+       "part": "body",
+       "text": "Draw it twice."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rich-text",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-rich-text.json",
+     "digest": "sha256:758b80f167bb840bf63797640fb47ff429d2cba8124a54b741c0a186d544657c"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "now",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Now"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "lead",
+         "part": "role",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Lead Designer"
+          },
+          {
+           "kind": "text",
+           "part": "organization",
+           "text": "Studio North"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2021 – Present"
+          },
+          {
+           "kind": "text",
+           "part": "summary",
+           "text": "Leads the identity team and still draws letters."
+          },
+          {
+           "kind": "list",
+           "part": "technologies",
+           "children": [
+            {
+             "kind": "link",
+             "part": "technologies",
+             "href": "/client-demo/work?tags=branding",
+             "text": "branding"
+            },
+            {
+             "kind": "text",
+             "part": "technologies",
+             "text": "research"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prefix",
+   "source": "bundled",
+   "inputs": [
+    {
+     "name": "m9-prefix.json",
+     "digest": "sha256:072e62d3ae6461beb87ca787f64ffa2238ea413a9caff71f80150a29036804d3"
+    }
+   ],
+   "payloadRequests": 0,
+   "state": "page",
+   "noticeVisible": false,
+   "issues": [],
+   "outline": [
+    {
+     "kind": "section",
+     "id": "client-intro",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "title",
+       "level": 1,
+       "text": "Mira Vale"
+      },
+      {
+       "kind": "text",
+       "part": "summary",
+       "text": "Identity and editorial design."
+      }
+     ]
+    },
+    {
+     "kind": "section",
+     "id": "client-training",
+     "children": [
+      {
+       "kind": "heading",
+       "part": "heading",
+       "level": 2,
+       "text": "Training"
+      },
+      {
+       "kind": "list",
+       "children": [
+        {
+         "kind": "entry",
+         "id": "mdes",
+         "part": "education",
+         "children": [
+          {
+           "kind": "heading",
+           "part": "title",
+           "level": 3,
+           "text": "Harbor School of Design"
+          },
+          {
+           "kind": "text",
+           "part": "qualification",
+           "text": "MDes, Communication Design"
+          },
+          {
+           "kind": "text",
+           "part": "period",
+           "text": "2016–2018"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

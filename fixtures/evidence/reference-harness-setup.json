@@ -1,0 +1,5 @@
+[
+{"caseId":"L6/traversal","method":"push","to":"/projects?filter=tag-data"},
+{"caseId":"G4/delayed-write","method":"push","to":"/projects?filter=category-frontend&campaign=cv&campaign=demo#results"},
+{"caseId":"G4/traversal","method":"push","to":"/projects?filter=category-frontend&campaign=cv&campaign=demo#results"}
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "category": "Frontend",
+    "subCategories": [
+      {
+        "name": "React",
+        "projects": [
+          {
+            "title": "Younger",
+            "lastModified": "2025-02-14T12:00:00.000Z",
+            "summary": "Younger summary."
+          },
+          {
+            "title": "Older",
+            "lastModified": "2025-02-13T12:00:00.001Z",
+            "summary": "Older summary."
+          },
+          {
+            "title": "Undated",
+            "summary": "Undated summary."
+          }
+        ]
+      }
+    ]
+  }
+]
