@@ -32,11 +32,6 @@ const wide = { width: 1440, height: 900 };
 const narrow = { width: 390, height: 844 };
 const hosts = { portfolio: portfolioHost, reference: referenceHost, client: clientHost };
 
-/** The known differences from the live page. Each names what differs and is confined to it. */
-const exceptions = {
-  'dark-back-button': 'In the dark theme Back to Filters has the outline and blue text it has in the light theme. On the live page its text is the same blue as its background, so it cannot be read.',
-  'view-more-line': 'View more stays on one line beside a long date. The live page breaks it in two there, which makes that card 3 pixels taller.',
-};
 const items = [];
 const problems = [];
 const check = (id, ok, detail = '') => { items.push({ id, result: ok ? 'pass' : 'fail', ...(detail ? { detail } : {}) }); if (!ok) problems.push(`${id}: ${detail}`); };
@@ -104,15 +99,11 @@ const views = {
   expanded: { path: '/projects?filter=category-frontend', act: async (page) => { await expandFirst(page, 'portfolio'); await scrollTop(page, '.szd-portfolio-results-header', 80); } },
 };
 const sizes = [wide, narrow].flatMap((viewport) => ['light', 'dark'].map((theme) => ({ viewport, theme })));
-/** Compares two screenshots down to the end of the page's content: the footer is each site's own. Only the back button may differ, and only in the dark theme. */
-async function alike(page, reference, actual, { viewport, theme }) {
+/** Compares two screenshots down to the end of the page's content: the footer is each site's own. */
+async function alike(page, reference, actual, viewport) {
   const end = await page.locator(portfolioHost.mount).evaluate((element) => Math.floor(element.getBoundingClientRect().bottom));
   const match = await comparePixels(page, reference, actual, viewport.width, Math.min(end, viewport.height));
-  if (match.pixels === 0) return { ok: true, detail: 'no pixel differs' };
-  // The button's shadow reaches a little outside its box.
-  const area = await page.locator(portfolioHost.backToFilters).evaluate((element) => { const box = element.getBoundingClientRect(); return [box.left - 16, box.top - 16, box.right + 16, box.bottom + 20]; });
-  const known = theme === 'dark' && match.box[0] >= area[0] && match.box[1] >= area[1] && match.box[2] <= area[2] && match.box[3] <= area[3];
-  return { ok: known, detail: `${match.pixels} pixels differ in ${match.box}${known ? ' (dark-back-button)' : ''}` };
+  return { ok: match.pixels === 0, detail: match.pixels === 0 ? 'no pixel differs' : `${match.pixels} pixels differ in ${match.box}` };
 }
 async function screenshot(view, { viewport, theme }) {
   const file = `projects-${view}-${viewport.width}x${viewport.height}-${theme}.png`;
@@ -121,7 +112,7 @@ async function screenshot(view, { viewport, theme }) {
   await page.waitForTimeout(500);
   const bytes = await page.screenshot({ caret: 'hide', animations: 'disabled' });
   if (!options.check) await writeFile(join(root, folder, file), bytes);
-  const { ok, detail } = await alike(page, await readFile(join(root, 'evidence/screenshots', manifest.id, file)), bytes, { viewport, theme });
+  const { ok, detail } = await alike(page, await readFile(join(root, 'evidence/screenshots', manifest.id, file)), bytes, viewport);
   check(`portfolio/screenshot/${file}`, ok, detail);
   await context.close();
   return { file, digest: digest(bytes) };
@@ -160,11 +151,9 @@ const states = {
   'unmatched-technology': { path: '/projects?filter=Frontend-Unlisted' },
   empty: { path: '/projects?filter=unlisted' },
 };
-/** Keeps the live View more on one line, so that only this difference is set aside. Returns how many were broken. */
-const oneLine = (page) => page.evaluate(() => { const all = [...document.querySelectorAll('.viewMore')]; const broken = all.filter((button) => { const range = document.createRange(); range.selectNodeContents(button); return range.getClientRects().length > 1; }).length; for (const button of all) button.style.whiteSpace = 'nowrap'; return broken; });
 async function wholePage(state, { viewport, theme }) {
-  const [live, built] = await Promise.all(['reference', 'portfolio'].map(async (name) => { const { page, context } = await open(name, states[state].path, { viewport, theme }); await states[state].act?.(page, name); const broken = name === 'reference' ? await oneLine(page) : 0; await page.waitForTimeout(400); const seen = await drawn(page); await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); const shot = await page.screenshot({ caret: 'hide', animations: 'disabled' }); if (name === 'reference') await context.close(); return { ...seen, broken, shot, page, context }; }));
-  const picture = await alike(built.page, live.shot, built.shot, { viewport, theme });
+  const [live, built] = await Promise.all(['reference', 'portfolio'].map(async (name) => { const { page, context } = await open(name, states[state].path, { viewport, theme }); await states[state].act?.(page, name); await page.waitForTimeout(400); const seen = await drawn(page); await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); const shot = await page.screenshot({ caret: 'hide', animations: 'disabled' }); if (name === 'reference') await context.close(); return { ...seen, shot, page, context }; }));
+  const picture = await alike(built.page, live.shot, built.shot, viewport);
   await built.context.close();
   const wrong = [];
   for (let index = 0; index < Math.max(live.texts.length, built.texts.length); index += 1) {
@@ -179,7 +168,7 @@ async function wholePage(state, { viewport, theme }) {
   comparable(live.choices).forEach((text, index) => { if (text !== comparable(built.choices)[index]) wrong.push(`drop-down ${index + 1} is ${comparable(built.choices)[index]?.slice(0, 300)}, live ${text.slice(0, 300)}`); });
   if (!picture.ok) wrong.push(picture.detail);
   if (live.texts.length < 5) wrong.push('the live page shows nothing');
-  check(`portfolio/whole-page/${state}-${viewport.width}-${theme}`, wrong.length === 0, wrong.length ? wrong.slice(0, 8).join('; ') : `${live.texts.length} texts and ${live.choices.length} drop-downs match, ${picture.detail}${live.broken ? `; ${live.broken} times (view-more-line)` : ''}`);
+  check(`portfolio/whole-page/${state}-${viewport.width}-${theme}`, wrong.length === 0, wrong.length ? wrong.slice(0, 8).join('; ') : `${live.texts.length} texts and ${live.choices.length} drop-downs match, ${picture.detail}`);
 }
 
 // --- What each part does, in both sites (S26.1 to S26.7) -------------------------------------
@@ -306,6 +295,6 @@ await browser.close();
 await Promise.all(Object.values(servers).map((server) => server.close()));
 if (!options.work) await rm(work, { recursive: true, force: true });
 items.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
-if (!options.check) await writeFile(join(root, 'evidence/projects-record.json'), `${JSON.stringify({ version: 1, referenceId: manifest.id, snapshotId: snapshot.id, exceptions, items, screenshots: shots }, null, 1)}\n`);
+if (!options.check) await writeFile(join(root, 'evidence/projects-record.json'), `${JSON.stringify({ version: 1, referenceId: manifest.id, snapshotId: snapshot.id, items, screenshots: shots }, null, 1)}\n`);
 console.log(problems.length ? `${problems.join('\n')}\n${problems.length} of ${items.length} failed.` : `Projects checks pass: ${items.length} items.`);
 process.exitCode = problems.length ? 1 : 0;

@@ -53,7 +53,7 @@
   {
    "id": "client/plain/390-light/stylesheets",
    "result": "pass",
-   "detail": "home: 168 selectors, 0 of the site's own"
+   "detail": "home: 169 selectors, 0 of the site's own"
   },
   {
    "id": "client/plain/1440-light/accessible",
@@ -81,7 +81,7 @@
   {
    "id": "client/plain/1440-light/stylesheets",
    "result": "pass",
-   "detail": "home: 168 selectors, 0 of the site's own"
+   "detail": "home: 169 selectors, 0 of the site's own"
   },
   {
    "id": "client/theme",
@@ -114,7 +114,7 @@
   {
    "id": "client/themed/390-dark/stylesheets",
    "result": "pass",
-   "detail": "home: 168 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
+   "detail": "home: 169 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
   },
   {
    "id": "client/themed/390-light/accessible",
@@ -142,7 +142,7 @@
   {
    "id": "client/themed/390-light/stylesheets",
    "result": "pass",
-   "detail": "home: 168 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
+   "detail": "home: 169 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
   },
   {
    "id": "client/themed/1440-dark/accessible",
@@ -170,7 +170,7 @@
   {
    "id": "client/themed/1440-dark/stylesheets",
    "result": "pass",
-   "detail": "home: 168 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
+   "detail": "home: 169 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
   },
   {
    "id": "client/themed/1440-light/accessible",
@@ -198,7 +198,7 @@
   {
    "id": "client/themed/1440-light/stylesheets",
    "result": "pass",
-   "detail": "home: 168 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
+   "detail": "home: 169 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
   },
   {
    "id": "portfolio/errors",

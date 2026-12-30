@@ -61,7 +61,7 @@ export const labelsWith = (labels) => ({ ...defaultLabels, ...labels });
 
 
 const cardNames = { root: "szd-portfolio-entry szd-portfolio-project", title: "szd-portfolio-project-title", summary: "szd-portfolio-project-summary", tags: "szd-portfolio-labels szd-portfolio-project-tags", technologies: "szd-portfolio-labels szd-portfolio-project-technologies", links: "szd-portfolio-project-links" };
-const cardOrder = ["title", "summary", "tags", "technologies", "links", "age", "more"];
+const cardOrder = ["title", "summary", "tags", "technologies", "links", "footer"];
 
 /**
  * The one project card. `element`, `order` and `classes` are internal: they keep the markup of the
@@ -87,8 +87,10 @@ export function ProjectCardView({ id, className, headingLevel = 3, renderLink, p
     tags: () => list("tags", tags, tagElement, hidden === 0 ? null : h("li", { className: "szd-portfolio-more-tags" }, `+${hidden}`)),
     technologies: () => list("technologies", project.technologies, (technology) => technology),
     links: () => (project.links.length === 0 ? null : h("div", { className: classes.links, key: "links" }, project.links.map((link, index) => linkElement(link, link.label, renderLink, index)))),
-    age: () => (age === undefined ? null : h("p", { className: "szd-portfolio-project-age", key: "age" }, h("span", { className: "szd-portfolio-project-age-label" }, age.label), age.recent ? h("span", { className: "szd-portfolio-project-recent" }, labels.recent) : null)),
-    more: () => (collapses ? h("button", { type: "button", className: "szd-portfolio-view-more", key: "more", "aria-expanded": open, "aria-label": `${open ? labels.viewLess : labels.viewMore}: ${project.title}`, onClick: () => { setOwnExpanded(!open); onExpandedChange?.(!open); } }, open ? labels.viewLess : labels.viewMore) : null),
+    // The date and View more share a line, so a host can lay them out together.
+    footer: () => (age === undefined && !collapses ? null : h("div", { className: "szd-portfolio-project-footer", key: "footer" },
+      age === undefined ? null : h("p", { className: "szd-portfolio-project-age" }, h("span", { className: "szd-portfolio-project-age-label" }, age.label), age.recent ? h("span", { className: "szd-portfolio-project-recent" }, labels.recent) : null),
+      collapses ? h("button", { type: "button", className: "szd-portfolio-view-more", "aria-expanded": open, "aria-label": `${open ? labels.viewLess : labels.viewMore}: ${project.title}`, onClick: () => { setOwnExpanded(!open); onExpandedChange?.(!open); } }, open ? labels.viewLess : labels.viewMore) : null)),
   };
   return h(element, { id, className: names(classes.root, className), "data-szd-portfolio-item": element === "article" ? project.id : undefined }, order.map((part) => parts[part]()));
 }

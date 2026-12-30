@@ -449,6 +449,10 @@
   max-width: 100%;
 }
 
+.szd-portfolio-project-footer {
+  display: contents;
+}
+
 .szd-portfolio-project-age {
   display: flex;
   flex-wrap: wrap;

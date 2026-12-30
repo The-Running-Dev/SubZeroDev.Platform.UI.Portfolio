@@ -2,10 +2,6 @@
  "version": 1,
  "referenceId": "portfolio-bcc4f78",
  "snapshotId": "portfolio-2026-12-29",
- "exceptions": {
-  "dark-back-button": "In the dark theme Back to Filters has the outline and blue text it has in the light theme. On the live page its text is the same blue as its background, so it cannot be read.",
-  "view-more-line": "View more stays on one line beside a long date. The live page breaks it in two there, which makes that card 3 pixels taller."
- },
  "items": [
   {
    "id": "client/cards/every-tag",
@@ -137,7 +133,7 @@
   {
    "id": "portfolio/screenshot/projects-empty-390x844-dark.png",
    "result": "pass",
-   "detail": "9780 pixels differ in 84,674,304,724 (dark-back-button)"
+   "detail": "no pixel differs"
   },
   {
    "id": "portfolio/screenshot/projects-empty-390x844-light.png",
@@ -147,7 +143,7 @@
   {
    "id": "portfolio/screenshot/projects-empty-1440x900-dark.png",
    "result": "pass",
-   "detail": "9780 pixels differ in 609,669,829,719 (dark-back-button)"
+   "detail": "no pixel differs"
   },
   {
    "id": "portfolio/screenshot/projects-empty-1440x900-light.png",
@@ -311,22 +307,22 @@
   {
    "id": "portfolio/whole-page/default-390-dark",
    "result": "pass",
-   "detail": "446 texts and 4 drop-downs match, no pixel differs; 23 times (view-more-line)"
+   "detail": "446 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/default-390-light",
    "result": "pass",
-   "detail": "446 texts and 4 drop-downs match, no pixel differs; 23 times (view-more-line)"
+   "detail": "446 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/default-1440-dark",
    "result": "pass",
-   "detail": "446 texts and 4 drop-downs match, no pixel differs; 4 times (view-more-line)"
+   "detail": "446 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/default-1440-light",
    "result": "pass",
-   "detail": "446 texts and 4 drop-downs match, no pixel differs; 4 times (view-more-line)"
+   "detail": "446 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/empty-390-dark",
@@ -341,7 +337,7 @@
   {
    "id": "portfolio/whole-page/empty-1440-dark",
    "result": "pass",
-   "detail": "15 texts and 4 drop-downs match, 9780 pixels differ in 609,693,829,743 (dark-back-button)"
+   "detail": "15 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/empty-1440-light",
@@ -351,42 +347,42 @@
   {
    "id": "portfolio/whole-page/search-390-dark",
    "result": "pass",
-   "detail": "151 texts and 4 drop-downs match, no pixel differs; 6 times (view-more-line)"
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/search-390-light",
    "result": "pass",
-   "detail": "151 texts and 4 drop-downs match, no pixel differs; 6 times (view-more-line)"
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/search-1440-dark",
    "result": "pass",
-   "detail": "151 texts and 4 drop-downs match, no pixel differs; 1 times (view-more-line)"
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/search-1440-light",
    "result": "pass",
-   "detail": "151 texts and 4 drop-downs match, no pixel differs; 1 times (view-more-line)"
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/tag-390-dark",
    "result": "pass",
-   "detail": "151 texts and 4 drop-downs match, no pixel differs; 6 times (view-more-line)"
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/tag-390-light",
    "result": "pass",
-   "detail": "151 texts and 4 drop-downs match, no pixel differs; 6 times (view-more-line)"
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/tag-1440-dark",
    "result": "pass",
-   "detail": "151 texts and 4 drop-downs match, no pixel differs; 1 times (view-more-line)"
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/tag-1440-light",
    "result": "pass",
-   "detail": "151 texts and 4 drop-downs match, no pixel differs; 1 times (view-more-line)"
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/unmatched-technology-390-dark",
@@ -401,7 +397,7 @@
   {
    "id": "portfolio/whole-page/unmatched-technology-1440-dark",
    "result": "pass",
-   "detail": "14 texts and 4 drop-downs match, 8992 pixels differ in 609,645,829,690 (dark-back-button)"
+   "detail": "14 texts and 4 drop-downs match, no pixel differs"
   },
   {
    "id": "portfolio/whole-page/unmatched-technology-1440-light",
@@ -881,7 +877,7 @@
   },
   {
    "file": "projects-empty-1440x900-dark.png",
-   "digest": "sha256:4592927c9018e7838b4fe5daf49fa1d6f1155996c74a211a6cc04a71715015c6"
+   "digest": "sha256:64ec45357a6a7f7c549d878218e47d199e162c398920c646fa9750b5db79781c"
   },
   {
    "file": "projects-expanded-1440x900-dark.png",
@@ -901,7 +897,7 @@
   },
   {
    "file": "projects-expanded-390x844-light.png",
-   "digest": "sha256:92f5e03f114fbb048d39142ea074648af47c16863a34d1f0756f7041bafd8c9a"
+   "digest": "sha256:8d27ce97c7baa9bed3740651bc7eea58a67c79a8bce1bab6c2d20bc68ba95ad7"
   },
   {
    "file": "projects-default-390x844-dark.png",
@@ -913,7 +909,7 @@
   },
   {
    "file": "projects-empty-390x844-dark.png",
-   "digest": "sha256:7350de0c75ff258fcf0c7e1a0188f058725faadcfa52ee6bb2cc07d4a2c48d13"
+   "digest": "sha256:0c859b6d7e31a20e035a6dd18a7977d8f95a3502d28c0b019486e835791ded14"
   },
   {
    "file": "projects-expanded-390x844-dark.png",
