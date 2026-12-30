@@ -23,11 +23,21 @@ const npmCommand = "npm";
 const npxCommand = "npx";
 const shellExecOptions = process.platform === "win32" ? { shell: true } : {};
 
-test("S10.1, S10.6, and S12.6 packed entries install, SSR-render, and Vite-bundle with React 18 and 19", async (t) => {
+/** The archive under test: a release's own file when PORTFOLIO_ARCHIVE names it, and a fresh one otherwise. */
+async function packed(t) {
+  if (process.env.PORTFOLIO_ARCHIVE) {
+    const { stdout } = await execFile("tar", ["-tzf", process.env.PORTFOLIO_ARCHIVE]);
+    return { tarball: process.env.PORTFOLIO_ARCHIVE, packedPaths: stdout.trim().split("\n").map((path) => path.replace(/^package\//, "")) };
+  }
   const { stdout } = await execFile(npmCommand, ["pack", "--json"], { cwd: root, ...shellExecOptions });
-  const [{ filename }] = JSON.parse(stdout);
+  const [{ filename, files }] = JSON.parse(stdout);
   const tarball = join(root, filename);
   t.after(async () => rm(tarball, { force: true }));
+  return { tarball, packedPaths: files.map((file) => file.path) };
+}
+
+test("S10.1, S10.6, and S12.6 packed entries install, SSR-render, and Vite-bundle with React 18 and 19", async (t) => {
+  const { tarball } = await packed(t);
 
   for (const reactVersion of ["18.3.1", "19.2.8"]) {
     const consumer = await mkdtemp(join(tmpdir(), "szd-portfolio-packed-"));
@@ -67,10 +77,7 @@ test("S10.1, S10.6, and S12.6 packed entries install, SSR-render, and Vite-bundl
 });
 
 test("S16.1 and S16.5 the data-json entry resolves a declared id through a peer-clean consumer install, and Data.Json stays absent from the root install", async (t) => {
-  const { stdout } = await execFile(npmCommand, ["pack", "--json"], { cwd: root, ...shellExecOptions });
-  const [{ filename }] = JSON.parse(stdout);
-  const tarball = join(root, filename);
-  t.after(async () => rm(tarball, { force: true }));
+  const { tarball } = await packed(t);
 
   const consumer = await mkdtemp(join(tmpdir(), "szd-portfolio-data-json-"));
   t.after(async () => rm(consumer, { recursive: true, force: true }));
@@ -95,14 +102,10 @@ test("S16.1 and S16.5 the data-json entry resolves a declared id through a peer-
 });
 
 test("S21.5 the packed tarball proves contracted files, declarations, CSS side effects, peer ranges, and absence of consumer data and Docusaurus", async (t) => {
-  const { stdout } = await execFile(npmCommand, ["pack", "--json"], { cwd: root, ...shellExecOptions });
-  const [{ filename, files }] = JSON.parse(stdout);
-  const tarball = join(root, filename);
-  t.after(async () => rm(tarball, { force: true }));
+  const { tarball, packedPaths } = await packed(t);
 
-  const packedPaths = files.map((f) => f.path);
-  const allowedTopLevel = new Set(["package.json", "README.md"]);
-  assert.ok(packedPaths.every((p) => allowedTopLevel.has(p) || p.startsWith("src/")), `unexpected packed path outside src/, package.json, or README.md: ${packedPaths.filter((p) => !allowedTopLevel.has(p) && !p.startsWith("src/"))}`);
+  const allowedTopLevel = new Set(["package.json", "README.md", "LICENSE"]);
+  assert.ok(packedPaths.every((p) => allowedTopLevel.has(p) || p.startsWith("src/")), `unexpected packed path outside src/, package.json, README.md, or LICENSE: ${packedPaths.filter((p) => !allowedTopLevel.has(p) && !p.startsWith("src/"))}`);
   for (const declared of ["src/index.js", "src/index.d.ts", "src/builder.js", "src/builder.d.ts", "src/browser.js", "src/browser.d.ts", "src/data-json.js", "src/data-json.d.ts", "src/styles.css", "src/cli.js"]) {
     assert.ok(packedPaths.includes(declared), `expected ${declared} in packed tarball`);
   }
@@ -124,6 +127,10 @@ test("S21.5 the packed tarball proves contracted files, declarations, CSS side e
   assert.equal(manifest.peerDependencies["subzerodev-data-json"], "^0.2.0");
   assert.equal(manifest.peerDependenciesMeta["subzerodev-data-json"].optional, true);
   assert.deepEqual(manifest.sideEffects, ["./src/styles.css"]);
+  assert.equal(manifest.license, "MIT");
+  assert.match(await readFile(join(consumer, "node_modules", "subzerodev-platform-ui-portfolio", "LICENSE"), "utf8"), /^MIT License\n/);
+  assert.match(manifest.version, /^\d+\.\d+\.\d+-beta\.\d+$/, "a prerelease until the first stable release");
+  assert.deepEqual(manifest.publishConfig, { access: "public", tag: "beta" });
 
   const manifestText = JSON.stringify(manifest).toLowerCase();
   assert.ok(!manifestText.includes("docusaurus"), "packed manifest must declare no Docusaurus dependency");

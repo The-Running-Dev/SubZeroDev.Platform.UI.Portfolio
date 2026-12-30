@@ -104,6 +104,7 @@ test("S11.2, S11.3, and S11.7 build only declared routes in deterministic declar
   await assert.rejects(readFile(join(dir, "out/index.html")));
   assert.match(await readFile(join(dir, "out/assets/szd-portfolio-bootstrap.js"), "utf8"), /export/);
   const record = JSON.parse(await readFile(join(dir, "out/.szd-portfolio-artifact.json"), "utf8"));
+  assert.equal(record.packageVersion, JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8")).version);
   assert.deepEqual(record.routes, ["/work"]); assert.deepEqual(record.files.map((file) => file.path), [...record.files.map((file) => file.path)].sort());
   const second = await buildPortfolioSite({ rootDir: dir, configPath: "site.mjs", outDir: "out" }); assert.equal(second.record.artifactDigest, first.record.artifactDigest);
   assert.doesNotMatch(JSON.stringify(record), /provider|metadata|function/i); delete globalThis.__szdOrder;

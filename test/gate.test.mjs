@@ -68,6 +68,6 @@ test("S23.3 P36: the package reaches nothing of a site, and the trace finds it w
 test("S23.2 the archive holds the package only", async () => {
   const { stdout } = await promisify(execFile)("npm", ["pack", "--dry-run", "--json"], { cwd: root, ...(process.platform === "win32" ? { shell: true } : {}) });
   const files = JSON.parse(stdout)[0].files.map((file) => file.path);
-  assert.deepEqual(files.filter((file) => !/^(src\/|package\.json$|README\.md$)/.test(file)), []);
+  assert.deepEqual(files.filter((file) => !/^(src\/|package\.json$|README\.md$|LICENSE$)/.test(file)), []);
   for (const file of ["src/blocks.js", "src/blocks.d.ts", "src/engine.js", "src/validation.js"]) assert.ok(files.includes(file), file);
 });

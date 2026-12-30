@@ -2164,8 +2164,7 @@ publication, and deployment are separate work outside this contract phase.
 
 ## Unresolved
 
-- Distribution licence, npm package owner and registry access. These affect the
-  release slice only (see the design's open questions).
+- Registry access for the first publication. It affects the release slice only.
 - Exact values for the reference's exceptional transitions. S22 records
   them. A recorded difference from an expectation below changes that
   expectation before package work starts, not the reference.

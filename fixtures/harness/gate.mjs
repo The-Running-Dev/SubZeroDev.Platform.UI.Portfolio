@@ -1,5 +1,5 @@
 // Builds both sites from one archive outside this repository, runs every S23 gate item and writes the gate record.
-// Usage: node fixtures/harness/gate.mjs [--work <folder>] [--keep] [--check]
+// Usage: node fixtures/harness/gate.mjs [--archive <release file>] [--work <folder>] [--keep] [--check]
 import { mkdtemp, readFile, readdir, realpath, lstat, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
@@ -10,9 +10,9 @@ import { graphProblems } from './import-graph.mjs';
 import { legacyCases } from './legacy-cases.mjs';
 import { chromium, digest, fromPool, openPage, readJson, root, serve } from './lib.mjs';
 import { runCase } from './run-case.mjs';
-import { buildClient, buildPortfolio, clientHost, clientInput, pack, portfolioHost } from './sites.mjs';
+import { buildClient, buildPortfolio, clientHost, clientInput, openArchive, pack, portfolioHost } from './sites.mjs';
 
-const { values: options } = parseArgs({ options: { work: { type: 'string' }, keep: { type: 'boolean', default: false }, check: { type: 'boolean', default: false } } });
+const { values: options } = parseArgs({ options: { archive: { type: 'string' }, work: { type: 'string' }, keep: { type: 'boolean', default: false }, check: { type: 'boolean', default: false } } });
 const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
 const manifest = await readJson('evidence/reference-manifest.json');
 const canonical = (await Promise.all(['U', 'D', 'C', 'H', 'G'].map((name) => readJson(`expected/canonical/${name}.json`)))).flat();
@@ -27,7 +27,7 @@ const item = (id, expected, actual, problems, observed = true) => items.push({ i
 const guard = async (id, expected, work) => { try { await work(); } catch (error) { items.push({ id, expected, actual: `stopped: ${error.message}`, result: 'inconclusive' }); } };
 
 const work = options.work ?? await mkdtemp(join(tmpdir(), 'portfolio-gate-'));
-const archive = await pack(join(work, 'archive'));
+const archive = options.archive ? await openArchive(options.archive) : await pack(join(work, 'archive'));
 const [portfolio, client] = await Promise.all([buildPortfolio(join(work, 'portfolio'), archive), buildClient(join(work, 'client'), archive)]);
 console.log(`Built both sites from ${archive.digest} in ${work}`);
 

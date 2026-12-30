@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { access, cp, mkdir, readdir, readFile, realpath, rename, rm, stat, statfs, writeFile } from "node:fs/promises";
-import { watch } from "node:fs";
+import { readFileSync, watch } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
@@ -15,6 +15,7 @@ const presentationSlotKinds = { chromeSourceId: "site-chrome", versionSourceId: 
 const defaultProjectsQuery = Object.freeze({ search: "", categoryIds: [], tags: [], sortChoiceId: "" });
 const here = dirname(fileURLToPath(import.meta.url));
 const manifestPath = join(here, "builder", "provenance.json");
+const packageVersion = JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8")).version;
 const stylesheetPath = join(here, "styles.css");
 const artifactName = ".szd-portfolio-artifact.json";
 const bootstrapScriptOutput = "assets/szd-portfolio-bootstrap.js";
@@ -264,7 +265,7 @@ async function copyAssets(root, config, target) {
 }
 
 function buildArtifactRecord(config, manifest, resolved, files) {
-  const built = { version: 1, artifactDigest: "", packageVersion: "0.0.0-development", provenanceManifestDigest: manifest.manifestDigest, configurationDigest: digest({ version: config.version, routes: config.routes.map((r) => r.path) }), routes: config.routes.map((r) => r.path), sources: config.sources.map((s) => ({ id: s.id, timing: s.timing, modelVersion: 1, status: resolved.get(s.id)?.status })), files };
+  const built = { version: 1, artifactDigest: "", packageVersion, provenanceManifestDigest: manifest.manifestDigest, configurationDigest: digest({ version: config.version, routes: config.routes.map((r) => r.path) }), routes: config.routes.map((r) => r.path), sources: config.sources.map((s) => ({ id: s.id, timing: s.timing, modelVersion: 1, status: resolved.get(s.id)?.status })), files };
   built.artifactDigest = digest({ ...built, artifactDigest: "" });
   return built;
 }

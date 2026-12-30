@@ -42,10 +42,14 @@ const npm = (cwd, args, env = {}) => run('npm', args, { cwd, env: { ...process.e
 export async function pack(folder) {
   await mkdir(folder, { recursive: true });
   const { stdout } = await npm(join(root, '..'), ['pack', '--json', '--pack-destination', folder]);
-  const [archive] = JSON.parse(stdout);
-  const file = join(folder, archive.filename);
+  return openArchive(join(folder, JSON.parse(stdout)[0].filename));
+}
+
+/** One archive: its checksums, and the files npm would publish from it. */
+export async function openArchive(file) {
   const bytes = await readFile(file);
-  return { file, digest: digest(bytes), integrity: `sha512-${createHash('sha512').update(bytes).digest('base64')}`, files: archive.files.map((item) => item.path) };
+  const { stdout } = await run('tar', ['-tzf', file]);
+  return { file, digest: digest(bytes), integrity: `sha512-${createHash('sha512').update(bytes).digest('base64')}`, files: stdout.trim().split('\n').map((path) => path.replace(/^package\//, '')) };
 }
 
 /** Copies a fixture, its lockfile and the archive to a folder outside the repository and installs them there. */
