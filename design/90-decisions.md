@@ -1184,4 +1184,26 @@ Rejected:
 Reversibility: cheap before publication. The colour and line break are the
 Portfolio's own styling.
 
+### 2026-12-30 — The package is released like Masthead
+Context: S28 waited for the licence, the registry and the owner of the package
+name. The package was marked `UNLICENSED` and had no licence file. Masthead and
+Presentation are on public npm under MIT, owned by the npm account
+`therunningdev`.
+Chosen (by the owner): the same for this package. The first version is
+`0.1.0-beta.1` under the `beta` tag, because the design asks for a prerelease.
+Publishing still needs the owner's approval of the exact checked file.
+Rejected: **private or restricted distribution** — a client site would need to
+sign in to install it. **a stable first version** — "./blocks" is prerelease
+API, and no real site uses it yet.
+Reversibility: expensive once published. A public version can't be fully taken
+back, and copies keep the MIT terms.
+
+### 2026-12-30 — The builder records the version it is
+Context: the artifact record's `packageVersion` was the fixed text
+`0.0.0-development`, so every release would have named the wrong version.
+Chosen: the builder reads its own `package.json`.
+Rejected: **write the version in the source at each release** — two copies that
+can differ.
+Reversibility: cheap.
+
 ## Open

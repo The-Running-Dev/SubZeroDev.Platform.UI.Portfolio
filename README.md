@@ -54,11 +54,18 @@ every custom property begins `--szd-portfolio-`, every keyframe begins
 `szd-portfolio-`, and every state attribute begins `data-szd-portfolio-` —
 the stylesheet has no global selector and no host-framework dependency.
 
-The CV puts dates and short headings at the side of the text, and folds them
-above it at 768 px and below. A host adjusts this with four custom properties:
-`--szd-portfolio-rail` (width of the side, `13rem`),
-`--szd-portfolio-rail-gap` (`2rem`), `--szd-portfolio-measure` (width of the
-text, `50rem`) and `--szd-portfolio-rule` (line colour, the text colour).
+The stylesheet gives layout and spacing, and leaves type and colour to the
+host. These custom properties are its tokens. Set them on any parent element:
+
+| Token | What it sets | Default |
+| --- | --- | --- |
+| `--szd-portfolio-space` | The unit of space between and inside blocks. The `Portfolio` page sets its own on `.szd-portfolio-overview`. | `1rem` |
+| `--szd-portfolio-rail` | Width of the CV's side column, which holds dates and short headings | `13rem` |
+| `--szd-portfolio-rail-gap` | Space between the side column and the text | `2rem` |
+| `--szd-portfolio-measure` | Width of the CV's text | `50rem` |
+| `--szd-portfolio-rule` | Colour of the CV's lines | the text colour |
+
+At 768 px and below, the CV's side column folds above its text.
 
 ## Exports
 
@@ -132,29 +139,74 @@ table, retry guidance, and caller action per code.
 `ComposedPageViewModelV1`, `PageContentV1`, `PageLayoutV1`, `PageSectionV1`,
 `ComposedPageProps`. `src/index.d.ts` has the rest.
 
-### `subzerodev-platform-ui-portfolio/blocks`
+### `subzerodev-platform-ui-portfolio/blocks` (prerelease)
 
-The sections and entries the pages are made of, for use one by one. Each takes
-its content through props, plus an optional `id`, `className`, `heading`,
-`headingLevel`, `renderLink` and `renderIcon`. A block with nothing to show
-renders nothing.
+The sections and entries the pages are made of, for use one by one. **This
+entry point is prerelease API:** props, markup and class names may change in
+any release before `1.0.0`. Pin an exact version.
 
-**CV** — `CVHeader`, `SectionNav`, `CVSummary`, `TechOverview`,
-`RoleTimeline`, `RoleEntry`, `ProjectList`, `EducationList`,
-`EducationEntry`, `AchievementList`, `ContributionList`, `CareerTimeline`,
-`Quote`.
+A block with nothing to show renders nothing. Every block also takes these
+props, all optional:
 
-**Home** — `Hero`, `StatGrid`, `CategoryGrid`, `TechStack`, `RecentProjects`.
+| Prop | What it does |
+| --- | --- |
+| `id`, `className` | Set on the block's outer element. |
+| `heading`, `headingLevel` | The block's heading and its level, 1 to 4. `RoleEntry` and `EducationEntry` take the level only. |
+| `renderLink` | **Slot.** Draws each safe link, for example with the host's router. |
+| `renderIcon` | **Slot.** Draws the icon for an `iconKey`. Without it no icon shows. |
 
-**Projects** — `ProjectHeader`, `ProjectStats`, `SearchBox`, `FilterBar`,
-`ResultsHeader`, `ProjectCard`. The `Projects` page places all but the header,
-which is the host's page title. With `resultsNavigation` it tells the host when
-to scroll to the results, and shows a button that leads back to the filters.
+The CV blocks marked with † also take `richTextSlots`, a **slot** for the
+host's own React content: an `id` and `content` for each text of kind
+`rich-text-slot`.
 
-**Reading controls** — `TextSizeControl`, `ReaderModeControl`, `ThemeToggle`.
-Each shows a value and reports a change; the host keeps the value and saves
-it. `TextSizeControl` shows every size, or one button that moves to the next
-with `presentation="cycle"`. `ThemeToggle` is one button whose text is `labels[value]`.
+| Block | Its own props (optional ones in italics) |
+| --- | --- |
+| **CV** | |
+| `CVHeader` | `header` |
+| `SectionNav` | `label`, `items` |
+| `CVSummary` † | `body` |
+| `TechOverview` | `badges`, `chips` |
+| `RoleTimeline` † | `roles` |
+| `RoleEntry` † | `role` |
+| `ProjectList` † | `projects` |
+| `EducationList` | `items`, *`titleField`* |
+| `EducationEntry` | `item`, *`titleField`* |
+| `AchievementList` † | `items` |
+| `ContributionList` † | `items` |
+| `CareerTimeline` | `periods` |
+| `Quote` † | `body` |
+| **Home** | |
+| `Hero` | `title`, *`summary`* |
+| `StatGrid` | `items` |
+| `CategoryGrid` | `categories` |
+| `TechStack` | `technologies` |
+| `RecentProjects` | `projects`, *`collapsedTagCount`* |
+| **Projects** | |
+| `ProjectHeader` | `title`, *`subtitle`* |
+| `ProjectStats` | `items` |
+| `SearchBox` | `value`, `label`, `clearLabel`, `onChange` |
+| `FilterBar` | `results`, `onAction`, *`controls`*, *`sort`*, *`labels`* |
+| `ResultsHeader` | `visibleCount`, `totalCount`, *`search`*, *`labels`*, *`unmatchedFacet`*, *`backToFilters`* |
+| `ProjectCard` | `project`, *`tagLabels`*, *`collapsedTagCount`*, *`expanded`*, *`onExpandedChange`*, *`activeTags`*, *`tagsDisabled`*, *`onTagSelect`*, *`age`*, *`labels`* |
+| **Reading settings** | |
+| `TextSizeControl` ‡ | `model`, `value`, `onChange`, *`presentation`* |
+| `ReaderModeControl` ‡ | `model`, `enabled`, `onChange` |
+| `ThemeToggle` | `value`, `labels`, `onChange` |
+
+‡ These two take only the props listed. `src/blocks.d.ts` and `src/index.d.ts`
+declare the exact types.
+
+- The `Projects` page places all the Projects blocks but the header, which is
+  the host's page title. With `resultsNavigation` it tells the host when to
+  scroll to the results, and shows a button that leads back to the filters.
+- With `collapsedTagCount`, a closed project card shows that many tags and the
+  number left out, and has a View more button.
+- `TechStack` shows a technology's further names in a box on hover and focus,
+  and always lists them on a touch screen.
+- The reading controls show a value and report a change. The host keeps the
+  value and saves it. `TextSizeControl` shows every size, or one button that
+  moves to the next with `presentation="cycle"`. The text of `ThemeToggle` is
+  `labels[value]`.
 
 ```jsx
 import { ProjectCard, RoleEntry } from "subzerodev-platform-ui-portfolio/blocks";
@@ -165,6 +217,9 @@ import { ProjectCard, RoleEntry } from "subzerodev-platform-ui-portfolio/blocks"
   <ProjectCard project={project} renderLink={renderLink} />
 </section>
 ```
+
+A project grid needs no component. Give the cards a parent with the class
+`szd-portfolio-project-grid`.
 
 A link must be a fragment, a root-relative path, or an `http`, `https`,
 `mailto` or `tel` URL. Anything else fails validation and shows as text. The
@@ -247,22 +302,87 @@ pairs, never copied wholesale.
 
 ## One page from JSON
 
-`ComposedPage` takes content and a layout. The layout can come from client JSON
-unchanged; the validator accepts `unknown` and reports each fault with its path.
+`ComposedPage` shows a page described by JSON: the content, and a layout that
+chooses the sections, their order and their headings. A client can change the
+page by changing the JSON. This is a complete page:
 
 ```json
-{ "version": 1, "sections": [
-  { "kind": "hero", "id": "intro" },
-  { "kind": "roles", "id": "now", "heading": "Now", "itemIds": ["lead"] },
-  { "kind": "projects", "id": "selected", "heading": "Selected work", "itemIds": ["exhibit", "atlas"] },
-  { "kind": "education", "id": "training", "heading": "Training" }
-] }
+{
+  "version": 1,
+  "content": {
+    "hero": { "title": "Mira Vale", "summary": "Identity and editorial design." },
+    "roles": [
+      {
+        "id": "lead", "title": "Lead Designer", "organization": "Studio North",
+        "period": { "start": "2021", "ongoing": true },
+        "achievements": [{ "kind": "text", "value": "Built the studio's type library." }],
+        "technologies": ["branding"]
+      },
+      {
+        "id": "independent", "title": "Independent Designer", "organization": "Self-employed",
+        "period": { "start": "2018", "end": "2021", "ongoing": false },
+        "achievements": [], "technologies": []
+      }
+    ],
+    "projects": [
+      {
+        "id": "exhibit", "title": "Civic Exhibit", "summary": "Wayfinding for a public gallery.",
+        "categoryIds": [], "tags": ["branding"], "technologies": [],
+        "links": [{ "label": "View exhibit", "href": "https://example.test/exhibit" }]
+      }
+    ],
+    "education": [
+      { "id": "mdes", "institution": "Harbor School of Design", "qualification": "MDes, Communication Design", "period": "2016–2018" }
+    ]
+  },
+  "layout": {
+    "version": 1,
+    "sections": [
+      { "kind": "hero", "id": "intro" },
+      { "kind": "roles", "id": "now", "heading": "Now", "itemIds": ["lead"] },
+      { "kind": "projects", "id": "selected", "heading": "Selected work" },
+      { "kind": "education", "id": "training", "heading": "Training" },
+      { "kind": "roles", "id": "earlier", "heading": "Earlier", "itemIds": ["independent"] }
+    ]
+  }
+}
 ```
 
-A section shows all its items, or exactly the `itemIds` it names in that order.
-A kind may repeat, except `hero`, which comes first. The page's own data source
-does not matter: bundled JSON and the same JSON over HTTP give the same page.
-`fixtures/client-site` is a complete example.
+```jsx
+import { ComposedPage, validateComposedPageViewModelV1 } from "subzerodev-platform-ui-portfolio";
+
+const checked = validateComposedPageViewModelV1(json);
+if (!checked.ok) throw new Error(JSON.stringify(checked.issues));
+return <ComposedPage model={checked.value} renderLink={renderLink} />;
+```
+
+Each section kind shows one part of the content:
+
+| `kind` | Content | `heading` | `itemIds` |
+| --- | --- | --- | --- |
+| `hero` | `hero` | no | no |
+| `quote` | `quote` | no | no |
+| `summary` | `summary` | yes | no |
+| `roles` | `roles` | yes | yes |
+| `projects` | `projects` | yes | yes |
+| `education` | `education` | yes, and `titleField` | yes |
+| `contributions` | `contributions` | yes | yes |
+| `career-timeline` | `careerPeriods` | yes | yes |
+| `achievements` | `achievements` | yes | yes |
+| `tech-overview` | `techOverview` | yes | yes |
+| `statistics` | `statistics` | yes | yes |
+| `categories` | `categories` | yes | yes |
+| `technologies` | `technologies` | yes | yes |
+
+- A section shows all its items, or exactly the `itemIds` it names, in that
+  order.
+- A kind may repeat. `hero` may not, and it comes first.
+- The validator accepts `unknown` and reports each fault with its path. A page
+  with a fault is refused as a whole.
+- `ComposedPage` also takes `renderIcon`, `richTextSlots` and
+  `sectionIdPrefix`, which goes in front of every section's id.
+- The source of the data does not matter: bundled JSON and the same JSON over
+  HTTP give the same page.
 
 ## Commands
 
@@ -450,3 +570,9 @@ exit semantics, artifact layout, public DOM, classes, data attributes, CSS
 selectors, tokens, cascade order, and delivery inputs are semver-governed.
 See [`design/20-contract.md`](design/20-contract.md) for the complete public
 contract.
+
+The first releases are prereleases, published under the `beta` tag.
+
+## License
+
+[MIT](LICENSE)

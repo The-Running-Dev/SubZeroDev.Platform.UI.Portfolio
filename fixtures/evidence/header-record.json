@@ -50,7 +50,7 @@
   {
    "id": "client/menu/link-goes-to-page",
    "result": "pass",
-   "detail": "http://127.0.0.1:34041/client-demo/work"
+   "detail": "http://127.0.0.1:35961/client-demo/work"
   },
   {
    "id": "client/menu/opens-by-keyboard",
@@ -63,7 +63,7 @@
   {
    "id": "client/menu/tab-order",
    "result": "pass",
-   "detail": "Menu, Studio, Work, Profile, About, Contact"
+   "detail": "Menu, Studio, Work, Profile, About, Case studies"
   },
   {
    "id": "client/settings/defaults",
@@ -156,7 +156,7 @@
   {
    "id": "portfolio/menu/link-goes-to-page",
    "result": "pass",
-   "detail": "http://127.0.0.1:33827/projects"
+   "detail": "http://127.0.0.1:36635/projects"
   },
   {
    "id": "portfolio/menu/opens-by-keyboard",
@@ -320,7 +320,7 @@
   },
   {
    "file": "portfolio-home-menu-open-390x844-light.png",
-   "digest": "sha256:2376b92684841ac7b1fa2fba87e9c0d879e9c4bf89c5b5cc3d54abd354f0a2fc"
+   "digest": "sha256:877e774c684e700295d2bda4b53e66c2fe38f14018f1c289aed56022c95a9d8e"
   },
   {
    "file": "portfolio-home-header-390x844-dark.png",
@@ -328,7 +328,7 @@
   },
   {
    "file": "portfolio-home-menu-open-390x844-dark.png",
-   "digest": "sha256:c87cd980a75d5342531221062854d8c6993ac8f01ced9e8053a73abc36e41573"
+   "digest": "sha256:8f300204035b8ddadd2af3f9b5bbe351dc392a398d4b9682b7086ee5b8e74f8c"
   },
   {
    "file": "portfolio-projects-header-1440x900-light.png",
@@ -344,7 +344,7 @@
   },
   {
    "file": "portfolio-projects-menu-open-390x844-light.png",
-   "digest": "sha256:a1af6ae58ba12036df3b7a21c00eeace57a11d7064868c883da6bf51d1b42b1f"
+   "digest": "sha256:38aec597977441e055bf207eb0d0785a1d914584a56668b1c2fe08fcaaa023e4"
   },
   {
    "file": "portfolio-projects-header-390x844-dark.png",
@@ -352,7 +352,7 @@
   },
   {
    "file": "portfolio-projects-menu-open-390x844-dark.png",
-   "digest": "sha256:f92ffbee8ddb1db8eaa011b528b403f440207fab40ab836bb6a34c628c307670"
+   "digest": "sha256:e7c28f5d25fddbb44a4d64c9e8e18b763caf2a1cb61c8b51966d2a9060038af5"
   },
   {
    "file": "portfolio-cv-header-1440x900-light.png",
@@ -392,7 +392,7 @@
   },
   {
    "file": "client-home-menu-open-390x844-light.png",
-   "digest": "sha256:a8b0d5d00679d2730ffc40165a3f71902601523449c713f5c771c3db3550f403"
+   "digest": "sha256:aace0455319c0745d341593df7ee4bf4918811749e0b4cb33c646a6e84600a20"
   },
   {
    "file": "client-home-header-390x844-dark.png",
@@ -400,7 +400,7 @@
   },
   {
    "file": "client-home-menu-open-390x844-dark.png",
-   "digest": "sha256:0b95f276f53f7907e211013179dc78d37fd71f5ca7d27c5809437a6738c0a77d"
+   "digest": "sha256:fe7d08376a2f7b70b1232fc100d05df222b1678cb8483e84f073fad682b8eaec"
   },
   {
    "file": "client-work-header-1440x900-light.png",
@@ -416,7 +416,7 @@
   },
   {
    "file": "client-work-menu-open-390x844-light.png",
-   "digest": "sha256:1bec241dd698e1fe4c6203da0bd7be0ce61937dfa5d70d88ff5d54323cb635c6"
+   "digest": "sha256:f120d3df398198d8a3e83f9361786870a365facf60096736b22a850b0e4f725f"
   },
   {
    "file": "client-work-header-390x844-dark.png",
@@ -424,7 +424,7 @@
   },
   {
    "file": "client-work-menu-open-390x844-dark.png",
-   "digest": "sha256:d4ebfd0eb55545fcf67c33e991dcde121a5795d8788d50b023ffd897dd01916b"
+   "digest": "sha256:0aa111e0f66e9b6b82b83b5778a12f3ad431be3eb69beb86e0b9fe337c161644"
   },
   {
    "file": "client-profile-header-1440x900-light.png",

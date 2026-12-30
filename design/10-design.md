@@ -599,7 +599,7 @@ with a new blocks entry. It has never been published.
   break, and the release notes name the props, slots and tokens that changed.
 - **Publishing** uses the tarball that passed the release checks, not a rebuild,
   and needs explicit authorization. The registry, licence and ownership are
-  open questions below.
+  in the decision log.
 
 The builder's composite action and Pages workflow ship as they do today.
 
@@ -894,8 +894,5 @@ way to distinguish intentional divergence from drift.
 
 ## Open questions
 
-- **Licence and distribution.** The package is marked `UNLICENSED` and has no
-  licence file. Who may install it, under what terms, and from which registry?
-- **Ownership.** Which npm account owns the package name and can publish it?
-
-Both affect the release slice only. Nothing before it depends on them.
+None. Licence, distribution and ownership were decided on 2026-12-30: public
+npm, MIT, owned by the npm account `therunningdev`. See the decision log.

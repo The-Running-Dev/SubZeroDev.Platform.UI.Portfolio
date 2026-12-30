@@ -1,6 +1,6 @@
 # Fixtures
 
-Evidence for slices S22 to S27. Nothing here is packed: `package.json` ships `src` only.
+Evidence for slices S22 to S28. Nothing here is packed: `package.json` ships `src`, the README and the licence.
 [`design/20-contract.md`](../design/20-contract.md), "Evidence records", owns the record formats and the comparison rules.
 
 | Folder | Holds |
@@ -61,6 +61,13 @@ The S27 checks cover Home. `home.mjs` compares Portfolio's Home with the live pa
 ```bash
 node fixtures/harness/home.mjs --site <built reference>   # run the checks, write evidence/home-record.json and expected/home-links.json
 node fixtures/harness/home.mjs --check                    # the same without the whole page, and leave the record alone
+```
+
+The S28 check covers the release. `release.mjs` packs one file into `release/`, runs all of the above on that file, and adds the package tests on React 18 and 19 and on Node 18.15, the builder's own fixture (P47), the README, a clean install and npm's dry run. `evidence/release-record.json` holds the file's checksum with every result. It never publishes. `clean-install.mjs` also takes a published version.
+
+```bash
+node fixtures/harness/release.mjs --site <built reference>
+node fixtures/harness/clean-install.mjs --package subzerodev-platform-ui-portfolio@<version> --integrity <from the record>
 ```
 
 An item that is missing, skipped or inconclusive fails the gate. `lib.mjs` starts each browser clock one minute early and moves it to the fixed time, because a clock cannot be paused at a time it has already passed.
