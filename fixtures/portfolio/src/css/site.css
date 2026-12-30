@@ -75,12 +75,12 @@ html[data-theme='dark'] { --menu-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 1px 3px
 .reading-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; font-size: 0.8rem; }
 .reading-controls button { display: inline-flex; align-items: center; justify-content: center; min-width: 2.3rem; min-height: 2.3rem; border: 1px solid var(--rule); border-radius: 0.3rem; padding: 0.35rem 0.6rem; background: color-mix(in srgb, var(--fg) 3%, var(--bg)); color: var(--fg); font: inherit; cursor: pointer; }
 .reading-controls button:hover { border-color: var(--fg-muted); }
-.reading-controls .szd-portfolio-text-size { gap: 0.25rem; }
-.reading-controls .szd-portfolio-text-size-choice { min-height: calc(1.05rem * 1.65 + 0.7rem + 2px); font-size: 0; line-height: 1; }
-.reading-controls .szd-portfolio-text-size-choice::before { content: 'A'; content: 'A' / ''; font-size: 1.05rem; }
-.reading-controls .szd-portfolio-text-size-choice:first-child::before { font-size: 0.85rem; }
-.reading-controls .szd-portfolio-text-size-choice:last-child::before { font-size: 1.3rem; }
-.reading-controls .szd-portfolio-text-size-choice[data-szd-portfolio-selected='true'] { border-color: var(--link); color: var(--link); font-weight: 700; }
+.reading-controls .szd-portfolio-text-size-cycle { min-height: 2.52rem; }
+.reading-controls .szd-portfolio-text-size-cycle span { display: inline-flex; align-items: baseline; font-size: 0; }
+.reading-controls .szd-portfolio-text-size-cycle span::before { order: -1; content: 'A'; content: 'A' / ''; font-size: 1.05rem; line-height: 1.65; }
+.reading-controls .szd-portfolio-text-size-cycle span::after { content: 'A'; content: 'A' / ''; font-size: 0.7rem; line-height: 1.65; }
+.reading-controls .szd-portfolio-text-size-cycle[data-szd-portfolio-text-size-value='small'] span::before { font-size: 0.85rem; }
+.reading-controls .szd-portfolio-text-size-cycle[data-szd-portfolio-text-size-value='large'] span::before { font-size: 1.3rem; }
 .reading-controls .szd-portfolio-theme-toggle { font-size: 0; }
 .reading-controls .szd-portfolio-theme-toggle::before { width: 18px; height: 18px; background: currentColor; mask: var(--theme-icon) center / 18px no-repeat; content: ''; }
 .szd-portfolio-theme-toggle[data-szd-portfolio-theme='dark'] { --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M20 14a8.5 8.5 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z'/%3E%3C/svg%3E"); }

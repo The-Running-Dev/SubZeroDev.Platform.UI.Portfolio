@@ -194,3 +194,14 @@ test("S24.2 ThemeToggle shows the theme it is given and asks for the other one",
   for (const value of ["light", "dark", "dark"]) blocks.ThemeToggle({ value, labels, onChange: (next) => asked.push(next) }).props.onClick();
   assert.deepEqual(asked, ["dark", "light", "light"], "it holds no value of its own");
 });
+
+test("S24.4 TextSizeControl can be one button that moves through the sizes and round again", () => {
+  const model = { version: 1, label: "Text size", defaultChoiceId: "m", choices: [{ id: "s", label: "Small", scaleToken: "a" }, { id: "m", label: "Medium", scaleToken: "b" }, { id: "l", label: "Large", scaleToken: "c" }] };
+  const show = (value) => render(blocks.TextSizeControl, { model, value, onChange() {}, presentation: "cycle" });
+  assert.equal(show("m"), '<button type="button" class="szd-portfolio-text-size-cycle" data-szd-portfolio-text-size-value="m"><span>Text size: Medium</span></button>');
+  assert.equal(show("gone"), '<button type="button" class="szd-portfolio-text-size-cycle"><span>Text size</span></button>');
+  const after = (value) => { let asked; blocks.TextSizeControl({ model, value, onChange: (next) => { asked = next; }, presentation: "cycle" }).props.onClick(); return asked; };
+  assert.deepEqual(["s", "m", "l", "gone"].map(after), ["m", "l", "s", "s"]);
+  assert.equal(render(blocks.TextSizeControl, { model, value: "m", onChange() {}, presentation: "choices" }), render(blocks.TextSizeControl, { model, value: "m", onChange() {} }), "the default is unchanged");
+  assert.throws(() => blocks.TextSizeControl({ model: {}, value: "m", onChange() {}, presentation: "cycle" }), { code: "view.validation_failed" });
+});

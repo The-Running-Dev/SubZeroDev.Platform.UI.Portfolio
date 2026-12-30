@@ -70,4 +70,7 @@ defineSource({ id: "page", timing: "browser", provider: capability, validateRaw:
 ThemeToggle({ value: "dark", labels: { light: "Light", dark: "Dark" }, onChange: (next: "light" | "dark") => { void next; } });
 // @ts-expect-error a theme is light or dark
 ThemeToggle({ value: "sepia", labels: { light: "Light", dark: "Dark" }, onChange: () => {} });
-void TextSizeControl; void quote; void headedQuote;
+TextSizeControl({ model: { version: 1, label: "Size", choices: [], defaultChoiceId: "a" }, value: "a", onChange: () => {}, presentation: "cycle" });
+// @ts-expect-error there are two presentations
+TextSizeControl({ model: { version: 1, label: "Size", choices: [], defaultChoiceId: "a" }, value: "a", onChange: () => {}, presentation: "menu" });
+void quote; void headedQuote;

@@ -63,7 +63,7 @@ The manifest pins each part. Run the build image by digest, unpack the overlay (
 - The package draws the text-size, reader-mode and theme controls. Each site owns the values, the storage keys and what a value changes on the page.
 - Portfolio's live header has no reader-mode control, so the fixture offers it at the foot of the page and the header stays comparable.
 - The reference's phone menu opens as a strip 36 px high. The open menu is therefore compared with `evidence/screenshots/portfolio-bcc4f78-menu-fix`: the same reference with the one style rule from the Portfolio repository's PR 26. Only the menu itself is compared, because the page beside it is styled in later slices.
-- A pixel counts as different when a colour channel is more than 8 of 255 apart. `evidence/header-exceptions.json` lists the approved differences.
+- A pixel counts as different when a colour channel is more than 8 of 255 apart.
 - Docusaurus opens and closes its phone menu but leaves the focus where it was. Portfolio's header moves the focus in, keeps it there, closes on Escape and gives it back.
 
 ## The S18.5 timeout (S22.6)

@@ -395,6 +395,7 @@ export interface TextSizeControlProps {
   readonly model: TextSizeViewModelV1;
   readonly value: string;
   readonly onChange: (choiceId: string) => void;
+  readonly presentation?: "choices" | "cycle";
 }
 export interface ReaderModeControlProps {
   readonly model: ReaderModeViewModelV1;
@@ -1573,6 +1574,9 @@ readonly backToFilters?: { readonly label: string; readonly onClick: () => void 
 - A choice control holding several values shows the `multiple` label. All
   applied values appear in the active-filter summary.
 - During a search a choice's text shows found of total.
+- `TextSizeControl` shows every size by default. With `presentation: "cycle"` it
+  is one button named with the model's label and the size in use. It asks for
+  the next declared size, and for the first after the last.
 - `ThemeToggle` is one button. Its text is `labels[value]`, so the host decides
   whether it names the theme in use or what a click does.
 - Control labels have short English defaults and every one can be replaced.

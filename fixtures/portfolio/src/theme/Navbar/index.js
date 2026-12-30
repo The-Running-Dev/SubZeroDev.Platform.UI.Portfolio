@@ -20,7 +20,7 @@ function ReadingControls() {
   const [textSize, setTextSize] = useTextSize();
   return (
     <div className="reading-controls" role="group" aria-label="Reading preferences">
-      <TextSizeControl model={textSizeModel} value={textSize} onChange={setTextSize} />
+      <TextSizeControl model={textSizeModel} value={textSize} onChange={setTextSize} presentation="cycle" />
       <ThemeToggle value={colorMode} labels={themeLabels} onChange={setColorMode} />
     </div>
   );

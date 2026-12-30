@@ -10,7 +10,6 @@ import { buildClient, buildPortfolio, clientInput, pack } from './sites.mjs';
 const { values: options } = parseArgs({ options: { work: { type: 'string' }, check: { type: 'boolean', default: false } } });
 const manifest = await readJson('evidence/reference-manifest.json');
 const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
-const exceptions = await readJson('evidence/header-exceptions.json');
 const now = snapshot.inputs[0].capturedAt;
 const work = options.work ?? await mkdtemp(join(tmpdir(), 'portfolio-header-'));
 const sites = options.work
@@ -24,12 +23,12 @@ const narrow = { width: 390, height: 844 };
 const hosts = {
   portfolio: {
     pages: { home: '/', projects: '/projects', cv: '/cv' }, ready: '.fixture-content .szd-portfolio-entry', defaultTheme: 'dark', themeKey: 'theme', sizeKey: 'portfolio-text-size', readerKey: 'portfolio-reader-mode',
-    sizes: ['Small', 'Standard', 'Large'], size: 'Standard', other: 'Large', reader: 'Reader mode', brand: 'SubZeroDev Portfolio', current: ['Portfolio', 'Projects', 'CV/Resume'],
+    size: 'Standard', other: 'Large', reader: 'Reader mode', brand: 'SubZeroDev Portfolio', current: ['Portfolio', 'Projects', 'CV/Resume'],
     open: 'Toggle navigation bar', menu: '.navbar-sidebar', links: ['Portfolio', 'Projects', 'CV/Resume'],
   },
   client: {
     pages: { home: '/client-demo/', work: '/client-demo/work', profile: '/client-demo/profile' }, ready: 'main .szd-portfolio-entry', defaultTheme: 'light', themeKey: 'mira-theme', sizeKey: 'mira-letters', readerKey: 'mira-plain',
-    sizes: ['Regular', 'Big'], size: 'Regular', other: 'Big', reader: 'Plain reading', brand: 'Mira Vale', current: ['Studio', 'Work', 'Profile'],
+    size: 'Regular', other: 'Big', reader: 'Plain reading', brand: 'Mira Vale', current: ['Studio', 'Work', 'Profile'],
     open: 'Menu', menu: '#pages', links: ['Studio', 'Work', 'Profile', 'About'],
   },
 };
@@ -53,25 +52,29 @@ const state = (page) => page.evaluate(() => {
 
 // --- Settings (S24.2) -------------------------------------------------------------
 
+/** Portfolio has one text-size button that moves to the next size. The client has one for each size. */
+const sizeControl = (page, name, label) => (name === 'portfolio' ? page.getByRole('button', { name: /^Text size: / }) : page.getByRole('radio', { name: label, exact: true }));
+
 async function settings(name) {
   const host = hosts[name];
   const { page, context, problems: thrown } = await open(name, host.pages.home);
-  const size = (label) => page.getByRole('radio', { name: label, exact: true });
+  const sizeButton = (label) => sizeControl(page, name, label);
+  const sizeShown = async (label) => (name === 'portfolio' ? await page.locator('.szd-portfolio-text-size-cycle').textContent() === `Text size: ${label}` : await sizeButton(label).getAttribute('aria-checked') === 'true');
   const reader = page.getByRole('checkbox', { name: host.reader });
   const theme = page.locator('.szd-portfolio-theme-toggle');
   const before = await state(page);
-  check(`${name}/settings/defaults`, before.theme === host.defaultTheme && await size(host.size).getAttribute('aria-checked') === 'true' && !await reader.isChecked(), JSON.stringify(before));
+  check(`${name}/settings/defaults`, before.theme === host.defaultTheme && await sizeShown(host.size) && !await reader.isChecked(), JSON.stringify(before));
 
-  await size(host.other).focus();
+  await sizeButton(host.other).focus();
   await page.keyboard.press('Enter');
   await reader.focus();
   await page.keyboard.press('Space');
   await theme.focus();
   await page.keyboard.press('Enter');
   const after = await state(page);
-  const changed = async () => ({ checked: await size(host.other).getAttribute('aria-checked'), reader: await reader.isChecked(), theme: await theme.getAttribute('data-szd-portfolio-theme') });
+  const changed = async () => ({ size: await sizeShown(host.other), reader: await reader.isChecked(), theme: await theme.getAttribute('data-szd-portfolio-theme') });
   const opposite = host.defaultTheme === 'dark' ? 'light' : 'dark';
-  const good = (seen, shown) => seen.theme === opposite && seen.reader === 'true' && seen.fontSize !== before.fontSize && seen.background !== before.background && seen.family !== before.family && shown.checked === 'true' && shown.reader && shown.theme === opposite;
+  const good = (seen, shown) => seen.theme === opposite && seen.reader === 'true' && seen.fontSize !== before.fontSize && seen.background !== before.background && seen.family !== before.family && shown.size && shown.reader && shown.theme === opposite;
   check(`${name}/settings/keyboard`, good(after, await changed()), JSON.stringify(after));
 
   const saved = await page.evaluate((keys) => keys.map((key) => localStorage.getItem(key)), [host.sizeKey, host.readerKey, host.themeKey]);
@@ -85,6 +88,11 @@ async function settings(name) {
   await page.goto(servers[name].origin + Object.values(host.pages)[2]);
   await page.locator('.szd-portfolio-entry').first().waitFor();
   check(`${name}/settings/other-page`, good(await state(page), await changed()));
+  if (name === 'portfolio') {
+    const seen = [];
+    for (let press = 0; press < 3; press += 1) { await sizeButton().click(); const { size, fontSize } = await state(page); seen.push(`${await sizeButton().textContent()} ${size} ${fontSize}`); }
+    check(`${name}/settings/sizes-in-turn`, seen.join() === 'Text size: Small small 16px,Text size: Standard standard 18px,Text size: Large large 20px', seen.join());
+  }
   check(`${name}/settings/errors`, thrown.length === 0, thrown.join('; '));
   await context.close();
 
@@ -93,7 +101,7 @@ async function settings(name) {
   await blocked.page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('refused', 'SecurityError'); } }); });
   await blocked.page.goto(servers[name].origin + host.pages.home);
   await blocked.page.locator(host.ready).first().waitFor();
-  await blocked.page.getByRole('radio', { name: host.other, exact: true }).click();
+  await sizeControl(blocked.page, name, host.other).click();
   await blocked.page.getByRole('checkbox', { name: host.reader }).click();
   await blocked.page.locator('.szd-portfolio-theme-toggle').click();
   const without = await state(blocked.page);
@@ -202,8 +210,7 @@ const shots = await fromPool(views, 4, async ({ name, page: id, viewport, theme,
     // Beside the open menu lies the page itself, which later slices style.
     const columns = menuOpen ? await page.locator(host.menu).evaluate((menu) => Math.floor(menu.getBoundingClientRect().right)) : viewport.width;
     const match = await compare(page, reference, bytes, columns, menuOpen ? viewport.height : height);
-    const exception = exceptions.find((one) => match.pixels > 0 && one.viewport === shot.slice(0, one.viewport.length) && !menuOpen && match.box.every((value, side) => (side < 2 ? value >= one.box[side] : value <= one.box[side])));
-    check(`portfolio/screenshot/${file}`, match.pixels === 0 || exception !== undefined, match.pixels === 0 ? 'no pixel differs' : `${match.pixels} pixels differ in ${match.box}${exception ? `, the approved exception ${exception.id}` : ''}`);
+    check(`portfolio/screenshot/${file}`, match.pixels === 0, match.pixels === 0 ? 'no pixel differs' : `${match.pixels} pixels differ in ${match.box}`);
   }
   await context.close();
   return { file, digest: digest(bytes) };
@@ -214,6 +221,6 @@ await browser.close();
 await Promise.all(Object.values(servers).map((server) => server.close()));
 if (!options.work) await rm(work, { recursive: true, force: true });
 items.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
-if (!options.check) await writeFile(join(root, 'evidence/header-record.json'), `${JSON.stringify({ version: 1, referenceId: manifest.id, exceptions, items, screenshots: shots }, null, 1)}\n`);
+if (!options.check) await writeFile(join(root, 'evidence/header-record.json'), `${JSON.stringify({ version: 1, referenceId: manifest.id, items, screenshots: shots }, null, 1)}\n`);
 console.log(problems.length ? problems.join('\n') : `Header checks pass: ${items.length} items.`);
 process.exitCode = problems.length ? 1 : 0;

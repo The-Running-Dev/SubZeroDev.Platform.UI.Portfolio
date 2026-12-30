@@ -192,7 +192,7 @@ export interface ProjectsProps {
   readonly showClearAll?: boolean;
   readonly showSort?: boolean;
 }
-export interface TextSizeControlProps { readonly model: TextSizeViewModelV1; readonly value: string; readonly onChange: (choiceId: string) => void; }
+export interface TextSizeControlProps { readonly model: TextSizeViewModelV1; readonly value: string; readonly onChange: (choiceId: string) => void; /** "choices" shows every size, and "cycle" one button that moves to the next. Default "choices". */ readonly presentation?: "choices" | "cycle"; }
 export interface ReaderModeControlProps { readonly model: ReaderModeViewModelV1; readonly enabled: boolean; readonly onChange: (enabled: boolean) => void; }
 
 export type ValidationErrorCode = "view.validation_failed";
