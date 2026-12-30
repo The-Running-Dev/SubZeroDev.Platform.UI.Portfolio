@@ -50,7 +50,7 @@
   {
    "id": "client/menu/link-goes-to-page",
    "result": "pass",
-   "detail": "http://127.0.0.1:37457/client-demo/work"
+   "detail": "http://127.0.0.1:34041/client-demo/work"
   },
   {
    "id": "client/menu/opens-by-keyboard",
@@ -146,7 +146,7 @@
   {
    "id": "portfolio/menu/keeps-focus",
    "result": "pass",
-   "detail": "Portfolio"
+   "detail": "Close navigation bar"
   },
   {
    "id": "portfolio/menu/keeps-focus-backwards",
@@ -156,7 +156,7 @@
   {
    "id": "portfolio/menu/link-goes-to-page",
    "result": "pass",
-   "detail": "http://127.0.0.1:34251/projects"
+   "detail": "http://127.0.0.1:33827/projects"
   },
   {
    "id": "portfolio/menu/opens-by-keyboard",
@@ -174,7 +174,7 @@
   {
    "id": "portfolio/menu/tab-order",
    "result": "pass",
-   "detail": "Close navigation bar, Portfolio, Projects, CV/Resume, Close navigation bar"
+   "detail": "Toggle navigation bar, Close navigation bar, Portfolio, Projects, CV/Resume"
   },
   {
    "id": "portfolio/screenshot/portfolio-cv-header-390x844-dark.png",
@@ -368,7 +368,7 @@
   },
   {
    "file": "portfolio-cv-menu-open-390x844-light.png",
-   "digest": "sha256:fa5a763d848c53b562481068d56d496b3ff5ca72397f9f10fcba0fa4e636086d"
+   "digest": "sha256:cdae4e3882cfc1a68e885bddd45d9a850f08bc4402b4ce921817f74aa9aad00b"
   },
   {
    "file": "portfolio-cv-header-390x844-dark.png",
@@ -376,7 +376,7 @@
   },
   {
    "file": "portfolio-cv-menu-open-390x844-dark.png",
-   "digest": "sha256:31f1bf8757b19fabd9fd3fd42f33f6475dc3f42bfaf55e38ced169085359af3c"
+   "digest": "sha256:b4469a6d6b3025a2dda9822c443ba6649ffb10060f1ebd0039efc958868f6bc1"
   },
   {
    "file": "client-home-header-1440x900-light.png",
@@ -392,7 +392,7 @@
   },
   {
    "file": "client-home-menu-open-390x844-light.png",
-   "digest": "sha256:6b7e28261805ab4d0e354feca12036faef177e0b91a85e4f72a81d9a3ea0af70"
+   "digest": "sha256:a8b0d5d00679d2730ffc40165a3f71902601523449c713f5c771c3db3550f403"
   },
   {
    "file": "client-home-header-390x844-dark.png",
@@ -400,7 +400,7 @@
   },
   {
    "file": "client-home-menu-open-390x844-dark.png",
-   "digest": "sha256:1b1cf2f3e3a3cf1c9dba3ed47669edd9534ef6000a9288da468558da4a4016ca"
+   "digest": "sha256:0b95f276f53f7907e211013179dc78d37fd71f5ca7d27c5809437a6738c0a77d"
   },
   {
    "file": "client-work-header-1440x900-light.png",
@@ -440,7 +440,7 @@
   },
   {
    "file": "client-profile-menu-open-390x844-light.png",
-   "digest": "sha256:6beb631567ca511458c4a837f411756db90eaecaa1d01661ca7f204bc5b084c4"
+   "digest": "sha256:d4eb4b0c9b56b95d325d378bde6764150d656d60ac22c14f7f8126c6e13bdb20"
   },
   {
    "file": "client-profile-header-390x844-dark.png",
@@ -448,7 +448,7 @@
   },
   {
    "file": "client-profile-menu-open-390x844-dark.png",
-   "digest": "sha256:4f186eb97d977de1b68c4c92102b79449e1627cb864d74f61adbed9ed4290691"
+   "digest": "sha256:b93c6626a905e6d835316c3f984fa55b9e5df1202d5d21c5c8e9f56eb021b026"
   }
  ]
 }

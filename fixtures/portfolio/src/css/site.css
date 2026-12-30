@@ -1,6 +1,7 @@
 /* Portfolio's own page colours, reading sizes and header. The header rules come from the live site's static/themes/portfolio.css. */
 :root, html[data-theme='dark'] {
   --font-sans: Verdana, Geneva, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;
   --bg: #111113;
   --fg: #f3f1ec;
   --fg-muted: #9a989f;

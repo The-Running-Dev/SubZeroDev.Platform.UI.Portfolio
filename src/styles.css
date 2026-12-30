@@ -58,12 +58,7 @@
   gap: calc(var(--szd-portfolio-space) / 2);
 }
 
-.szd-portfolio-site-chrome,
-.szd-portfolio-cv,
-.szd-portfolio-cv-section,
-.szd-portfolio-cv-role,
-.szd-portfolio-cv-project,
-.szd-portfolio-cv-education {
+.szd-portfolio-site-chrome {
   display: grid;
   gap: calc(var(--szd-portfolio-space) / 2);
 }
@@ -71,10 +66,7 @@
 .szd-portfolio-primary-navigation,
 .szd-portfolio-secondary-navigation,
 .szd-portfolio-footer,
-.szd-portfolio-navigation-group,
-.szd-portfolio-cv-contact,
-.szd-portfolio-cv-achievements,
-.szd-portfolio-cv-technologies {
+.szd-portfolio-navigation-group {
   display: flex;
   flex-wrap: wrap;
   gap: calc(var(--szd-portfolio-space) / 2);
@@ -132,6 +124,7 @@
 .szd-portfolio-section-heading,
 .szd-portfolio-entry-title,
 .szd-portfolio-entry p,
+.szd-portfolio-cv-header p,
 .szd-portfolio-statistic p {
   margin: 0;
 }
@@ -191,4 +184,160 @@
 
 .szd-portfolio-tag[data-szd-portfolio-active] {
   font-weight: bold;
+}
+
+/*
+ * CV: dates and the headings of short sections stand at the side, and everything else reads down one column.
+ * The markup keeps the title first. A host sets the tokens: --szd-portfolio-rail (width of the side),
+ * --szd-portfolio-rail-gap, --szd-portfolio-measure (width of the text) and --szd-portfolio-rule (line colour).
+ */
+.szd-portfolio-cv-role,
+.szd-portfolio-cv-project,
+.szd-portfolio-cv-contribution,
+.szd-portfolio-cv-career-period,
+.szd-portfolio-cv-education,
+.szd-portfolio-cv-about,
+.szd-portfolio-tech-overview,
+.szd-portfolio-quote {
+  grid-template-columns: calc(var(--szd-portfolio-rail, 13rem) + var(--szd-portfolio-rail-gap, 2rem)) auto minmax(0, 1fr);
+  gap: 0;
+}
+
+.szd-portfolio-cv-role,
+.szd-portfolio-cv-project,
+.szd-portfolio-cv-contribution,
+.szd-portfolio-cv-career-period,
+.szd-portfolio-cv-education {
+  max-width: calc(var(--szd-portfolio-rail, 13rem) + var(--szd-portfolio-rail-gap, 2rem) + var(--szd-portfolio-measure, 50rem));
+}
+
+.szd-portfolio-cv-role > *,
+.szd-portfolio-cv-project > *,
+.szd-portfolio-cv-contribution > *,
+.szd-portfolio-cv-career-period > *,
+.szd-portfolio-cv-education > *,
+.szd-portfolio-cv-about > *,
+.szd-portfolio-tech-overview > *,
+.szd-portfolio-quote > * {
+  grid-column: 2 / -1;
+  min-width: 0;
+  max-width: var(--szd-portfolio-measure, 50rem);
+  overflow-wrap: break-word;
+}
+
+.szd-portfolio-quote > blockquote {
+  margin: 0;
+}
+
+.szd-portfolio-cv-about > .szd-portfolio-section-heading,
+.szd-portfolio-tech-overview > .szd-portfolio-section-heading,
+.szd-portfolio-quote > .szd-portfolio-section-heading,
+.szd-portfolio-entry > .szd-portfolio-cv-period,
+.szd-portfolio-entry > .szd-portfolio-cv-year,
+.szd-portfolio-entry > .szd-portfolio-cv-location {
+  grid-row: 1 / span 20;
+  grid-column: 1;
+  padding-inline-end: var(--szd-portfolio-rail-gap, 2rem);
+}
+
+/* A place stands under its period, level with the organization. */
+.szd-portfolio-entry > .szd-portfolio-cv-period:has(+ .szd-portfolio-cv-location) {
+  grid-row: 1;
+}
+
+.szd-portfolio-entry > .szd-portfolio-cv-location {
+  grid-row: 2 / span 20;
+}
+
+/* An organization and its link share a line. */
+.szd-portfolio-entry > .szd-portfolio-cv-organization:has(+ .szd-portfolio-cv-website) {
+  grid-column: 2;
+  align-self: baseline;
+}
+
+.szd-portfolio-entry > .szd-portfolio-cv-website {
+  grid-column: 3;
+  align-self: baseline;
+  margin-inline-start: 1rem;
+}
+
+.szd-portfolio-cv .szd-portfolio-entries {
+  gap: 0;
+}
+
+.szd-portfolio-cv .szd-portfolio-entries-item + .szd-portfolio-entries-item {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--szd-portfolio-rule, currentcolor);
+}
+
+.szd-portfolio-cv > .szd-portfolio-cv-section {
+  gap: 0;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--szd-portfolio-rule, currentcolor);
+}
+
+.szd-portfolio-back-to-top {
+  text-align: end;
+}
+
+/* On a narrow screen the side column folds: period and place come first, then the title. */
+@media (max-width: 768px) {
+  .szd-portfolio-cv-role,
+  .szd-portfolio-cv-project,
+  .szd-portfolio-cv-contribution,
+  .szd-portfolio-cv-career-period,
+  .szd-portfolio-cv-education {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+
+  .szd-portfolio-cv-role > *,
+  .szd-portfolio-cv-project > *,
+  .szd-portfolio-cv-contribution > *,
+  .szd-portfolio-cv-career-period > *,
+  .szd-portfolio-cv-education > * {
+    flex: 1 0 100%;
+  }
+
+  .szd-portfolio-entry > .szd-portfolio-cv-period,
+  .szd-portfolio-entry > .szd-portfolio-cv-year,
+  .szd-portfolio-entry > .szd-portfolio-cv-location {
+    order: -1;
+    padding-inline-end: 0;
+  }
+
+  .szd-portfolio-entry > .szd-portfolio-cv-period:has(+ .szd-portfolio-cv-location),
+  .szd-portfolio-entry > .szd-portfolio-cv-organization:has(+ .szd-portfolio-cv-website),
+  .szd-portfolio-entry > .szd-portfolio-cv-website {
+    flex: 0 1 auto;
+  }
+
+  .szd-portfolio-entry > .szd-portfolio-cv-location {
+    flex: 1 1 auto;
+  }
+
+  .szd-portfolio-entry > .szd-portfolio-cv-website {
+    margin-inline-start: 0.25rem;
+  }
+
+  .szd-portfolio-cv-about,
+  .szd-portfolio-tech-overview,
+  .szd-portfolio-quote {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .szd-portfolio-cv-about > *,
+  .szd-portfolio-tech-overview > *,
+  .szd-portfolio-quote > *,
+  .szd-portfolio-cv-about > .szd-portfolio-section-heading,
+  .szd-portfolio-tech-overview > .szd-portfolio-section-heading,
+  .szd-portfolio-quote > .szd-portfolio-section-heading {
+    grid-row: auto;
+    grid-column: 1;
+    padding-inline-end: 0;
+  }
 }

@@ -54,6 +54,12 @@ every custom property begins `--szd-portfolio-`, every keyframe begins
 `szd-portfolio-`, and every state attribute begins `data-szd-portfolio-` —
 the stylesheet has no global selector and no host-framework dependency.
 
+The CV puts dates and short headings at the side of the text, and folds them
+above it at 768 px and below. A host adjusts this with four custom properties:
+`--szd-portfolio-rail` (width of the side, `13rem`),
+`--szd-portfolio-rail-gap` (`2rem`), `--szd-portfolio-measure` (width of the
+text, `50rem`) and `--szd-portfolio-rule` (line colour, the text colour).
+
 ## Exports
 
 ### Root (`subzerodev-platform-ui-portfolio`)
