@@ -479,15 +479,22 @@ focus. Both callbacks leave history writes to the filter controller.
 1. The host obtains one JSON payload from its configured source, either a file
    bundled with the site or a URL.
 2. The host validates its own records and maps them to typed content. It passes
-   the payload's section list through unchanged. This step does not know which
+   the payload's versioned layout through unchanged. This step does not know which
    source was used.
-3. The package validates the content and the section list together: known kinds,
-   unique section ids, and only items the content supplies.
-4. The composed page renders the listed sections in order. Until validation
-   succeeds the host shows its own loading or error state and no partial page.
+3. The package validates the content and the layout together: a supported
+   version, known kinds, unique section ids, the intro first when present, and
+   only items the content supplies.
+4. The composed page renders the listed sections in order.
+
+If loading, mapping or validation fails and the host declared a fallback, the
+page renders the fallback content and the host shows that it isn't current. The
+error stays available to the host. Without a valid fallback the host shows its
+error state. A page is never rendered in part. The package's source functions
+support this model; a host may use its own loader instead.
 
 A developer who wants a layout JSON cannot express skips steps 3 and 4 and
-places the blocks in code.
+places the blocks in code. The composed page is a neutral container: the host owns
+the main landmark, and the main heading when the layout has no intro.
 
 Changing the source changes one host setting. Blocks take content through props
 and never load it, so the package has no part in the choice.
@@ -603,6 +610,8 @@ The builder's composite action and Pages workflow ship as they do today.
 | Boundary | What fails and how it is detected | What the system does | State left behind |
 | --- | --- | --- | --- |
 | page model | invalid field, unsafe link, unknown reference | the template throws a validation error listing every issue; nothing renders | none |
+| composed page source | the file is missing, times out, or is not valid JSON; content or layout is invalid | the declared fallback renders with the original error attached; without one, an error result | none |
+| composed page rich text | rendered content names a slot the host did not supply | the page throws a validation error naming the slot; nothing renders | none |
 | block link | an unsafe destination reaches a block directly | the label renders as plain text, never as a link | none |
 | policy | an id it names is not in the catalog, or dates are on without a clock | the engine throws a validation error | none |
 | incoming URL | unknown ids, malformed values, repeated or conflicting keys | dropped or resolved by fixed precedence; never an error | URL untouched |
@@ -781,6 +790,15 @@ moving its record, and one item shown twice would be stored twice. Rejected:
 persisted format and let a client build an inaccessible page. Rejected:
 **skipping sections that fail validation**. A typing error would silently
 remove part of a published page.
+
+### Package markup order versus the reference's order
+
+Chosen: entries put their title first and style places dates at the side, as on
+the live CV. The reference reads dates before the title.
+
+Rejected: **the reference's order**. It would change existing pages and put
+details before their heading. Rejected: **an order setting**. It would add a
+public option for a difference nobody sees.
 
 ### Two sites versus one parity site
 

@@ -31,7 +31,8 @@ Developers building client sites. Portfolio is the parity consumer; a fictional 
 - The client still works with its base path, Projects path and one tag renamed, using the same tarball.
 - Default templates are composed from the same blocks exported through `/blocks`.
 - The client combines an intro, project cards and individual experience and education entries on one page, in an order Portfolio does not use. The page renders the same from bundled JSON and from the same payload over HTTP, with no change to its page or mapping code.
-- A client can choose, omit, repeat and reorder sections, and the entries in them, by editing JSON only. An invalid layout is rejected with the path of each problem and renders no partial page. Developers can still arrange the same blocks in code.
+- A client can choose, omit and reorder sections and the items in every list, and repeat any section kind except the intro, by editing JSON only. The JSON layout carries a version. An invalid layout is rejected with the path of each problem and never renders in part. Developers can still arrange the same blocks in code.
+- When content over HTTP fails to load or validate, the client shows its bundled page with a visible notice that it isn't current.
 - Portfolio legacy views match the reproducible reference and frozen inputs. The canonical URL, history and independent client cases pass against their own fixed expectations. The contract specifies exact result IDs, counts, rendered states and writes, including the four Projects statistics and results navigation.
 - Visual checks pass at 1440×900 and 390×844, light and dark, with approved exceptions recorded.
 - Existing builder commands and supported inputs keep working.
@@ -46,10 +47,11 @@ Portfolio orders by last modified and has no sort control.
 
 Alongside those checks, the gate proves composition from small pieces across
 Home, Projects and CV, a change of data source for that composition, and a
-client reordering it in JSON.
+client reordering it in JSON. Portfolio's whole Home and CV page content is
+compared with the reference, so every Home and CV block is built before the gate.
 
 The gate deliberately includes significant Projects behavior because that
-behavior shapes the public API. Full Projects parity, remaining features and
+behavior shapes the public API. Full Projects parity, finished styling and
 release verification follow only after a passing gate and the owner's explicit
 go decision.
 

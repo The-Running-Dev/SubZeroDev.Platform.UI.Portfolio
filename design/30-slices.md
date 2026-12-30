@@ -476,7 +476,7 @@ Acceptance:
   - S22.9 Save independent canonical expectations for U1-U16, D1-D5, C1-C14, H1-H8 and the canonical halves of G1-G4 before running package code. Record both hosts' expected history URLs and timer deadlines. Record supported runtimes.
   - S22.10 Pass when each checkpoint names its comparison under [Evidence records](20-contract.md#evidence-records), and all mismatches with provisional legacy expectations are resolved and documented. Score reference URL and history observations as evidence for the legacy behavior carried over. Record the intentional differences for canonical search, Updated, initial load, reload and traversal in the independent expectations. A missing comparison or unresolved legacy mismatch fails this slice. A specified canonical difference requires its own fixture assertion.
   - S22.11 Removing one checkpoint, or changing one id, makes the comparison fail and name the case.
-  - S22.12 Capture the M1 outline from the reference Home and CV pages: headings with levels, text, links, and card and entry order. Save the client payload with its checksum and the expected results for M2-M7 before running package code. Removing or swapping one outline item makes the comparison fail and name it.
+  - S22.12 Capture the M1 outline of the whole reference Home and CV page content: headings with levels, text, links, and section, entry and item order. Save the client payload with its checksum, every M6, M8 and M9 input, and the expected record for each M2-M9 run before running package code. Removing or swapping one outline item makes the comparison fail and name it, except the order of parts within one entry, which M1 normalizes.
 Out of scope: package source changes, and approving visual exceptions.
 
 ## S23 — Prove one working composition in two sites
@@ -513,16 +513,19 @@ Acceptance:
   - S23.21 All four gate checks pass against the same recorded tarball. G1 and G2 require an actual Updated action. G3 includes the search-time Tags action and disabled-control checks. G4 requires both hosts to prove successful delayed writing and cancellation across Back and Forward.
   - S23.22 A gate record lists reference id, snapshot ids and input checksum evidence from the reference and Portfolio fixture, tarball checksum, import-graph evidence, and expected and actual values for every item. A skipped, inconclusive or missing item makes the gate fail.
   - S23.23 The report states what the proof establishes, what remains, and every contract change the two sites needed.
-  - S23.24 No work on S24 or later exists in the repository.
+  - S23.24 No work on S24 or later exists in the repository, apart from the Home and CV blocks named in S23.35.
   - S23.25 For every Portfolio checkpoint that uses a public or synthetic reference dataset, prove the fixture consumed the same recorded inputs as the reference under S22.3-S22.4. Capture checksums from actual responses in fresh browser contexts. Any mismatch or missing observation fails the gate before scoring parity for that case.
-  - S23.26 M1 passes: `Hero`, `ProjectCard`, `RoleEntry` and `EducationEntry` render in Portfolio's existing layouts from the installed package and match the recorded outline.
+  - S23.26 M1 passes for the whole Home and CV page content, rendered by the default pages from the installed package.
   - S23.27 M2 and M3 pass in the isolated client with one tarball, one payload checksum, and unchanged page and mapping source files. Any difference in headings, text, cards, links, entries or their order fails the gate.
   - S23.28 M4 passes, proving that the HTTP run reads the served payload and the bundled run does not.
   - S23.29 M5 passes with no rebuild: the order, choice and omission of sections and items change through the served JSON alone.
-  - S23.30 M6 passes for every listed invalid layout, and the validator's unit tests exercise each rejection branch with a valid counterpart.
+  - S23.30 M6 passes for every listed run, and the validator's unit tests exercise each rejection branch with a valid counterpart.
   - S23.31 M7 passes, so a developer-arranged page and a JSON-arranged page give the same outline from the same blocks.
-  - S23.32 `ComposedPage` renders the kinds hero, roles, education and projects. The remaining kinds are not accepted by the validator until the slice that renders them.
-Out of scope: finished styling, remaining blocks and controls, full Projects
+  - S23.32 `ComposedPage` and its validator accept every section kind in the contract.
+  - S23.33 M8 passes: each failed load shows the bundled page with a visible notice and keeps the error, and a missing or invalid fallback shows the error state.
+  - S23.34 M9 passes for every listed variation.
+  - S23.35 Every CV block, and `Hero`, `StatGrid`, `CategoryGrid`, `TechStack` and `RecentProjects`, exist and meet S25.1-S25.4, S25.7, S25.8, S27.1 and S27.7. Home links carry the reference's destinations.
+Out of scope: finished styling, remaining Projects blocks and controls, full Projects
 matrices, final stats, heading and scroll parity, and starting S24. Thin
 fixture pages and controls are sufficient for S23's specified observations.
 
@@ -556,7 +559,7 @@ Acceptance:
   - S25.6 CV screenshots match at both sizes and in both modes, or the difference is a recorded, approved exception.
   - S25.7 `CVSummary`, `AchievementList` and `EducationList` are exported from "./blocks", render on a client page without a CV model, and are the modules the CV page uses.
   - S25.8 `ComposedPage` accepts and renders summary, quote, achievements, tech-overview, contributions and career-timeline sections, each with positive and negative validator tests.
-Out of scope: loading CV data inside the package.
+Out of scope: building the CV blocks, which S23 delivers and this slice reruns, and loading CV data inside the package.
 
 ## S26 — Complete Projects
 Status: todo
@@ -594,8 +597,8 @@ Acceptance:
   - S27.4 The client Home shows an introduction, selected case studies in a grid and a brief timeline with its own theme, and reflows at 390 px with no horizontal overflow.
   - S27.5 Home screenshots match at both sizes and in both modes, or the difference is a recorded, approved exception.
   - S27.6 Before enabling the client theme, render the client Home's `ProjectCard` grid and `RoleTimeline` from the installed public blocks with only the package stylesheet applied. At 1440 and 390 px, require a visible client-owned timeline heading, the expected headings, links and role entries in the accessibility tree, and no overlapping or clipped content. At 390 px, require every card to fit within the layout, with the same count and order as desktop and no horizontal page overflow. Record the active stylesheets, DOM assertions and screenshots at both widths. Missing evidence, a layout or markup failure, or client theme CSS in this run fails S27.6. S27.4 separately checks the same composition with the client theme.
-  - S27.7 `ComposedPage` accepts and renders statistics, categories and technologies sections, each with positive and negative validator tests. M2-M7 still pass.
-Out of scope: deriving Home links inside the package.
+  - S27.7 `ComposedPage` accepts and renders statistics, categories and technologies sections, each with positive and negative validator tests. M2-M9 still pass.
+Out of scope: building the Home blocks, which S23 delivers and this slice reruns, and deriving Home links inside the package.
 
 ## S28 — Verify the consumers and release
 Status: todo

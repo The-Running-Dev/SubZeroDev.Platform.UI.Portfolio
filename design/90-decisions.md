@@ -1018,4 +1018,43 @@ vanish without an error.
 
 Reversibility: moderate; client JSON files depend on the format once published.
 
+### 2026-12-30 — Red-team corrections to composition and JSON layout
+
+Context: a review of the two decisions above found 18 problems. The owner
+decided F1-F5 and F7-F16 one at a time. F6 and F17 are settled by F4. F18 was a
+formatting error.
+
+Chosen (by the owner):
+- F1: entries keep the package's title-first markup and are styled to match
+  Portfolio. The order difference is recorded.
+- F2: education is titled by school, with the degree as an option.
+- F3: the expected result lists all text on the client page.
+- F4: S23 compares the whole Home and CV pages, so S23 builds their blocks.
+- F5: the JSON layout has a required version.
+- F7: category ids are checked only when the page supplies categories.
+- F8: the package's source functions support the composed page.
+- F9: items can be selected in every list, including achievements, badges and
+  chips.
+- F10: a section with empty content is left out.
+- F11: a missing rich-text slot rejects the page.
+- F12: the intro is first or absent.
+- F13: section ids are restricted and are link targets.
+- F14: the page is a neutral container.
+- F15: composition cases have their own evidence record.
+- F16: a failed HTTP load shows the bundled page with a visible notice. This
+  also applies when the served layout or content is invalid.
+
+Rejected: **the reference's markup order, or an order setting** (F1). **degree or
+school everywhere** (F2). **checking only listed items** (F3). **comparing only
+four pieces before the gate** (F4). **an optional version** (F5). **never or always
+checking categories** (F7). **client-only loading** (F8). **whole-list
+achievements and chips** (F9). **rejecting empty sections** (F10). **dropping the
+text silently** (F11). **an intro anywhere, or always required** (F12). **ids that
+only tell sections apart** (F13). **a main element in the page** (F14).
+**loosening the Projects record** (F15). **an error state on every failed load**
+(F16).
+
+Reversibility: F1, F2, F5, F9 and F13 are moderate once clients publish JSON or
+styles against them. The rest are cheap before publication.
+
 ## Open

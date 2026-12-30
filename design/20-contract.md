@@ -198,10 +198,10 @@ does not thereby acquire later slices' declarations, integrations, or behavior.
 - **P49** Evidence records are never edited in place. A changed reference,
   snapshot or expectation has a new identity, and every fixture result names
   the identities it used. Maintained by the fixture harness.
-- **P50** A composed page renders exactly the sections its layout lists, in that
-  order, or nothing. A layout selects and orders supplied content. It carries
-  no content record, destination, markup, class name or style. Maintained by
-  the composed page.
+- **P50** A composed page renders exactly the sections its layout lists, in
+  that order, or nothing. Only a listed section with empty content is left out.
+  A layout selects and orders supplied content. It carries no content record,
+  destination, markup, class name or style. Maintained by the composed page.
 
 ## Types
 
@@ -1378,6 +1378,8 @@ readonly navigation?: {
 };
 // every CVSectionV1 adds
 readonly navigationLabel?: string;
+// CVSectionV1 kind "education" adds
+readonly titleField?: EducationTitleFieldV1;
 
 // CVSectionV1 adds these kinds
 | { readonly kind: "tech-overview"; readonly id: string; readonly heading: string;
@@ -1389,6 +1391,7 @@ readonly navigationLabel?: string;
     readonly navigationLabel?: string; readonly periods: readonly CVCareerPeriodV1[] }
 | { readonly kind: "quote"; readonly id: string; readonly body: CVTextV1 }
 
+export type EducationTitleFieldV1 = "institution" | "qualification";
 export interface CVBadgeV1 { readonly id: string; readonly label: string; readonly imageUrl: string; }
 export interface CVContributionV1 {
   readonly id: string; readonly title: string; readonly link?: LinkCapabilityV1;
@@ -1750,52 +1753,80 @@ export interface PageContentV1 {
   readonly projects?: readonly ProjectCardViewModelV1[];
   readonly contributions?: readonly CVContributionV1[];
   readonly careerPeriods?: readonly CVCareerPeriodV1[];
-  readonly achievements?: readonly CVTextV1[];
-  readonly techOverview?: { readonly badges: readonly CVBadgeV1[]; readonly chips: readonly string[] };
+  readonly achievements?: readonly { readonly id: string; readonly body: CVTextV1 }[];
+  readonly techOverview?: {
+    readonly badges: readonly CVBadgeV1[];
+    readonly chips: readonly { readonly id: string; readonly label: string }[];
+  };
   readonly statistics?: PortfolioViewModelV1["statistics"];
   readonly categories?: PortfolioViewModelV1["categories"];
   readonly technologies?: PortfolioViewModelV1["technologies"];
 }
 export type PageSectionV1 =
   | { readonly kind: "hero" | "quote"; readonly id: string }
-  | { readonly kind: "summary" | "achievements" | "tech-overview";
-      readonly id: string; readonly heading?: string }
-  | { readonly kind: "roles" | "education" | "projects" | "contributions"
-        | "career-timeline" | "statistics" | "categories" | "technologies";
+  | { readonly kind: "summary"; readonly id: string; readonly heading?: string }
+  | { readonly kind: "roles" | "projects" | "contributions" | "career-timeline"
+        | "achievements" | "tech-overview" | "statistics" | "categories" | "technologies";
       readonly id: string; readonly heading?: string;
-      readonly itemIds?: readonly string[] };
+      readonly itemIds?: readonly string[] }
+  | { readonly kind: "education"; readonly id: string; readonly heading?: string;
+      readonly itemIds?: readonly string[]; readonly titleField?: EducationTitleFieldV1 };
+export interface PageLayoutV1 {
+  readonly version: 1;
+  readonly sections: readonly PageSectionV1[];
+}
 export interface ComposedPageViewModelV1 {
   readonly version: 1;
   readonly content: PageContentV1;
-  readonly sections: readonly PageSectionV1[];
+  readonly layout: PageLayoutV1;
 }
 export interface ComposedPageProps {
   readonly model: ComposedPageViewModelV1;
   readonly renderLink?: LinkRenderer;
   readonly renderIcon?: IconRenderer;
   readonly richTextSlots?: readonly RichTextSlot[];
+  readonly sectionIdPrefix?: string;
 }
 export function ComposedPage(props: ComposedPageProps): ReactElement;
 export function validateComposedPageViewModelV1(input: unknown): ValidationResult<ComposedPageViewModelV1>;
+export const composedPageViewModelV1Contract: ViewModelContract<ComposedPageViewModelV1>;
 ~~~
+
+`PortfolioPackageViewModelV1` adds `ComposedPageViewModelV1`. The model kinds of
+`ViewModelContract` and `ValidationError` add "composed-page", so the package's
+source functions, including their fallback, accept this model.
 
 - Each kind renders its public block from the content field of the same name;
   `career-timeline` reads `careerPeriods` and `tech-overview` reads
-  `techOverview`.
+  `techOverview`. `projects` renders `RecentProjects`.
 - Without `itemIds` a section shows every item in content order. With it, the
-  section shows exactly those items in that order.
+  section shows exactly those items in that order. In `tech-overview`, ids are
+  unique across badges and chips; badges still render before chips.
+- A listed section whose supplied content is an empty list is valid and renders
+  nothing, not even its heading. Content that is absent is an error.
 - A kind other than `hero` may appear more than once, and an item may appear in
   more than one section. Content that no section lists is not rendered.
-- The hero title is level 1. A section heading is level 2 and its entries are
-  level 3. Without a heading, entries are level 2.
+- A hero is optional. When present it is the first section, and its title is
+  level 1. Without one, the host's page supplies the level 1 heading. A section
+  heading is level 2 and its entries are level 3. Without a heading, entries are
+  level 2.
+- A section id uses lowercase letters, digits and hyphens. The section's element
+  has that id, preceded by `sectionIdPrefix` when the host sets one, so a
+  fragment link reaches it.
+- The root element is a `div` with class "szd-portfolio-composed-page". The host
+  owns the main landmark.
 - Each content field follows the same validation rules as that data has in the
-  Home, CV and Projects models, including unique ids and safe links. The page
-  has no category catalog, so project category and subcategory ids are not
-  checked, as for recent projects.
-- `sections` comes from client JSON unchanged. The host never casts it; the
-  validator accepts `unknown` and reports every issue with its path. Like the
-  other templates, `ComposedPage` validates its model and throws
-  "view.validation_failed" before rendering.
+  Home, CV and Projects models, including unique ids and safe links, except that
+  project category ids are checked only when `content.categories` is supplied.
+  Then each must be in that list. Subcategory ids are not checked.
+- `layout` comes from client JSON unchanged. The host never casts it; the
+  validator accepts `unknown` and reports every issue with its path. A missing
+  or unsupported layout version is rejected. Like the other templates,
+  `ComposedPage` validates its model and throws "view.validation_failed" before
+  rendering.
+- `ComposedPage` also rejects rendered content that names a rich-text slot
+  missing from `richTextSlots`. The validator can't see the slots. `CV` keeps
+  its current behavior.
 - The layout has no kind for search, filters or navigation. They need host
   wiring, so a developer places them in code around or instead of this page.
 - The builder gains no composed-page route kind.
@@ -1828,8 +1859,12 @@ export function TechOverview(props: BlockProps & {
 }): ReactElement;
 export function RoleTimeline(props: CVBlockProps & { readonly roles: readonly CVRoleV1[] }): ReactElement;
 export function RoleEntry(props: Omit<CVBlockProps, "heading"> & { readonly role: CVRoleV1 }): ReactElement;
-export function EducationList(props: BlockProps & { readonly items: readonly CVEducationV1[] }): ReactElement;
-export function EducationEntry(props: Omit<BlockProps, "heading"> & { readonly item: CVEducationV1 }): ReactElement;
+export function EducationList(props: BlockProps & {
+  readonly items: readonly CVEducationV1[]; readonly titleField?: EducationTitleFieldV1;
+}): ReactElement;
+export function EducationEntry(props: Omit<BlockProps, "heading"> & {
+  readonly item: CVEducationV1; readonly titleField?: EducationTitleFieldV1;
+}): ReactElement;
 export function CVSummary(props: CVBlockProps & { readonly body: CVTextV1 }): ReactElement;
 export function AchievementList(props: CVBlockProps & { readonly items: readonly CVTextV1[] }): ReactElement;
 export function ContributionList(props: CVBlockProps & { readonly items: readonly CVContributionV1[] }): ReactElement;
@@ -1917,6 +1952,13 @@ export function ThemeToggle(props: BlockProps & {
 - `RoleTimeline` renders each role through `RoleEntry`, `EducationList` each item
   through `EducationEntry`, and `RecentProjects` each project through
   `ProjectCard`. In an entry or card, `headingLevel` sets the level of its title.
+  In a list, it sets the list heading and entries are one level below; without a
+  heading, entries take that level.
+- Markup order is fixed. A role is title, organization and website, period,
+  location, summary, achievements, technologies. An education entry is title,
+  the other of institution and qualification, period, details; `titleField`
+  defaults to "institution". A project card is title, summary, tags,
+  technologies, links. Style may place a period beside its entry.
 - An entry works outside its list: it needs no list parent, sibling or CV model.
 - Blocks receive content only through props. They accept no URL or source id and
   do not report where content came from.
@@ -1950,8 +1992,7 @@ export interface SnapshotUseV1 {
   readonly caseId: string;
   readonly runId: string;
   readonly snapshotId: string;
-  readonly host: "reference" | "portfolio" | "client";
-  readonly source?: "bundled" | "http";
+  readonly host: "reference" | "portfolio";
   readonly inputName: string;
   readonly observedDigest: string;
 }
@@ -1976,13 +2017,6 @@ export interface ExpectedCaseV1 {
     readonly disabledControls: readonly string[];
     readonly emptyState: boolean;
     readonly resultsText: string;
-    readonly outline?: readonly {
-      readonly kind: "heading" | "text" | "card" | "entry" | "link";
-      readonly id?: string;
-      readonly level?: number;
-      readonly text: string;
-      readonly href?: string;
-    }[];
     readonly gridVisible: boolean;
     readonly pageHeading?: string;
     readonly categorySummary?: string;
@@ -2002,6 +2036,29 @@ export interface ExpectedCaseV1 {
     readonly writes: readonly { readonly method: "push" | "replace"; readonly atMs: number }[];
   }[];
 }
+export interface CompositionCaseV1 {
+  readonly version: 1;
+  readonly id: string;
+  readonly host: "reference" | "portfolio" | "client";
+  readonly referenceId?: string;
+  readonly runs: readonly {
+    readonly id: string;
+    readonly source: "snapshot" | "bundled" | "http" | "code";
+    readonly inputs: readonly { readonly name: string; readonly digest: string }[];
+    readonly payloadRequests: number;
+    readonly state: "page" | "fallback" | "error";
+    readonly noticeVisible: boolean;
+    readonly errorCode?: string;
+    readonly issues: readonly { readonly code: string; readonly path: readonly (string | number)[] }[];
+    readonly outline: readonly {
+      readonly kind: "heading" | "text" | "link" | "image";
+      readonly entryId?: string;
+      readonly level?: number;
+      readonly text: string;
+      readonly href?: string;
+    }[];
+  }[];
+}
 export interface GateRecordV1 {
   readonly version: 1;
   readonly referenceId: string;
@@ -2015,6 +2072,11 @@ export interface GateRecordV1 {
   }[];
 }
 ~~~
+
+The composition cases use `CompositionCaseV1`. An outline lists all rendered text
+in document order. A link or image is listed by its accessible name, and content
+hidden from assistive technology is left out. Expected and observed records have
+the same shape and must be equal.
 
 Run the reference and the Portfolio fixture from fresh browser contexts
 against the same recorded public or synthetic inputs. Disable or clear caches
@@ -2148,39 +2210,73 @@ Total is three.
 ### Composition and data-source cases
 
 The client owns one payload, `client-site.json`: its records in its own shape,
-and a `sections` list in the package's format. One client mapping turns the
-records into page content and passes `sections` through unchanged. The page is
-`/client-demo/profile`, rendered by `ComposedPage`.
+and a `layout` in the package's format. One client mapping turns the records
+into page content and passes `layout` through unchanged. The page is
+`/client-demo/profile`, rendered by `ComposedPage` inside the client's own main
+element.
 
-Expected outline, in document order:
+Expected outline. This is all the text on the page, in document order:
 
-| # | Section heading | Kind and content |
-| --- | --- | --- |
-| 1 | none | `hero`: level 1 `Mira Vale`, text `Identity and editorial design.` |
-| 2 | level 2 `Now` | `roles` [`lead`]: `Lead Designer`, `Studio North`, `2021 – Present`; `branding` links to `/client-demo/work?tags=branding`; `research` is text |
-| 3 | level 2 `Selected work` | `projects` [`exhibit`, `atlas`]: `Civic Exhibit`, link `https://example.test/exhibit`; then `Atlas Identity`, link `https://example.test/atlas` |
-| 4 | level 2 `Training` | `education` [`mdes`]: `Harbor School of Design`, `MDes, Communication Design`, `2016–2018` |
-| 5 | level 2 `Earlier` | `roles` [`independent`]: `Independent Designer`, `Self-employed`, `2018 – 2021` |
-| 6 | level 2 `Also` | `projects` [`journal`]: `Book Journal`, link `https://example.test/journal` |
-
-Entry and card titles are level 3.
+| # | Section | Kind and items | Text |
+| --- | --- | --- | --- |
+| 1 | `intro`, no heading | `hero` | level 1 `Mira Vale`; `Identity and editorial design.` |
+| 2 | `now`, level 2 `Now` | `roles` [`lead`] | level 3 `Lead Designer`; `Studio North`; `2021 – Present`; `branding`, a link to `/client-demo/work?tags=branding`; `research` |
+| 3 | `selected`, level 2 `Selected work` | `projects` [`exhibit`, `atlas`] | level 3 `Civic Exhibit`; `Wayfinding for a public gallery.`; `branding`; `editorial`; `View exhibit`, a link to `https://example.test/exhibit`; level 3 `Atlas Identity`; `Identity system for a map publisher.`; `branding`; `View identity`, a link to `https://example.test/atlas` |
+| 4 | `training`, level 2 `Training` | `education` [`mdes`] | level 3 `Harbor School of Design`; `MDes, Communication Design`; `2016–2018` |
+| 5 | `earlier`, level 2 `Earlier` | `roles` [`independent`] | level 3 `Independent Designer`; `Self-employed`; `2018 – 2021` |
+| 6 | `also`, level 2 `Also` | `projects` [`journal`] | level 3 `Book Journal`; `Layouts for a quarterly journal.`; `editorial`; `View journal`, a link to `https://example.test/journal` |
 
 | Case | Host and input | Pass criteria |
 | --- | --- | --- |
-| M1 | Portfolio, frozen `portfolioData.json`, `projects.json` and `cvData.json` | `Hero` and `ProjectCard` in the Home layout, and `RoleEntry` and `EducationEntry` in the CV layout, render the reference's headings, text, links and order. They come from the same package modules as the client's. |
+| M1 | Portfolio, frozen `portfolioData.json`, `projects.json` and `cvData.json` | The whole Home and CV page content matches the reference under the rules below, from the package's default pages and blocks. |
 | M2 | client, payload bundled with the site | The page has exactly the expected outline. No request for the payload is made. |
-| M3 | client, the same payload bytes over HTTP | The page has exactly the expected outline, and its headings, text, cards, links and entries equal M2's in the same order. The observed response checksum equals the bundled file's. |
+| M3 | client, the same payload bytes over HTTP | The page has exactly the expected outline. The observed response checksum equals the bundled file's. |
 | M4 | client over HTTP, with `Civic Exhibit` changed to `Civic Exhibition` in the served payload only | The HTTP page shows the new title in the same place and is otherwise unchanged. The bundled page still shows `Civic Exhibit`. |
+| M5 | client over HTTP, with only `layout` changed in the served payload: `training` moved before `selected`, `atlas` listed before `exhibit`, `also` removed | Order is `intro`, `now`, `training`, `selected` with `Atlas Identity` then `Civic Exhibit`, `earlier`. `Book Journal` and the heading `Also` are absent, with no gap or empty element. Everything else equals M2. |
+| M6 | client over HTTP, one run per invalid payload in the table below | No part of the invalid page renders. The bundled page renders with the client's visible notice, and the retained error holds the listed code and the path of the problem. |
+| M7 | client, the M2 payload with `layout` ignored and the same outline arranged in code from public blocks | The page has exactly the expected outline. |
+| M8 | client over HTTP, one run each: 404, no response before the client's timeout, a body that is not JSON, a record the client's own validator rejects, a project link of `//example.test` | The bundled page renders with the notice, and the error is retained. A further 404 run with no fallback, and one with an invalid fallback, show the client's error state and no page content. |
+| M9 | client, one bundled payload per valid variation in the list below | Each page has exactly its recorded outline and no notice. |
 
-| M5 | client over HTTP, with only `sections` changed in the served payload: `Training` moved before `Selected work`, `atlas` listed before `exhibit`, `Also` removed | Order is hero, `Now`, `Training`, `Selected work` with `Atlas Identity` then `Civic Exhibit`, `Earlier`. `Book Journal` and the heading `Also` are absent, with no gap or empty element. Everything else equals M2. |
-| M6 | client over HTTP, one run per invalid `sections`: unknown kind, unknown item id, item listed twice, repeated section id, kind without supplied content, two heroes, empty item list, empty section list, added `className` | Each run reports its issue code with the path of the offending section or item. The client shows its own error state and no section of the page. |
-| M7 | client, the M2 payload with `sections` ignored and the same outline arranged in code from public blocks | The page has exactly the expected outline. |
+**M1 comparison.** Compare all page content except the site header and footer,
+which S24 covers. Sections, entries and list items must be in the reference's
+order. Within one entry, put the reference's parts into the package's markup
+order before comparing, and record that difference as approved. Every other
+missing, extra or moved item fails. Record heading levels from both; a level
+difference is listed for the owner's approval and fails until approved.
+Portfolio's mapping passes the first three tags to each Home card, as the
+reference shows, and sets `titleField` to "qualification" for education.
 
-M2-M7 use the isolated production install and the gate's tarball. M2-M5 and M7
-run on direct load and reload. Across M2-M6 only the client's source setting and
-the served payload change; the checksums of its page and mapping source files
-stay the same. M7 is a separate route in the same build. An HTTP run fails if
-the page falls back to the bundled copy.
+| M6 run | Issue code |
+| --- | --- |
+| layout without a version, and with version 2 | "view.unsupported_version" |
+| kind `gallery` | "view.unknown_section" |
+| item id not in the content | "view.unknown_item" |
+| one item listed twice in a section | "view.duplicate_item" |
+| repeated section id | "view.duplicate_id" |
+| section id `my section` | "view.invalid_section_id" |
+| kind whose content is absent | "view.missing_content" |
+| two heroes | "view.duplicate_hero" |
+| hero in second place | "view.misplaced_hero" |
+| empty item list, and empty section list | "view.empty_selection" |
+| added `className` | "view.unknown_field" |
+| content with categories that omit a card's category | "view.unknown_category" |
+
+A rendered slot name the client does not supply is tested apart from M6, because
+it is found while rendering: the client shows its error state and the error
+holds "view.unknown_rich_text_slot".
+
+**M9 variations.** `itemIds` omitted; an empty roles list, which leaves no heading
+or element; one card in two sections; a section without a heading; no hero, with
+the client's own level 1 heading; selected and reordered achievements, badges and
+chips; education titled by qualification; every section kind once; and a
+`sectionIdPrefix`, with a fragment link that reaches its section.
+
+M2-M9 use the isolated production install and the gate's tarball. M2-M5 and M7
+run on direct load and reload, and show no notice; a notice in M3-M5 fails the
+run. Across M2-M6 only the client's source setting and the served payload change;
+the checksums of its page and mapping source files stay the same. M7 is a
+separate route in the same build.
 
 ### History cases
 
@@ -2271,9 +2367,13 @@ Issue codes added by the composable UI, all reported through
 | "view.duplicate_item" | a section lists one item twice |
 | "view.empty_selection" | a section's item list, or the section list, is empty |
 | "view.duplicate_hero" | a layout has more than one hero |
+| "view.misplaced_hero" | a layout's hero is not its first section |
+| "view.invalid_section_id" | a section id has a character other than a lowercase letter, digit or hyphen |
+| "view.unknown_rich_text_slot" | content the composed page renders names a slot the host did not supply |
 | "view.invalid_policy" | a policy names an unknown id, its reserved ids are not distinct from real choices or each other, or it enables dates without a clock |
 
-A repeated section id reports the existing "view.duplicate_id", and an extra
+A missing or unsupported layout version reports the existing
+"view.unsupported_version". A repeated section id reports the existing "view.duplicate_id", and an extra
 field such as a class name or style reports the existing "view.unknown_field".
 
 Blocks throw nothing. They are typed, and an unsafe link renders as text.
@@ -2335,7 +2435,7 @@ Every package-owned class begins "szd-portfolio-", every custom property begins
 "--szd-portfolio-", every keyframe begins "szd-portfolio-", and every state
 attribute begins "data-szd-portfolio-". Root classes are
 "szd-portfolio-site-chrome", "szd-portfolio-cv",
-"szd-portfolio-overview", "szd-portfolio-projects",
+"szd-portfolio-overview", "szd-portfolio-composed-page", "szd-portfolio-projects",
 "szd-portfolio-version", "szd-portfolio-text-size", and
 "szd-portfolio-reader-mode". The complete fixture-generated DOM and CSS
 manifests become canonical once implemented.
