@@ -1057,4 +1057,26 @@ only tell sections apart** (F13). **a main element in the page** (F14).
 Reversibility: F1, F2, F5, F9 and F13 are moderate once clients publish JSON or
 styles against them. The rest are cheap before publication.
 
+### 2026-12-30 — Four gate checks closed after the owner's review
+
+Context: the owner reviewed the corrected design and found four checks that
+could pass without proving what the plan promises.
+
+Chosen (by the owner):
+- M7 requires single entries and cards imported from the installed package and
+  rendered outside a list block.
+- M10 requires the package's source functions to load the composed page, with a
+  valid response and a validated fallback that retains the error.
+- M11 makes the missing rich-text slot a gate case.
+- The composition record is a tree with section ids. The orders M1 may accept
+  within an entry are listed and frozen before scoring.
+
+The list applies the title-first decision (F1) to CV projects and career
+periods too, because the reference also puts their year or period first.
+
+Rejected: **matching text alone** — a one-item list or an empty wrapper would
+pass. **a comparator that reorders any entry** — it would hide a real move.
+
+Reversibility: cheap; evidence is not published.
+
 ## Open

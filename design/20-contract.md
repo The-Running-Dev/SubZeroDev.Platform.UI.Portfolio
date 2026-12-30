@@ -1958,7 +1958,11 @@ export function ThemeToggle(props: BlockProps & {
   location, summary, achievements, technologies. An education entry is title,
   the other of institution and qualification, period, details; `titleField`
   defaults to "institution". A project card is title, summary, tags,
-  technologies, links. Style may place a period beside its entry.
+  technologies, links. A CV project is title, year, summary, technologies. A
+  career period is label, period, focus, projects. Style may place a period or
+  year beside its entry.
+- A list block wraps its entries in one list element. An entry or card rendered
+  on its own has no such wrapper.
 - An entry works outside its list: it needs no list parent, sibling or CV model.
 - Blocks receive content only through props. They accept no URL or source id and
   do not report where content came from.
@@ -2036,11 +2040,26 @@ export interface ExpectedCaseV1 {
     readonly writes: readonly { readonly method: "push" | "replace"; readonly atMs: number }[];
   }[];
 }
+export interface OutlineNodeV1 {
+  readonly kind: "section" | "list" | "entry" | "heading" | "text" | "link" | "image" | "other";
+  readonly id?: string;
+  readonly part?: string;
+  readonly level?: number;
+  readonly text?: string;
+  readonly href?: string;
+  readonly children?: readonly OutlineNodeV1[];
+}
+export interface ApprovedOrderV1 {
+  readonly entryKind: string;
+  readonly referenceParts: readonly string[];
+  readonly packageParts: readonly string[];
+}
 export interface CompositionCaseV1 {
   readonly version: 1;
   readonly id: string;
   readonly host: "reference" | "portfolio" | "client";
   readonly referenceId?: string;
+  readonly approvedOrders?: readonly ApprovedOrderV1[];
   readonly runs: readonly {
     readonly id: string;
     readonly source: "snapshot" | "bundled" | "http" | "code";
@@ -2049,14 +2068,10 @@ export interface CompositionCaseV1 {
     readonly state: "page" | "fallback" | "error";
     readonly noticeVisible: boolean;
     readonly errorCode?: string;
+    readonly causeRetained?: boolean;
+    readonly packageImports?: readonly string[];
     readonly issues: readonly { readonly code: string; readonly path: readonly (string | number)[] }[];
-    readonly outline: readonly {
-      readonly kind: "heading" | "text" | "link" | "image";
-      readonly entryId?: string;
-      readonly level?: number;
-      readonly text: string;
-      readonly href?: string;
-    }[];
+    readonly outline: readonly OutlineNodeV1[];
   }[];
 }
 export interface GateRecordV1 {
@@ -2073,10 +2088,21 @@ export interface GateRecordV1 {
 }
 ~~~
 
-The composition cases use `CompositionCaseV1`. An outline lists all rendered text
-in document order. A link or image is listed by its accessible name, and content
-hidden from assistive technology is left out. Expected and observed records have
-the same shape and must be equal.
+The composition cases use `CompositionCaseV1`. An outline is a tree in document
+order that lists all rendered text:
+
+- Every element directly inside the page root is a node: a `section`, or `other`
+  when it is anything else.
+- Every section, list and entry element is a node even when it has no content. An
+  omitted section has no node, so an empty wrapper never equals an omission.
+- A section's `id` is its element id. A reference section without one gets a key
+  in the frozen record, matched by position. An entry's `id` is its item id. A
+  `part` names the field an entry's content came from.
+- A link or image is listed by its accessible name. Content hidden from
+  assistive technology adds no text, but a section, list or entry around it is
+  still a node.
+
+Expected and observed trees must be equal, including nesting and order.
 
 Run the reference and the Portfolio fixture from fresh browser contexts
 against the same recorded public or synthetic inputs. Disable or clear caches
@@ -2234,18 +2260,38 @@ Expected outline. This is all the text on the page, in document order:
 | M4 | client over HTTP, with `Civic Exhibit` changed to `Civic Exhibition` in the served payload only | The HTTP page shows the new title in the same place and is otherwise unchanged. The bundled page still shows `Civic Exhibit`. |
 | M5 | client over HTTP, with only `layout` changed in the served payload: `training` moved before `selected`, `atlas` listed before `exhibit`, `also` removed | Order is `intro`, `now`, `training`, `selected` with `Atlas Identity` then `Civic Exhibit`, `earlier`. `Book Journal` and the heading `Also` are absent, with no gap or empty element. Everything else equals M2. |
 | M6 | client over HTTP, one run per invalid payload in the table below | No part of the invalid page renders. The bundled page renders with the client's visible notice, and the retained error holds the listed code and the path of the problem. |
-| M7 | client, the M2 payload with `layout` ignored and the same outline arranged in code from public blocks | The page has exactly the expected outline. |
+| M7 | client, the M2 payload with `layout` ignored and the same page arranged in code | The page has the expected sections, ids, headings, text, links and order. Each entry and card sits directly in its section, with no `list` node. The fixture imports and renders `Hero`, `RoleEntry`, `EducationEntry` and `ProjectCard` from the installed "./blocks" entry. The route uses none of `RoleTimeline`, `EducationList`, `RecentProjects` and `ComposedPage`, and has no copied block markup. |
 | M8 | client over HTTP, one run each: 404, no response before the client's timeout, a body that is not JSON, a record the client's own validator rejects, a project link of `//example.test` | The bundled page renders with the notice, and the error is retained. A further 404 run with no fallback, and one with an invalid fallback, show the client's error state and no page content. |
 | M9 | client, one bundled payload per valid variation in the list below | Each page has exactly its recorded outline and no notice. |
+| M10 | client over HTTP through the package's source functions, one run each: the M2 payload, a 404, and the `gallery` payload from M6 | See the source-function rules below. |
+| M11 | client over HTTP, a valid payload whose `lead` summary names the rich-text slot `missing-bio`, which the client does not supply | The payload loads and passes validation. The client shows its error state with zero page sections and no fallback notice. The retained error is "view.validation_failed" with issue "view.unknown_rich_text_slot" at the summary's slot id. |
 
 **M1 comparison.** Compare all page content except the site header and footer,
-which S24 covers. Sections, entries and list items must be in the reference's
-order. Within one entry, put the reference's parts into the package's markup
-order before comparing, and record that difference as approved. Every other
-missing, extra or moved item fails. Record heading levels from both; a level
-difference is listed for the owner's approval and fails until approved.
-Portfolio's mapping passes the first three tags to each Home card, as the
-reference shows, and sets `titleField` to "qualification" for education.
+which S24 covers. Compare section ids or keys, the entries in each section, and
+all content in the reference's order. `list` nodes are recorded but not compared
+in M1, because the reference does not always wrap its entries. An empty section,
+list or entry node that the reference lacks fails.
+
+Only these orders within an entry may differ. They are frozen in
+`approvedOrders` before the Portfolio fixture is scored:
+
+| Entry | Reference order | Package order |
+| --- | --- | --- |
+| role | period, location, title, organization, website, summary, achievements, technologies | title, organization, website, period, location, summary, achievements, technologies |
+| Home project card | title, link, summary, tags | title, summary, tags, link |
+| CV project | year, title, summary, technologies | title, year, summary, technologies |
+| career period | period, label, focus, projects | label, period, focus, projects |
+
+A part an entry does not have is skipped; the rest keep the listed order. The
+comparator applies an order only to the entry kind that names it, and only when
+the reference has exactly the listed reference order. It never sorts parts to
+make them match. Any other missing, extra or moved item fails. Adding an order
+needs the owner's approval and a new expected record.
+
+Record heading levels from both; a level difference is listed for the owner's
+approval and fails until approved. Portfolio's mapping passes the first three
+tags to each Home card, as the reference shows, and sets `titleField` to
+"qualification" for education.
 
 | M6 run | Issue code |
 | --- | --- |
@@ -2262,21 +2308,33 @@ reference shows, and sets `titleField` to "qualification" for education.
 | added `className` | "view.unknown_field" |
 | content with categories that omit a card's category | "view.unknown_category" |
 
-A rendered slot name the client does not supply is tested apart from M6, because
-it is found while rendering: the client shows its error state and the error
-holds "view.unknown_rich_text_slot".
+**M10 source functions.** The client imports `defineSource`, `resolveSource` and
+`composedPageViewModelV1Contract` from the installed root entry. Its provider only
+fetches and parses the payload. Validation, projection order and fallback come
+from the package; no client loader or fallback logic runs. The declared fallback
+is the bundled payload's mapped model.
+
+- The M2 payload resolves as "ready", and its data renders exactly the expected
+  outline without a notice.
+- The 404 resolves as "fallback" with error "source.failed", and the provider's
+  own error is retained as its cause.
+- The `gallery` payload resolves as "fallback" with error "source.failed", and
+  its issues hold "view.unknown_section" with the section's path.
+- Both fallbacks have passed package validation and render the bundled page with
+  the notice.
 
 **M9 variations.** `itemIds` omitted; an empty roles list, which leaves no heading
 or element; one card in two sections; a section without a heading; no hero, with
 the client's own level 1 heading; selected and reordered achievements, badges and
-chips; education titled by qualification; every section kind once; and a
+chips; education titled by qualification; every section kind once; a
+summary from a rich-text slot the client supplies; and a
 `sectionIdPrefix`, with a fragment link that reaches its section.
 
-M2-M9 use the isolated production install and the gate's tarball. M2-M5 and M7
+M2-M11 use the isolated production install and the gate's tarball. M2-M5 and M7
 run on direct load and reload, and show no notice; a notice in M3-M5 fails the
 run. Across M2-M6 only the client's source setting and the served payload change;
-the checksums of its page and mapping source files stay the same. M7 is a
-separate route in the same build.
+the checksums of its page and mapping source files stay the same. M7 and
+M10 are separate routes in the same build. M11 uses the page of M3.
 
 ### History cases
 
