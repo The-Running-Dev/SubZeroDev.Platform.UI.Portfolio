@@ -187,5 +187,34 @@
    "digest": "sha256:40bed0bb6a78fd019ed27144fd3cca3dc3f7a05749c0c522e4499c1076fc0b10"
   }
  ],
- "published": false
+ "published": {
+  "registry": "https://registry.npmjs.org/",
+  "at": "2026-12-30T20:21:43.276Z",
+  "distTags": {
+   "beta": "0.1.0-beta.1",
+   "latest": "0.1.0-beta.1"
+  },
+  "results": [
+   {
+    "id": "published-checksum",
+    "criteria": [
+     "S28.8"
+    ],
+    "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+    "integrity": "sha512-JLQltjh7ukzFtvntsubnMOaLAnpyC2ijMRFl5tD16+W+XLtpjUxzZaTHTxaUl6Ja4DCvzx7W9a6XCf9BxWVD9w==",
+    "result": "pass",
+    "detail": "the archive downloaded from the registry has the verified checksum"
+   },
+   {
+    "id": "registry-clean-install",
+    "criteria": [
+     "S28.9"
+    ],
+    "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+    "integrity": "sha512-JLQltjh7ukzFtvntsubnMOaLAnpyC2ijMRFl5tD16+W+XLtpjUxzZaTHTxaUl6Ja4DCvzx7W9a6XCf9BxWVD9w==",
+    "result": "pass",
+    "detail": "0.1.0-beta.1 installs from the registry in an empty folder and renders one block and one page with React 19.3.1"
+   }
+  ]
+ }
 }
