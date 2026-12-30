@@ -545,6 +545,66 @@
    "detail": "no pixel differs"
   },
   {
+   "id": "portfolio/titles/longest-320",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 4 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 4 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 4 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-390",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-768",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 1 line, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 1 line, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-997",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 2 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 2 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 2 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-1440",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-1920",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-320",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 2 lines, link visible; SubZeroDev.Adventures: 2 lines, link visible; GitHub-ActionTemplates: 2 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-390",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 2 lines, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-768",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 1 line, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-997",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 1 line, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-1440",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 2 lines, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-1920",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 2 lines, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
    "id": "portfolio/whole-page/390-dark",
    "result": "pass",
    "detail": "182 texts match, and no pixels are different once titles have one line (long-title)"

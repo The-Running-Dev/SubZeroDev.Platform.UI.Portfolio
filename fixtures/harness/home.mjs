@@ -298,6 +298,34 @@ async function client(state, viewport, theme = 'light') {
   return { file, digest: digest(bytes), look: seen.look };
 }
 
+/** Every recent project shows its whole title and its GitHub link (long-title). Then each card gets the longest title of the catalogue. */
+async function titles(width) {
+  const { page, context } = await open('portfolio', { viewport: { width, height: 844 }, touch: width < 700 });
+  const longest = [...new Set(files['projects.json'].bytes.toString().match(/"title":\s*"(?:[^"\\]|\\.)*"/g).map((text) => JSON.parse(`{${text}}`).title))].sort((one, two) => two.length - one.length)[0];
+  const look = () => page.evaluate(() => [...document.querySelectorAll('.szd-portfolio-recent-projects .szd-portfolio-project')].map((card) => {
+    const [title, link] = [card.querySelector('.szd-portfolio-project-title'), card.querySelector('.szd-portfolio-project-links a')];
+    card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    const lines = [...range.getClientRects()];
+    const own = card.getBoundingClientRect();
+    const inside = (box) => box.left >= Math.max(own.left, 0) && box.right <= Math.min(own.right, innerWidth) && box.top >= own.top && box.bottom <= own.bottom;
+    const box = link?.getBoundingClientRect();
+    const seen = (at, x, y) => at.contains(document.elementFromPoint(x, y));
+    return {
+      text: title.textContent, lines: new Set(lines.map((line) => Math.round(line.top))).size, link: Boolean(link),
+      title: lines.every((line) => inside(line) && [line.left + 2, line.right - 2].every((x) => seen(title, x, (line.top + line.bottom) / 2))),
+      round: !link || (inside(box) && box.width >= 24 && box.height >= 24 && [[box.left + box.width / 2, box.top + 4], [box.left + box.width / 2, box.bottom - 4], [box.left + 4, box.top + box.height / 2], [box.right - 4, box.top + box.height / 2]].every(([x, y]) => seen(link, x, y)) && link.checkVisibility({ visibilityProperty: true, opacityProperty: true })),
+      apart: !link || lines.every((line) => line.right <= box.left || line.left >= box.right || line.bottom <= box.top || line.top >= box.bottom),
+    };
+  }));
+  const judge = (id, cards) => { const wrong = cards.filter((card) => !(card.title && card.round && card.apart)); check(`portfolio/titles/${id}-${width}`, cards.length === 3 && cards.some((card) => card.link) && wrong.length === 0, wrong.length ? JSON.stringify(wrong) : cards.map((card) => `${card.text}: ${card.lines} line${card.lines === 1 ? '' : 's'}, ${card.link ? 'link visible' : 'no link'}`).join('; ')); };
+  judge('recent', await look());
+  await page.evaluate((text) => { for (const title of document.querySelectorAll('.szd-portfolio-recent-projects .szd-portfolio-project-title')) title.textContent = text; }, longest);
+  judge('longest', await look());
+  await context.close();
+}
+
 async function fits(name, width) {
   const { page, context } = await open(name, { viewport: { width, height: 844 }, touch: name === 'portfolio' && width < 700 });
   const wrong = await page.evaluate(() => {
@@ -321,6 +349,7 @@ await fromPool([
     check('client/theme', new Set([looks[0], looks[1], looks[4]].map((shot) => shot.look)).size === 3, 'light, dark and no theme each look different');
     for (const shot of looks) delete shot.look;
   }),
+  ...[320, 390, 768, 997, 1440, 1920].map((width) => () => run(`portfolio/titles/${width}`, () => titles(width))),
   ...['portfolio', 'client'].flatMap((name) => [320, 390, 768, 997, 1440].map((width) => () => run(`${name}/fits/${width}`, () => fits(name, width)))),
 ], 5, (job) => job());
 await browser.close();

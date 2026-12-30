@@ -108,7 +108,7 @@ The manifest pins each part. Run the build image by digest, unpack the overlay (
 - `expected/home-links.json` holds what each link of the live Home opens: the address, the count, the choice in each drop-down and the projects in order.
 - The live SQL link opens an empty page: its tag matches part of "PostgreSQL" when the link is made and no whole tag when the page opens. The fixture keeps the link as it is.
 - `fixtures/portfolio/src/css/home.css` holds Portfolio's own look, with the box under a technology.
-- `evidence/home-record.json` names the differences from the live page. A long project title breaks over two lines, where the live title pushes the round link out of its card. On a touch screen the names under a technology are always listed.
+- `evidence/home-record.json` names the two differences from the live page that the owner approved. A long project title wraps, where the live title pushes the round link out of its card. The whole title and the link are checked from 320 to 1920 px, also with the catalogue's longest title. On a touch screen the names under a technology are always listed.
 - `harness/pixels.mjs` also reports pale areas. An earlier version passed colours up to 8 of 255 apart, and missed faint dark-theme backgrounds on the CV and Projects pages. S27 corrected both pages.
 - The first difference moves what lies below it by part of a pixel. Where a screenshot differs, the check gives the titles one line, as on the live page, and compares again.
 - The client's `plain.html` renders the same Home component with the package's stylesheet and no other. The gate checks the shared timeline there. `home.css` is the client's theme.

@@ -1156,4 +1156,15 @@ Rejected:
 Reversibility: moderate. The markup under a technology changes, in an entry
 point that is still a prerelease.
 
+### 2026-12-30 — A long project title on Home wraps, unlike the live page
+Context: S27.5 asks for matching Home screenshots or a recorded, approved
+exception. On the live page a long title in Recent Projects stays on one line
+and pushes the round GitHub link out of the card, where it is cut off.
+Chosen (by the owner): the title wraps, so the whole title and the link stay
+visible at desktop and phone widths. It is named `long-title` in
+`fixtures/evidence/home-record.json`.
+Rejected: **match the live page exactly** — the first recent project's GitHub
+link can't be seen.
+Reversibility: cheap. It is the Portfolio's own styling.
+
 ## Open
