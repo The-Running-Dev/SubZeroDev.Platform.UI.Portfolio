@@ -113,3 +113,82 @@
 .szd-portfolio-reader-mode[data-szd-portfolio-selected="true"] {
   font-weight: bold;
 }
+
+/* Shared by every block: one gap, no list markers, no margins of the host's own. */
+.szd-portfolio-section,
+.szd-portfolio-hero,
+.szd-portfolio-cv-header,
+.szd-portfolio-entry,
+.szd-portfolio-composed-page,
+.szd-portfolio-results-header {
+  display: grid;
+  gap: calc(var(--szd-portfolio-space, 1rem) / 2);
+}
+
+.szd-portfolio-composed-page {
+  gap: calc(var(--szd-portfolio-space, 1rem) * 2);
+}
+
+.szd-portfolio-section-heading,
+.szd-portfolio-entry-title,
+.szd-portfolio-entry p,
+.szd-portfolio-statistic p {
+  margin: 0;
+}
+
+.szd-portfolio-entries,
+.szd-portfolio-labels,
+.szd-portfolio-badges,
+.szd-portfolio-chips,
+.szd-portfolio-statistics,
+.szd-portfolio-cv-contact,
+.szd-portfolio-project-grid,
+.szd-portfolio-active-filters ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.szd-portfolio-entries,
+.szd-portfolio-project-grid {
+  display: grid;
+  gap: var(--szd-portfolio-space, 1rem);
+}
+
+.szd-portfolio-labels,
+.szd-portfolio-badges,
+.szd-portfolio-section-nav,
+.szd-portfolio-filter-bar,
+.szd-portfolio-search,
+.szd-portfolio-active-filters,
+.szd-portfolio-active-filters ul,
+.szd-portfolio-statistics,
+.szd-portfolio-categories,
+.szd-portfolio-technologies,
+.szd-portfolio-cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--szd-portfolio-space, 1rem) / 2);
+}
+
+/* Sub-technologies open on hover and on focus. A device without hover shows them all the time. */
+.szd-portfolio-technology-more {
+  display: none;
+  margin: 0;
+}
+
+.szd-portfolio-technology:hover .szd-portfolio-technology-more,
+.szd-portfolio-technology:focus .szd-portfolio-technology-more,
+.szd-portfolio-technology:focus-within .szd-portfolio-technology-more {
+  display: block;
+}
+
+@media (hover: none) {
+  .szd-portfolio-technology-more {
+    display: block;
+  }
+}
+
+.szd-portfolio-tag[data-szd-portfolio-active] {
+  font-weight: bold;
+}

@@ -61,21 +61,30 @@ the stylesheet has no global selector and no host-framework dependency.
 Framework-neutral apart from React. Never imports Node, Vite, or Data.Json.
 
 **Components** — `Portfolio`, `SiteChrome`, `CV`, `VersionDisplay`,
-`Projects`, `TextSizeControl`, `ReaderModeControl`. Pure renderers: no fetch,
+`Projects`, `ComposedPage`, `TextSizeControl`, `ReaderModeControl`. Pure renderers: no fetch,
 no feature-flag inspection, no source-map inspection, no storage mutation, no
-`window` access, no Docusaurus dependency.
+`window` access, no Docusaurus dependency. `ComposedPage` renders a page whose
+sections are chosen, ordered and repeated by a JSON layout; see
+[One page from JSON](#one-page-from-json). `Projects` shows one state without
+`onAction`, and is a controlled page with it.
 
 **Validators** (accept `unknown`, return `ValidationResult<T>`) —
 `validatePortfolioViewModelV1`, `validateSiteChromeViewModelV1`,
 `validateCVViewModelV1`, `validateVersionDisplayViewModelV1`,
 `validateProjectsViewModelV1`, `validateTextSizeViewModelV1`,
-`validateReaderModeViewModelV1`, `validateBrowserBootstrapV1`.
+`validateReaderModeViewModelV1`, `validateComposedPageViewModelV1`,
+`validateBrowserBootstrapV1`.
 
 **View-model contracts** (id, validator pairing consumed by `defineSource`) —
 `portfolioViewModelV1Contract`, `siteChromeViewModelV1Contract`,
 `cvViewModelV1Contract`, `versionDisplayViewModelV1Contract`,
 `projectsViewModelV1Contract`, `textSizeViewModelV1Contract`,
-`readerModeViewModelV1Contract`.
+`readerModeViewModelV1Contract`, `composedPageViewModelV1Contract`.
+
+**Filter engine** (pure: it reads no address, timer, clock or locale) —
+`selectProjects`, `applyProjectsAction`, `parseProjectsLocation`,
+`writeProjectsLocation`, `describeProjectAge`, and `genericProjectsPolicyV1`,
+the default policy.
 
 **Deterministic selectors** (pure functions, no I/O) —
 `selectLinkDestination`, `flattenPortfolioTechnologies`, `filterProjects`,
@@ -108,7 +117,46 @@ table, retry guidance, and caller action per code.
 `TextSizeControlProps`, `ReaderModeControlProps`, `SourceProviderResult`,
 `SourceProviderCapability`, `ViewModelContract`, `DefinedSource`,
 `SourceDefinitionInput`, `Resolution`, `ResolvedSourceValueV1`,
-`BrowserBootstrapV1`.
+`BrowserBootstrapV1`, `LinkRenderer`, `LinkRenderProps`, `CVPeriodV1`,
+`CVRoleV1`, `CVProjectV1`, `CVEducationV1`, `CVBadgeV1`, `CVContributionV1`,
+`CVCareerPeriodV1`, `CVSectionV1`, `EducationTitleFieldV1`,
+`ProjectsPolicyV1`, `ProjectsClockV1`, `ProjectsActionV1`,
+`ProjectsResultsV1`, `ProjectsDateRangeV1`, `ProjectsLabelsV1`,
+`ComposedPageViewModelV1`, `PageContentV1`, `PageLayoutV1`, `PageSectionV1`,
+`ComposedPageProps`. `src/index.d.ts` has the rest.
+
+### `subzerodev-platform-ui-portfolio/blocks`
+
+The sections and entries the pages are made of, for use one by one. Each takes
+its content through props, plus an optional `id`, `className`, `heading`,
+`headingLevel`, `renderLink` and `renderIcon`. A block with nothing to show
+renders nothing.
+
+**CV** — `CVHeader`, `SectionNav`, `CVSummary`, `TechOverview`,
+`RoleTimeline`, `RoleEntry`, `ProjectList`, `EducationList`,
+`EducationEntry`, `AchievementList`, `ContributionList`, `CareerTimeline`,
+`Quote`.
+
+**Home** — `Hero`, `StatGrid`, `CategoryGrid`, `TechStack`, `RecentProjects`.
+
+**Projects** — `SearchBox`, `FilterBar`, `ResultsHeader`, `ProjectCard`.
+
+**Reading controls** — `TextSizeControl`, `ReaderModeControl`.
+
+```jsx
+import { ProjectCard, RoleEntry } from "subzerodev-platform-ui-portfolio/blocks";
+
+<section>
+  <h2>Now</h2>
+  <RoleEntry role={role} />
+  <ProjectCard project={project} renderLink={renderLink} />
+</section>
+```
+
+A link must be a fragment, a root-relative path, or an `http`, `https`,
+`mailto` or `tel` URL. Anything else fails validation and shows as text. The
+package adds no base path; the host passes finished links. `renderLink` hands
+safe links to the host's router.
 
 ### `subzerodev-platform-ui-portfolio/builder` (Node/Vite only)
 
@@ -141,6 +189,13 @@ complete code table.
 Reachable only from this subpath. SSR-safe: the same declared defaults
 apply on the server and on the first client tree, and preference
 restoration only ever happens after the hydration commit.
+
+**Projects address** — `createProjectsLocationController`. Keeps one Projects
+query and the address in step through a port the host supplies. Loading and
+navigation write nothing; at most one write is pending; a failing port is
+reported as `location.port_failed` and a failing resolver for old links as
+`location.legacy_failed`. The policy says how a selection behaves, when it is
+written, and which old keys it understands.
 
 **Hydration** — `hydratePortfolioRoute`. Owns one browser route's bootstrap
 validation, complete-set settlement, matching-shell hydration, and
@@ -176,6 +231,25 @@ pairs, never copied wholesale.
 **Error** — `DataJsonAdapterError` (`data_json.source_unresolved`,
 `data_json.load_failed`, `data_json.refresh_unavailable`,
 `data_json.metadata_invalid`).
+
+## One page from JSON
+
+`ComposedPage` takes content and a layout. The layout can come from client JSON
+unchanged; the validator accepts `unknown` and reports each fault with its path.
+
+```json
+{ "version": 1, "sections": [
+  { "kind": "hero", "id": "intro" },
+  { "kind": "roles", "id": "now", "heading": "Now", "itemIds": ["lead"] },
+  { "kind": "projects", "id": "selected", "heading": "Selected work", "itemIds": ["exhibit", "atlas"] },
+  { "kind": "education", "id": "training", "heading": "Training" }
+] }
+```
+
+A section shows all its items, or exactly the `itemIds` it names in that order.
+A kind may repeat, except `hero`, which comes first. The page's own data source
+does not matter: bundled JSON and the same JSON over HTTP give the same page.
+`fixtures/client-site` is a complete example.
 
 ## Commands
 

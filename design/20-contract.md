@@ -1286,9 +1286,11 @@ package's repository may reach the deployed site.
 
 ## Composable UI
 
-Declarations here are canonical until the slice that creates them replaces them
-with a pointer to source. Types already declared in `src/index.d.ts` are named
-without repetition; "adds" lists only new optional fields.
+The declarations S23 created live in [`src/index.d.ts`](../src/index.d.ts),
+[`src/blocks.d.ts`](../src/blocks.d.ts) and
+[`src/browser.d.ts`](../src/browser.d.ts), and source is canonical. The
+declarations still printed here belong to later slices and stay canonical until
+the slice that creates them replaces them with a pointer.
 
 ### Link rule
 
@@ -1307,103 +1309,15 @@ newline are not.
 The host supplies the final path, including its base path. The package adds
 nothing to it.
 
-~~~ts
-export interface LinkRenderProps {
-  readonly href: string;
-  readonly newContext: boolean;
-  readonly className: string;
-  readonly accessibleLabel?: string;
-  readonly children: ReactNode;
-}
-export type LinkRenderer = (props: LinkRenderProps) => ReactElement;
-~~~
+`LinkRenderProps` and `LinkRenderer` are declared in source.
 
 A link renderer is called only with a safe href. Without one, the package
 renders an anchor.
 
 ### Model additions
 
-~~~ts
-// ProjectCardViewModelV1 adds
-readonly subcategoryIds?: readonly string[];
-readonly updatedAt?: string;
-readonly tagLinks?: readonly LinkCapabilityV1[];
-
-// ProjectsViewModelV1 adds
-readonly subcategories?: readonly {
-  readonly id: string; readonly label: string; readonly categoryId: string;
-}[];
-readonly tagChoices?: readonly { readonly id: string; readonly label: string }[];
-readonly dateChoices?: readonly {
-  readonly id: ProjectsDateRangeV1; readonly label: string;
-}[];
-
-// ProjectsQueryV1 adds
-readonly allCategories?: boolean;
-readonly subcategoryIds?: readonly string[];
-readonly tagged?: boolean;
-readonly updated?: ProjectsDateRangeV1;
-
-export type ProjectsDateRangeV1 =
-  | "most-recent" | "last-month" | "last-3-months" | "last-6-months"
-  | "last-year" | "older" | "all-dates";
-
-// PortfolioViewModelV1.categories[] adds
-readonly iconKey?: string;
-readonly description?: string;
-readonly link?: LinkCapabilityV1;
-// PortfolioViewModelV1.technologies[] adds
-readonly categoryLabel?: string;
-readonly subTechnologies?: readonly string[];
-
-export type CVPeriodV1 =
-  | { readonly start: string; readonly end?: string; readonly ongoing: boolean; readonly display?: string }
-  | { readonly display: string };
-
-// CVRoleV1: period becomes CVPeriodV1, and adds
-readonly location?: string;
-readonly website?: LinkCapabilityV1;
-readonly technologyLinks?: readonly LinkCapabilityV1[];
-// CVProjectV1 adds
-readonly year?: string;
-readonly technologyLinks?: readonly LinkCapabilityV1[];
-// CVEducationV1 adds
-readonly details?: string;
-// CVViewModelV1.header adds
-readonly focus?: readonly string[];
-// CVViewModelV1 adds
-readonly navigation?: {
-  readonly label: string;
-  readonly backToTop?: { readonly label: string; readonly targetId: string };
-};
-// every CVSectionV1 adds
-readonly navigationLabel?: string;
-// CVSectionV1 kind "education" adds
-readonly titleField?: EducationTitleFieldV1;
-
-// CVSectionV1 adds these kinds
-| { readonly kind: "tech-overview"; readonly id: string; readonly heading: string;
-    readonly navigationLabel?: string;
-    readonly badges: readonly CVBadgeV1[]; readonly chips: readonly string[] }
-| { readonly kind: "contributions"; readonly id: string; readonly heading: string;
-    readonly navigationLabel?: string; readonly items: readonly CVContributionV1[] }
-| { readonly kind: "career-timeline"; readonly id: string; readonly heading: string;
-    readonly navigationLabel?: string; readonly periods: readonly CVCareerPeriodV1[] }
-| { readonly kind: "quote"; readonly id: string; readonly body: CVTextV1 }
-
-export type EducationTitleFieldV1 = "institution" | "qualification";
-export interface CVBadgeV1 { readonly id: string; readonly label: string; readonly imageUrl: string; }
-export interface CVContributionV1 {
-  readonly id: string; readonly title: string; readonly link?: LinkCapabilityV1;
-  readonly description: CVTextV1; readonly impact?: string;
-  readonly technologies: readonly string[];
-  readonly technologyLinks?: readonly LinkCapabilityV1[];
-}
-export interface CVCareerPeriodV1 {
-  readonly id: string; readonly period: CVPeriodV1; readonly label?: string;
-  readonly focus: string; readonly projects: readonly string[];
-}
-~~~
+Every added field is optional, so each version-one model stays valid. The fields
+are in the model declarations in source.
 
 - `tagLinks` and `technologyLinks` attach a link to a label already present in
   `tags` or `technologies`. A label without a link is text.
@@ -1426,122 +1340,8 @@ export interface CVCareerPeriodV1 {
 
 Exported from ".".
 
-~~~ts
-export interface ProjectsClockV1 { readonly now: string; readonly timeZone: string; }
-
-export type ProjectsWriteV1 = { readonly method: "push" | "replace"; readonly delayMs: number };
-
-export interface ProjectsPolicyV1 {
-  readonly defaultSortId?: string;
-  readonly search: {
-    readonly scope: "intersect" | "catalog";
-    readonly match: "any-text" | "per-field";
-    readonly disables: readonly ("category" | "subcategory" | "card-tag" | "updated")[];
-  };
-  readonly selection: "independent" | "exclusive";
-  readonly keepExplicitAll: boolean;
-  readonly dates?: {
-    readonly cleanDefault: ProjectsDateRangeV1;
-    readonly narrowedDefault: ProjectsDateRangeV1;
-    readonly namedTagsIgnoreCutoff: boolean;
-  };
-  readonly legacy?: {
-    readonly keys: readonly string[];
-    readonly resolve: ProjectsLegacyResolver;
-    readonly missingCategoryId?: string;
-    readonly missingSubcategoryId?: string;
-  };
-  readonly writes: {
-    readonly facet: ProjectsWriteV1;
-    readonly search: ProjectsWriteV1;
-    readonly updated: ProjectsWriteV1;
-    readonly sort: ProjectsWriteV1;
-    readonly clear: ProjectsWriteV1;
-  };
-}
-
-export type ProjectsLegacyResolver = (
-  pairs: readonly (readonly [key: string, value: string])[],
-  model: ProjectsViewModelV1,
-) => {
-  readonly allCategories?: boolean;
-  readonly categoryIds?: readonly string[];
-  readonly subcategoryIds?: readonly string[];
-  readonly tags?: readonly string[];
-  readonly tagged?: boolean;
-};
-
-export type ProjectsFacetV1 = "category" | "subcategory" | "tag";
-
-export type ProjectsActionV1 =
-  | { readonly kind: "search"; readonly value: string }
-  | { readonly kind: "select-all-categories" }
-  | { readonly kind: "select-category"; readonly id: string }
-  | { readonly kind: "select-subcategory"; readonly id: string }
-  | { readonly kind: "select-tag"; readonly id: string; readonly from: "control" | "card" }
-  | { readonly kind: "select-tagged" }
-  | { readonly kind: "clear-facet"; readonly facet: ProjectsFacetV1 }
-  | { readonly kind: "set-updated"; readonly range: ProjectsDateRangeV1 }
-  | { readonly kind: "set-sort"; readonly id: string }
-  | { readonly kind: "clear-all" };
-
-export interface ProjectsChoiceV1 {
-  readonly id: string;
-  readonly label: string;
-  readonly count: number;
-  readonly searchCount?: number;
-  readonly selected: boolean;
-}
-
-export interface ProjectsResultsV1 {
-  readonly projects: readonly ProjectCardViewModelV1[];
-  readonly visibleCount: number;
-  readonly totalCount: number;
-  readonly categories: readonly ProjectsChoiceV1[];
-  readonly subcategories: readonly (ProjectsChoiceV1 & { readonly categoryId: string })[];
-  readonly tags: readonly (ProjectsChoiceV1 & { readonly frequency: "popular" | "common" | "rare" })[];
-  readonly tagged: { readonly count: number; readonly selected: boolean };
-  readonly unmatchedFacet?: "category" | "subcategory";
-  readonly activeFilters: readonly {
-    readonly facet: ProjectsFacetV1; readonly id: string; readonly label: string;
-  }[];
-  readonly dates?: {
-    readonly choices: readonly { readonly id: ProjectsDateRangeV1; readonly label: string; readonly count: number }[];
-    readonly displayed: ProjectsDateRangeV1;
-    readonly effective: ProjectsDateRangeV1;
-  };
-  readonly disabled: {
-    readonly category: boolean; readonly subcategory: boolean;
-    readonly cardTag: boolean; readonly updated: boolean;
-  };
-  readonly statistics: {
-    readonly total: number;
-    readonly technologies: number;
-    readonly recentlyUpdated?: number;
-    readonly averageAgeYears?: number;
-  };
-}
-
-export const genericProjectsPolicyV1: ProjectsPolicyV1;
-
-export function selectProjects(
-  model: ProjectsViewModelV1, query: ProjectsQueryV1,
-  policy: ProjectsPolicyV1, clock?: ProjectsClockV1,
-): ProjectsResultsV1;
-export function applyProjectsAction(
-  model: ProjectsViewModelV1, query: ProjectsQueryV1,
-  policy: ProjectsPolicyV1, action: ProjectsActionV1,
-): ProjectsQueryV1;
-export function parseProjectsLocation(
-  model: ProjectsViewModelV1, policy: ProjectsPolicyV1, url: string,
-): ProjectsQueryV1;
-export function writeProjectsLocation(
-  model: ProjectsViewModelV1, policy: ProjectsPolicyV1, url: string, query: ProjectsQueryV1,
-): string;
-export function describeProjectAge(updatedAt: string, clock: ProjectsClockV1): {
-  readonly label: string; readonly recent: boolean;
-};
-~~~
+The policy, action, result and clock types and the engine functions are declared
+in source.
 
 `filterProjects` keeps its signature and result, and equals `selectProjects`
 under a policy with no dates and `any-text` intersecting search.
@@ -1665,32 +1465,7 @@ Tags are ordered by count, then by first appearance.
 
 Exported from "./browser".
 
-~~~ts
-export interface ProjectsLocationPort {
-  readonly read: () => string;
-  readonly write: (request: { readonly url: string; readonly method: "push" | "replace" }) => void;
-  readonly subscribe: (listener: () => void) => () => void;
-}
-export interface ProjectsScheduler {
-  readonly schedule: (callback: () => void, delayMs: number) => () => void;
-}
-export interface ProjectsLocationControllerOptions {
-  readonly model: ProjectsViewModelV1;
-  readonly policy: ProjectsPolicyV1;
-  readonly port: ProjectsLocationPort;
-  readonly scheduler?: ProjectsScheduler;
-  readonly onError?: (error: BrowserError) => void;
-}
-export interface ProjectsLocationController {
-  readonly get: () => ProjectsQueryV1;
-  readonly dispatch: (action: ProjectsActionV1) => void;
-  readonly subscribe: (listener: () => void) => () => void;
-  readonly dispose: () => void;
-}
-export function createProjectsLocationController(
-  options: ProjectsLocationControllerOptions,
-): ProjectsLocationController;
-~~~
+The port, scheduler, controller and options are declared in source.
 
 - URLs crossing the port are relative: path, query and fragment.
 - The host calls the port's listeners for every location change **except** those
@@ -1704,20 +1479,9 @@ export function createProjectsLocationController(
 
 ### Page templates
 
+The props S23 added are declared in source. S26 adds one more to `ProjectsProps`:
+
 ~~~ts
-// PortfolioProps adds
-readonly renderLink?: LinkRenderer;
-// CVProps adds
-readonly renderLink?: LinkRenderer;
-// ProjectsProps adds
-readonly renderLink?: LinkRenderer;
-readonly policy?: ProjectsPolicyV1;
-readonly clock?: ProjectsClockV1;
-readonly onAction?: (action: ProjectsActionV1) => void;
-readonly labels?: Partial<ProjectsLabelsV1>;
-readonly collapsedTagCount?: number;
-readonly showClearAll?: boolean;
-readonly showSort?: boolean;
 readonly resultsNavigation?: ProjectsResultsNavigationV1;
 ~~~
 
@@ -1743,54 +1507,7 @@ which cards are open, so a card stays open when filtering moves it.
 
 Exported from ".". It renders a page whose sections are chosen in JSON.
 
-~~~ts
-export interface PageContentV1 {
-  readonly hero?: { readonly title: string; readonly summary?: string };
-  readonly summary?: CVTextV1;
-  readonly quote?: CVTextV1;
-  readonly roles?: readonly CVRoleV1[];
-  readonly education?: readonly CVEducationV1[];
-  readonly projects?: readonly ProjectCardViewModelV1[];
-  readonly contributions?: readonly CVContributionV1[];
-  readonly careerPeriods?: readonly CVCareerPeriodV1[];
-  readonly achievements?: readonly { readonly id: string; readonly body: CVTextV1 }[];
-  readonly techOverview?: {
-    readonly badges: readonly CVBadgeV1[];
-    readonly chips: readonly { readonly id: string; readonly label: string }[];
-  };
-  readonly statistics?: PortfolioViewModelV1["statistics"];
-  readonly categories?: PortfolioViewModelV1["categories"];
-  readonly technologies?: PortfolioViewModelV1["technologies"];
-}
-export type PageSectionV1 =
-  | { readonly kind: "hero" | "quote"; readonly id: string }
-  | { readonly kind: "summary"; readonly id: string; readonly heading?: string }
-  | { readonly kind: "roles" | "projects" | "contributions" | "career-timeline"
-        | "achievements" | "tech-overview" | "statistics" | "categories" | "technologies";
-      readonly id: string; readonly heading?: string;
-      readonly itemIds?: readonly string[] }
-  | { readonly kind: "education"; readonly id: string; readonly heading?: string;
-      readonly itemIds?: readonly string[]; readonly titleField?: EducationTitleFieldV1 };
-export interface PageLayoutV1 {
-  readonly version: 1;
-  readonly sections: readonly PageSectionV1[];
-}
-export interface ComposedPageViewModelV1 {
-  readonly version: 1;
-  readonly content: PageContentV1;
-  readonly layout: PageLayoutV1;
-}
-export interface ComposedPageProps {
-  readonly model: ComposedPageViewModelV1;
-  readonly renderLink?: LinkRenderer;
-  readonly renderIcon?: IconRenderer;
-  readonly richTextSlots?: readonly RichTextSlot[];
-  readonly sectionIdPrefix?: string;
-}
-export function ComposedPage(props: ComposedPageProps): ReactElement;
-export function validateComposedPageViewModelV1(input: unknown): ValidationResult<ComposedPageViewModelV1>;
-export const composedPageViewModelV1Contract: ViewModelContract<ComposedPageViewModelV1>;
-~~~
+The content, section, layout, model and props types are declared in source.
 
 `PortfolioPackageViewModelV1` adds `ComposedPageViewModelV1`. The model kinds of
 `ViewModelContract` and `ValidationError` add "composed-page", so the package's
@@ -1833,68 +1550,11 @@ source functions, including their fallback, accept this model.
 
 ### Blocks
 
-Exported from "./blocks". Every block also accepts:
+Exported from "./blocks". Every block also accepts the props of `BlockProps`,
+and a CV block those of `CVBlockProps`. All of them are declared in source.
+These are not built yet. S24 adds `ThemeToggle`, and S26 the other three:
 
 ~~~ts
-export interface BlockProps {
-  readonly id?: string;
-  readonly className?: string;
-  readonly heading?: string;
-  readonly headingLevel?: 1 | 2 | 3 | 4;
-  readonly renderLink?: LinkRenderer;
-  readonly renderIcon?: IconRenderer;
-}
-export interface CVBlockProps extends BlockProps {
-  readonly richTextSlots?: readonly RichTextSlot[];
-}
-
-// CV
-export function CVHeader(props: BlockProps & { readonly header: CVViewModelV1["header"] }): ReactElement;
-export function SectionNav(props: BlockProps & {
-  readonly label: string;
-  readonly items: readonly { readonly targetId: string; readonly label: string }[];
-}): ReactElement;
-export function TechOverview(props: BlockProps & {
-  readonly badges: readonly CVBadgeV1[]; readonly chips: readonly string[];
-}): ReactElement;
-export function RoleTimeline(props: CVBlockProps & { readonly roles: readonly CVRoleV1[] }): ReactElement;
-export function RoleEntry(props: Omit<CVBlockProps, "heading"> & { readonly role: CVRoleV1 }): ReactElement;
-export function EducationList(props: BlockProps & {
-  readonly items: readonly CVEducationV1[]; readonly titleField?: EducationTitleFieldV1;
-}): ReactElement;
-export function EducationEntry(props: Omit<BlockProps, "heading"> & {
-  readonly item: CVEducationV1; readonly titleField?: EducationTitleFieldV1;
-}): ReactElement;
-export function CVSummary(props: CVBlockProps & { readonly body: CVTextV1 }): ReactElement;
-export function AchievementList(props: CVBlockProps & { readonly items: readonly CVTextV1[] }): ReactElement;
-export function ContributionList(props: CVBlockProps & { readonly items: readonly CVContributionV1[] }): ReactElement;
-export function CareerTimeline(props: BlockProps & { readonly periods: readonly CVCareerPeriodV1[] }): ReactElement;
-export function ProjectList(props: CVBlockProps & { readonly projects: readonly CVProjectV1[] }): ReactElement;
-export function Quote(props: CVBlockProps & { readonly body: CVTextV1 }): ReactElement;
-
-// Projects
-export interface ProjectsLabelsV1 {
-  readonly search: string; readonly clearSearch: string; readonly clearAll: string;
-  readonly categories: string; readonly technologies: string; readonly tags: string;
-  readonly updated: string; readonly sort: string; readonly all: string;
-  readonly anyTagged: string; readonly multiple: string; readonly activeFilters: string;
-  readonly popular: string; readonly common: string; readonly rare: string;
-  readonly recent: string; readonly viewMore: string; readonly viewLess: string;
-  readonly result: string; readonly results: string;
-  readonly emptyTitle: string; readonly emptyHint: string;
-  readonly total: string; readonly recentlyUpdated: string; readonly averageAge: string;
-}
-export function SearchBox(props: BlockProps & {
-  readonly value: string; readonly label: string; readonly clearLabel: string;
-  readonly onChange: (value: string) => void;
-}): ReactElement;
-export function FilterBar(props: BlockProps & {
-  readonly results: ProjectsResultsV1;
-  readonly onAction: (action: ProjectsActionV1) => void;
-  readonly controls?: readonly ("category" | "subcategory" | "tag" | "updated" | "sort" | "clear-all")[];
-  readonly sort?: { readonly value: string; readonly choices: ProjectsViewModelV1["sortChoices"] };
-  readonly labels?: Partial<ProjectsLabelsV1>;
-}): ReactElement;
 export function ProjectHeader(props: BlockProps & {
   readonly title: string;
   readonly subtitle?: string;
@@ -1902,40 +1562,13 @@ export function ProjectHeader(props: BlockProps & {
 export function ProjectStats(props: BlockProps & {
   readonly items: PortfolioViewModelV1["statistics"];
 }): ReactElement;
-export function ResultsHeader(props: BlockProps & {
-  readonly visibleCount: number; readonly totalCount: number;
-  readonly search?: string; readonly labels?: Partial<ProjectsLabelsV1>;
-  readonly unmatchedFacet?: ProjectsResultsV1["unmatchedFacet"];
-  readonly backToFilters?: { readonly label: string; readonly onClick: () => void };
-}): ReactElement;
-export function ProjectCard(props: BlockProps & {
-  readonly project: ProjectCardViewModelV1;
-  readonly tagLabels?: Readonly<Record<string, string>>;
-  readonly collapsedTagCount?: number;
-  readonly expanded?: boolean;
-  readonly onExpandedChange?: (expanded: boolean) => void;
-  readonly activeTags?: readonly string[];
-  readonly tagsDisabled?: boolean;
-  readonly onTagSelect?: (tag: string) => void;
-  readonly age?: { readonly label: string; readonly recent: boolean };
-  readonly labels?: Partial<ProjectsLabelsV1>;
-}): ReactElement;
-
-// Home
-export function Hero(props: BlockProps & { readonly title: string; readonly summary?: string }): ReactElement;
-export function StatGrid(props: BlockProps & { readonly items: PortfolioViewModelV1["statistics"] }): ReactElement;
-export function CategoryGrid(props: BlockProps & { readonly categories: PortfolioViewModelV1["categories"] }): ReactElement;
-export function TechStack(props: BlockProps & { readonly technologies: PortfolioViewModelV1["technologies"] }): ReactElement;
-export function RecentProjects(props: BlockProps & {
-  readonly projects: readonly ProjectCardViewModelV1[]; readonly collapsedTagCount?: number;
-}): ReactElement;
-
-// Reading controls: TextSizeControl and ReaderModeControl are also exported here
 export function ThemeToggle(props: BlockProps & {
   readonly value: "light" | "dark";
   readonly labels: { readonly light: string; readonly dark: string };
   readonly onChange: (value: "light" | "dark") => void;
 }): ReactElement;
+// ResultsHeader adds
+readonly backToFilters?: { readonly label: string; readonly onClick: () => void };
 ~~~
 
 - A card tag is a button when `onTagSelect` is given, a link when it has one,

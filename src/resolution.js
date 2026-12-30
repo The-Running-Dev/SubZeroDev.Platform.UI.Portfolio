@@ -1,4 +1,5 @@
 import {
+  validateComposedPageViewModelV1,
   validateCVViewModelV1,
   validatePortfolioViewModelV1,
   validateProjectsViewModelV1,
@@ -6,7 +7,7 @@ import {
   validateSiteChromeViewModelV1,
   validateTextSizeViewModelV1,
   validateVersionDisplayViewModelV1,
-} from "./index.js";
+} from "./validation.js";
 
 const definitions = new WeakMap();
 
@@ -24,6 +25,7 @@ export class ResolutionError extends Error {
 
 export const portfolioViewModelV1Contract = Object.freeze({ kind: "portfolio", validate: validatePortfolioViewModelV1 });
 export const siteChromeViewModelV1Contract = Object.freeze({ kind: "site-chrome", validate: validateSiteChromeViewModelV1 });
+export const composedPageViewModelV1Contract = Object.freeze({ kind: "composed-page", validate: validateComposedPageViewModelV1 });
 export const cvViewModelV1Contract = Object.freeze({ kind: "cv", validate: validateCVViewModelV1 });
 export const versionDisplayViewModelV1Contract = Object.freeze({ kind: "version-display", validate: validateVersionDisplayViewModelV1 });
 export const projectsViewModelV1Contract = Object.freeze({ kind: "projects", validate: validateProjectsViewModelV1 });
@@ -38,6 +40,7 @@ const contracts = new Map([
   ["projects", projectsViewModelV1Contract],
   ["text-size", textSizeViewModelV1Contract],
   ["reader-mode", readerModeViewModelV1Contract],
+  ["composed-page", composedPageViewModelV1Contract],
 ]);
 
 function bootstrapIssue(path) { return { code: "bootstrap.invalid", path, message: "Invalid browser bootstrap." }; }

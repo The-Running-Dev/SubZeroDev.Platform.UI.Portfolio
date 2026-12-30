@@ -6,13 +6,16 @@ Evidence for slices S22 and S23. Nothing here is packed: `package.json` ships `s
 | Folder | Holds |
 | --- | --- |
 | `baseline/snapshots` | the frozen public data and the CV badge images |
+| `baseline/builder-output.json` | the builder fixture's files, anchors, links and text before the composable blocks (P47) |
 | `baseline/catalogs` | synthetic catalogs in the reference's own record shape |
 | `client` | the client's one payload and every input the composition cases serve |
 | `evidence` | what was run: reference manifest, checksums, real links, harness setup, screenshots |
 | `expected/legacy` | what the reference does (L, B, N and the reference halves of G) |
 | `expected/canonical` | independent expectations (U, D, C, H and the canonical halves of G), with the steps that drive them |
 | `expected/composition` | the M1 reference outline and the expected M2-M11 runs |
-| `harness` | the browser harness and the comparisons |
+| `portfolio` | the Portfolio site (Docusaurus) built from the package: its data mapping, old links, router and pages |
+| `client-site` | an unrelated client site (Vite) built from the package: its own records, routes and JSON layout |
+| `harness` | the browser harness, the comparisons and the S23 gate |
 
 `expected/legacy-differences.json` lists every place where the fixture is meant to differ from the reference, or where the reference surprised the plan.
 
@@ -23,6 +26,15 @@ node fixtures/harness/capture.mjs --site <built reference> --check   # run the r
 node fixtures/harness/capture.mjs --site <built reference>           # replace the frozen records
 node fixtures/harness/screenshots.mjs --site <built reference>
 ```
+
+The S23 gate packs the package, installs that one archive in both sites outside the repository, builds them, and runs every case in a browser. It takes about a minute.
+
+```bash
+node fixtures/harness/gate.mjs           # run the gate and write evidence/gate-record.json
+node fixtures/harness/gate.mjs --check   # run the gate and leave the record alone
+```
+
+An item that is missing, skipped or inconclusive fails the gate. `lib.mjs` starts each browser clock one minute early and moves it to the fixed time, because a clock cannot be paused at a time it has already passed.
 
 They need Playwright with Chromium, which is not a dependency of this package. `npm test` needs no browser: `test/baseline.test.mjs` checks the stored records.
 

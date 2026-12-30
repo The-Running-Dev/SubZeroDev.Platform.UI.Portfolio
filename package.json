@@ -8,6 +8,10 @@
       "types": "./src/index.d.ts",
       "default": "./src/index.js"
     },
+    "./blocks": {
+      "types": "./src/blocks.d.ts",
+      "default": "./src/blocks.js"
+    },
     "./styles.css": "./src/styles.css",
     "./builder": {
       "types": "./src/builder.d.ts",

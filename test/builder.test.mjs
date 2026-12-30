@@ -357,6 +357,16 @@ export default definePortfolioSite({
   assert.match(cvHtml, /szd-portfolio-cv/);
   const projectsHtml = await readFile(join(dir, "out/work/index.html"), "utf8");
   assert.match(projectsHtml, /szd-portfolio-projects-view/);
+
+  // P47: the same files, anchors, internal links and content order as before the composable blocks existed.
+  const files = (await readdir(join(dir, "out"), { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath ?? entry.path, entry.name).slice(join(dir, "out").length + 1).replaceAll("\\", "/")).sort();
+  const pages = Object.fromEntries(Object.entries({ "/": home, "/cv": cvHtml, "/work": projectsHtml }).map(([route, html]) => {
+    const body = html.slice(html.indexOf("<body"));
+    return [route, { ids: [...body.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]), links: [...body.matchAll(/\shref="([^"]+)"/g)].map((match) => match[1]), text: body.replace(/<script[\s\S]*?<\/script>/g, "").split(/<[^>]+>/).map((part) => part.trim()).filter(Boolean) }];
+  }));
+  const before = new URL("../fixtures/baseline/builder-output.json", import.meta.url);
+  if (process.env.RECORD_BUILDER_OUTPUT) await writeFile(before, `${JSON.stringify({ files, pages }, null, 1)}\n`);
+  assert.deepEqual({ files, pages }, JSON.parse(await readFile(before, "utf8")));
 });
 
 test("S15.4 the package's own JavaScript entrypoint imports no stylesheet", async () => {

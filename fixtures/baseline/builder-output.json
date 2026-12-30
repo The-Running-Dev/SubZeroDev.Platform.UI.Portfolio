@@ -1,0 +1,42 @@
+{
+ "files": [
+  ".szd-portfolio-artifact.json",
+  "assets/custom.css",
+  "assets/szd-portfolio-bootstrap.js",
+  "assets/szd-portfolio-core.css",
+  "cv/index.html",
+  "favicon.ico",
+  "index.html",
+  "work/index.html"
+ ],
+ "pages": {
+  "/": {
+   "ids": [
+    "szd-portfolio-bootstrap"
+   ],
+   "links": [],
+   "text": [
+    "Built"
+   ]
+  },
+  "/cv": {
+   "ids": [
+    "szd-portfolio-bootstrap"
+   ],
+   "links": [],
+   "text": [
+    "Built"
+   ]
+  },
+  "/work": {
+   "ids": [
+    "szd-portfolio-bootstrap"
+   ],
+   "links": [],
+   "text": [
+    "Projects",
+    "Search"
+   ]
+  }
+ }
+}

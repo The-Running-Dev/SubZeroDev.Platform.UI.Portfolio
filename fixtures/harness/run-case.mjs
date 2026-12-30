@@ -24,7 +24,10 @@ function read(host) {
     controls,
     search: one(host.search)?.value ?? '',
     searchDisabled: one(host.search)?.disabled ?? false,
+    portWrites: (window.__portWrites ?? []).length,
+    ...(host.activeFilters ? { activeFilters: all(host.activeFilters).map(text) } : {}),
     cards: all(host.card).map((card) => ({
+      ...(host.itemId ? { id: card.getAttribute(host.itemId) } : {}),
       title: text(one(host.cardTitle, card)), age: text(one(host.cardAge, card)), badge: text(one(host.cardBadge, card)),
       open: one(host.viewMore, card)?.getAttribute('aria-expanded') === 'true',
       tags: all(host.cardTag, card).map((tag) => ({ label: text(tag), disabled: tag.disabled, active: tag.classList.contains(host.activeClass) || tag.getAttribute('aria-pressed') === 'true' })),
@@ -64,23 +67,26 @@ function checkpoint(action, state, { catalog, now, startedAt, writes, tokens, sc
     if (value.disabled) disabledControls.push(control);
   }
   displayed.Search = state.search;
-  const tags = state.cards.flatMap((card) => card.tags.map((tag) => ({ ...tag, card: projectId(card.title) })));
+  const idOf = (card) => card.id ?? projectId(card.title);
+  const tags = state.cards.flatMap((card) => card.tags.map((tag) => ({ ...tag, card: idOf(card) })));
   if (tags.some((tag) => tag.disabled)) disabledControls.push('Card tags');
   displayed['Active card tags'] = tags.filter((tag) => tag.active && !tag.disabled).map((tag) => `${tag.card}:${tag.label}`).join(', ');
+  if (state.activeFilters) displayed['Active filters'] = state.activeFilters.join(', ');
   if (script.details) {
     for (const card of state.cards) {
-      displayed[`${projectId(card.title)}:age`] = card.age ?? '';
-      displayed[`${projectId(card.title)}:badge`] = card.badge ?? '';
+      displayed[`${idOf(card)}:age`] = card.age ?? '';
+      displayed[`${idOf(card)}:badge`] = card.badge ?? '';
     }
     for (const [label, value] of state.statistics) displayed[`Statistic:${label}`] = value;
   }
   // Effective state is inferred from the visible result set, never from the page's own state.
-  const ids = state.cards.map((card) => projectId(card.title));
+  const ids = state.cards.map(idOf);
   const shown = catalog.filter((project) => ids.includes(project.id));
   const range = displayed.Updated;
   const facets = ['Categories', 'Technologies', 'Tags'].filter((control) => displayed[control] !== undefined && displayed[control] !== 'All').map((control) => `${control}=${displayed[control]}`);
-  const outside = shown.some((project) => !inRange(range, project.modified, now));
-  const pool = catalog.filter((project) => outside || inRange(range, project.modified, now));
+  // A site without the Updated control has no date range to be outside of.
+  const outside = range !== undefined && shown.some((project) => !inRange(range, project.modified, now));
+  const pool = catalog.filter((project) => range === undefined || outside || inRange(range, project.modified, now));
   const tagged = pool.filter((project) => project.tags.length > 0);
   const selection = state.search ? 'search' : facets.length ? facets.join(' & ') : ids.length === 0 ? 'unmatched' : ids.length === pool.length ? 'all' : ids.length === tagged.length && shown.every((project) => project.tags.length > 0) ? 'any tagged' : 'other';
   const name = (kind, token) => { if (token === undefined) return undefined; const list = tokens[kind]; if (!list.includes(token)) list.push(token); return `${kind}-${list.indexOf(token) + 1}`; };
@@ -92,7 +98,7 @@ function checkpoint(action, state, { catalog, now, startedAt, writes, tokens, sc
     choiceCounts,
     ...(Object.keys(choiceFoundCounts).length ? { choiceFoundCounts } : {}),
     displayed,
-    effective: { Updated: outside ? 'All Time' : range, Selection: selection },
+    effective: { ...(range === undefined ? {} : { Updated: outside ? 'All Time' : range }), Selection: selection },
     disabledControls,
     emptyState: ids.length === 0,
     resultsText: state.resultsText,
@@ -111,12 +117,17 @@ function checkpoint(action, state, { catalog, now, startedAt, writes, tokens, sc
   };
 }
 
-export async function runCase(browser, { host, origin, script, snapshotId }) {
+/**
+ * `portWrites` counts, per checkpoint, the writes this document asked its location port for and the ones the browser history saw.
+ * `client` holds what a site without the public data reads instead: its catalog, its identity and its served files.
+ */
+export async function runCase(browser, { host, origin, script, snapshotId, client, contract = 'legacy' }) {
   const now = script.now ?? START.now;
-  const files = await inputs(snapshotId, script.catalog);
-  const session = await openPage(browser, { origin, files, now, frozen: script.frozen ?? false });
+  const files = client ? {} : await inputs(snapshotId, script.catalog);
+  const session = await openPage(browser, { origin, files, now, frozen: script.frozen ?? false, served: client?.served });
   const { page } = session;
-  const catalog = flatten(files['projects.json'].bytes);
+  const catalog = client?.catalog ?? flatten(files['projects.json'].bytes);
+  const portWrites = [];
   const tokens = { document: [], mount: [] };
   const checkpoints = [];
   const setup = [];
@@ -127,6 +138,7 @@ export async function runCase(browser, { host, origin, script, snapshotId }) {
   let documentToken;
   let startedAt;
   let destination;
+  let linkEvidence;
   const newWrites = async () => {
     const recorder = await page.evaluate(() => ({ token: window.__recorder.token, writes: window.__recorder.writes }));
     if (recorder.token !== documentToken) { documentToken = recorder.token; consumed = 0; }
@@ -146,6 +158,7 @@ export async function runCase(browser, { host, origin, script, snapshotId }) {
       const link = page.locator(within).getByRole('link', { name }).first();
       await link.waitFor();
       destination = await link.getAttribute('href');
+      linkEvidence = await link.evaluate((element) => ({ router: element.dataset.fixtureLink === 'router', assets: document.styleSheets.length > 0 && document.scripts.length > 0 }));
       await link.click();
       await ready();
     },
@@ -167,6 +180,7 @@ export async function runCase(browser, { host, origin, script, snapshotId }) {
       await page.keyboard.press(current.index === 0 ? 'Home' : current.label[0]);
     },
     search: ({ text }) => page.locator(host.search).fill(text),
+    'clear-all': () => page.locator(host.clearAll).click(),
     'clear-search': () => page.locator(host.clearSearch).click(),
     'card-tag': async ({ project, tag, force }) => {
       const button = card(project).locator(host.cardTag, { hasText: new RegExp(`^\\s*${tag}\\s*$`) });
@@ -197,7 +211,9 @@ export async function runCase(browser, { host, origin, script, snapshotId }) {
       if (script.scroll && step.do !== 'load') await waitForScroll(page);
       const writes = await newWrites();
       if (step.setup) continue;
-      checkpoints.push(checkpoint(step.as ?? describe(step), await page.evaluate(read, host), { catalog, now, startedAt, writes, tokens, script: { ...script, scroll: step.scroll ?? script.scroll } }));
+      const state = await page.evaluate(read, host);
+      portWrites.push({ port: state.portWrites, browser: state.writes.filter((write) => !write.setup).length });
+      checkpoints.push(checkpoint(step.as ?? describe(step), state, { catalog, now, startedAt, writes, tokens, script: { ...script, scroll: step.scroll ?? script.scroll } }));
     }
     await session.settle();
   } catch (error) { failure = error; }
@@ -206,12 +222,14 @@ export async function runCase(browser, { host, origin, script, snapshotId }) {
   if (failure) throw new Error(`${script.id}: ${failure.message}`, { cause: failure });
   return {
     record: {
-      id: script.id, contract: 'legacy', snapshotId: script.catalog ? `catalog:${script.catalog}` : snapshotId,
+      id: script.id, contract, snapshotId: client?.id ?? (script.catalog ? `catalog:${script.catalog}` : snapshotId),
       start: { url: script.steps[0].url ?? script.steps[0].from, now, timeZone: START.timeZone, locale: START.locale, viewport: START.viewport, session: START.session },
       checkpoints,
     },
     setup: setup.map(({ method, to }) => ({ method, to })),
     evidence,
+    portWrites,
+    ...(destination === undefined ? {} : { link: { href: destination, ...linkEvidence } }),
   };
 }
 
