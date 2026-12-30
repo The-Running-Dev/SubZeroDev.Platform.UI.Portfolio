@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "build": "docusaurus build"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "3.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "subzerodev-platform-ui-portfolio": "file:./package.tgz"
+  }
+}

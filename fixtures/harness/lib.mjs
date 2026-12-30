@@ -21,11 +21,14 @@ export const chromium = () => createRequire(import.meta.url)('playwright').chrom
 
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webp': 'image/webp' };
 
-/** Serves a built site with the lookup order of the deployed nginx.conf. */
-export async function serve(siteDir) {
+/** Serves a built site under its base path with the lookup order of the deployed nginx.conf. */
+export async function serve(siteDir, { base = '/', spa = false } = {}) {
   const server = createServer(async (request, response) => {
-    const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
-    for (const candidate of [path, `${path}.html`, join(path, 'index.html')]) {
+    const asked = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
+    if (!asked.startsWith(base)) return response.writeHead(404).end();
+    const path = asked.slice(base.length - 1);
+    // A single-page site answers every address without a file extension with its one page.
+    for (const candidate of [path, `${path}.html`, join(path, 'index.html'), ...(spa && !extname(path) ? ['index.html'] : [])]) {
       try {
         const body = await readFile(join(siteDir, candidate));
         return response.writeHead(200, { 'content-type': types[extname(candidate)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(body);
@@ -52,16 +55,19 @@ export async function inputs(snapshotId, projectsCatalog) {
  * Opens a page in a fresh context. Public data comes only from `files`; any other
  * off-origin request is refused and recorded, so nothing can fall through to live data.
  */
-export async function openPage(browser, { origin, files, now = START.now, frozen = true, viewport = { width: 1440, height: 900 }, colorScheme = 'light', scale = 1 }) {
+export async function openPage(browser, { origin, files, now = START.now, frozen = true, served = {}, viewport = { width: 1440, height: 900 }, colorScheme = 'light', scale = 1 }) {
   const context = await browser.newContext({ viewport, timezoneId: START.timeZone, locale: START.locale, colorScheme, deviceScaleFactor: scale, serviceWorkers: 'block' });
   const observed = [];
   const refused = [];
   const problems = [];
   await context.route('**/*', async (route) => {
     const url = route.request().url();
+    // `served` stands for files on the site's own server that a case replaces; `served[path]` with no body never answers.
+    const path = url.startsWith(origin) ? new URL(url).pathname : url.split('?')[0];
+    if (served[path]) return served[path].body === undefined ? undefined : route.fulfill({ status: 200, contentType: 'application/json', ...served[path] });
     if (url.startsWith(origin)) return route.continue();
     const name = Object.keys(SOURCES).find((key) => SOURCES[key] === url.split('?')[0]);
-    if (!name || !files[name]) { refused.push(url); return route.abort(); }
+    if (!name || !files?.[name]) { refused.push(url); return route.abort(); }
     return route.fulfill({ status: 200, body: files[name].bytes, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
   });
   const page = await context.newPage();
@@ -69,10 +75,10 @@ export async function openPage(browser, { origin, files, now = START.now, frozen
   const pending = [];
   page.on('response', (response) => {
     const name = Object.keys(SOURCES).find((key) => SOURCES[key] === response.url().split('?')[0]);
-    if (name) pending.push(response.body().then((body) => observed.push({ inputName: name, snapshotId: files[name].snapshotId, observedDigest: digest(body), matches: digest(body) === files[name].digest })));
+    if (name && files?.[name]) pending.push(response.body().then((body) => observed.push({ inputName: name, snapshotId: files[name].snapshotId, observedDigest: digest(body), matches: digest(body) === files[name].digest })));
   });
   if (frozen) await page.clock.setFixedTime(new Date(now));
-  else { await page.clock.install({ time: new Date(now) }); await page.clock.pauseAt(new Date(now)); }
+  else { await page.clock.install({ time: new Date(Date.parse(now) - 60000) }); await page.clock.pauseAt(new Date(now)); }
   // Records every history call the page makes. `setup` marks calls the harness makes itself.
   await page.addInitScript(() => {
     const recorder = { token: Math.random().toString(36).slice(2), writes: [], timers: [], setup: false };
@@ -119,7 +125,7 @@ export const projectId = (title) => shortIds[title] ?? slug(title);
 
 /** Flattens the reference's projects.json shape. */
 export const flatten = (bytes) => JSON.parse(bytes).flatMap((category) => category.subCategories.flatMap((sub) =>
-  sub.projects.map((project) => ({ id: projectId(project.title), title: project.title, modified: project.lastModified, tags: project.tags ?? [] }))));
+  sub.projects.map((project) => ({ id: projectId(project.title), title: project.title.trim(), modified: project.lastModified, tags: project.tags ?? [] }))));
 
 const DAY = 86400000;
 const monthsBefore = (now, months) => { const d = new Date(now); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - months, d.getUTCDate()); };

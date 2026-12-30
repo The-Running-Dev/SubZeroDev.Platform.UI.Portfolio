@@ -5,6 +5,7 @@ import {
   resolveSources,
   validateBrowserBootstrapV1,
 } from "./index.js";
+import { applyProjectsAction, parseProjectsLocation, sameProjectsQuery, writeProjectsLocation } from "./engine.js";
 import { sourceDefinition, toResolvedValue } from "./resolution.js";
 
 export class BrowserError extends Error {
@@ -217,4 +218,63 @@ export function createProjectsUrlController(model, initial, port) {
       write: (value) => { try { port.replace(serializeProjectsQuery(value)); } catch {} },
     },
   );
+}
+
+const platformScheduler = {
+  schedule: (callback, delayMs) => { const timer = globalThis.setTimeout(callback, delayMs); return () => globalThis.clearTimeout(timer); },
+};
+
+/**
+ * Keeps one Projects query and the address in step. Loading and host-reported navigation never write (P40);
+ * at most one write is pending, and it always describes the whole query (P41).
+ */
+export function createProjectsLocationController({ model, policy, port, scheduler = platformScheduler, onError }) {
+  const listeners = new Set();
+  let cancelPending;
+  let disposed = false;
+  let legacyFailed = false;
+  const report = (code, message, cause) => onError?.(new BrowserError(code, message, { cause }));
+  const usePort = (action) => { try { return { value: action() }; } catch (cause) { report("location.port_failed", "The location port failed", cause); return undefined; } };
+  // A failing legacy resolver is reported once and then treated as resolving nothing.
+  const safePolicy = policy.legacy === undefined ? policy : {
+    ...policy,
+    legacy: {
+      ...policy.legacy,
+      resolve: (pairs, catalog) => {
+        if (legacyFailed) return {};
+        try { return policy.legacy.resolve(pairs, catalog); }
+        catch (cause) { legacyFailed = true; report("location.legacy_failed", "The legacy resolver failed", cause); return {}; }
+      },
+    },
+  };
+  const parse = (url) => parseProjectsLocation(model, safePolicy, url);
+  const cancel = () => { cancelPending?.(); cancelPending = undefined; };
+  let current = parse(usePort(() => port.read())?.value ?? "");
+  const publish = (query) => { if (sameProjectsQuery(query, current)) return false; current = query; for (const listener of [...listeners]) listener(); return true; };
+  const write = (method) => {
+    cancelPending = undefined;
+    // The address is read again, so a change the host made meanwhile to a key it owns is kept.
+    const read = usePort(() => port.read());
+    if (read === undefined || sameProjectsQuery(parse(read.value), current)) return;
+    usePort(() => port.write({ url: writeProjectsLocation(model, safePolicy, read.value, current), method }));
+  };
+  const writeFor = { "set-updated": "updated", "set-sort": "sort", search: "search", "clear-all": "clear" };
+  const unsubscribe = usePort(() => port.subscribe(() => {
+    if (disposed) return;
+    cancel();
+    const read = usePort(() => port.read());
+    if (read !== undefined) publish(parse(read.value));
+  }))?.value;
+  return Object.freeze({
+    get: () => current,
+    dispatch: (action) => {
+      if (disposed || !publish(applyProjectsAction(model, current, safePolicy, action))) return;
+      cancel();
+      const { method, delayMs } = policy.writes[writeFor[action.kind] ?? "facet"];
+      if (delayMs === 0) write(method);
+      else cancelPending = scheduler.schedule(() => { if (!disposed) write(method); }, delayMs);
+    },
+    subscribe: (listener) => { listeners.add(listener); return () => listeners.delete(listener); },
+    dispose: () => { if (disposed) return; disposed = true; cancel(); listeners.clear(); usePort(() => unsubscribe?.()); },
+  });
 }
