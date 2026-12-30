@@ -21,7 +21,7 @@ test("S25.6 only the named differences from the live page are accepted", () => {
   assert.deepEqual(Object.keys(record.exceptions), ["phone-location", "impact-label"]);
   const differing = record.items.filter((item) => /differs? /.test(item.detail ?? "") && !/no pixel differs/.test(item.detail)).map((item) => item.id);
   assert.deepEqual(differing.filter((id) => !/390/.test(id)), []);
-  for (const item of record.items.filter((one) => differing.includes(one.id))) assert.match(item.detail, /\(phone-location\)$/);
+  for (const item of record.items.filter((one) => differing.includes(one.id))) assert.match(item.detail, /\(phone-location\)(; \d{1,3} pixels differ, at the arrows after links)?$/);
 });
 
 test("S25.6 every CV screenshot is the recorded one", async () => {

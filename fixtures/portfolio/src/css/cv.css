@@ -26,6 +26,7 @@
 .szd-portfolio-cv-role .szd-portfolio-cv-website { margin-bottom: 0; font-size: 0.85em; }
 
 .szd-portfolio-cv-achievements { margin: 1.25rem 0; padding: 0.75rem 1.25rem; border-left: 1px solid var(--link); list-style: circle; }
+[data-theme='dark'] .szd-portfolio-cv-achievements { background: rgba(30, 41, 59, 0.2); }
 .szd-portfolio-cv-achievements li { margin-bottom: 0.4rem; color: var(--cv-item); line-height: 1.5; }
 .szd-portfolio-cv-achievements li:last-child { margin-bottom: 0; }
 .szd-portfolio-cv-achievements li::marker { color: var(--link); }
@@ -44,6 +45,9 @@
 .szd-portfolio-cv .szd-portfolio-cv-role .szd-portfolio-cv-technologies .szd-portfolio-label { padding: 0.375rem 0.75rem; font-size: 0.85em; }
 .szd-portfolio-cv .szd-portfolio-cv-technologies li:not(:has(a)) { color: var(--cv-plain-tag); opacity: var(--cv-plain-tag-opacity); }
 .szd-portfolio-cv .szd-portfolio-cv-role .szd-portfolio-cv-achievements + .szd-portfolio-cv-technologies { margin-top: 0; }
+[data-theme='dark'] .szd-portfolio-cv .szd-portfolio-cv-role .szd-portfolio-cv-technologies { border-left-color: #736b5f; background: #1a1c1d; }
+[data-theme='dark'] .szd-portfolio-cv .szd-portfolio-cv-technologies li { border-color: #736b5f; background: #1a1c1d; }
+[data-theme='dark'] .szd-portfolio-cv .szd-portfolio-cv-technologies li:not(:has(a)) { border-color: #5f5951; background: #151618; }
 .szd-portfolio-cv .szd-portfolio-entry p + :is(.szd-portfolio-cv-technologies, .szd-portfolio-cv-career-projects) { margin-top: 0.25rem; }
 .szd-portfolio-cv .szd-portfolio-badges + .szd-portfolio-chips { margin-top: 0.75rem; }
 .szd-portfolio-cv .szd-portfolio-badges li { display: flex; }

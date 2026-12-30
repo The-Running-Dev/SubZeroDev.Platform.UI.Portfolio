@@ -42,6 +42,8 @@ export function readOutline({ root, sections, entries, parts }) {
       const text = (list) => list.reduce((found, item) => found ?? item.text ?? (item.children ? text(item.children) : undefined), undefined);
       return [{ kind: 'entry', id: entry.idAttribute ? element.getAttribute(entry.idAttribute) : slug((entry.idText ? clean(visibleText(element.querySelector(entry.idText))) : first(children) ?? text(children)) ?? ''), part: entry.kind, children }];
     }
+    // A hidden list that has words is closed. One without any is an empty list that something left behind.
+    if (silent && /^(UL|OL|DL)$/.test(element.tagName) && clean(element.textContent)) return [];
     if (/^(UL|OL|DL)$/.test(element.tagName)) return [{ kind: 'list', ...named, children: walk(element, part, silent) }];
     if (silent) return walk(element, part, true);
     if (/^H[1-6]$/.test(element.tagName)) {

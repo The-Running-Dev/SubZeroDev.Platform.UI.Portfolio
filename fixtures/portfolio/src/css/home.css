@@ -1,0 +1,91 @@
+/* The live Home page's type, colours and spacing, on the package's class names. Values come from the live site's Portfolio styles. */
+
+/* The title stays readable to screen readers, as the live title does. */
+.szd-portfolio-hero { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+:is(.szd-portfolio-stat-grid, .szd-portfolio-category-grid, .szd-portfolio-recent-projects, .szd-portfolio-tech-stack) { display: block; }
+.szd-portfolio-stat-grid { padding: 1.5rem 0; }
+/* The lines between the sections reach both edges of the window. */
+:is(.szd-portfolio-category-grid, .szd-portfolio-tech-stack) { margin-inline: -1.618rem; padding: 1.5rem 1.618rem 0; border-top: 1px solid var(--rule); }
+.szd-portfolio-tech-stack { padding-bottom: 1.5rem; }
+:is(.szd-portfolio-category-grid, .szd-portfolio-recent-projects, .szd-portfolio-tech-stack) > .szd-portfolio-section-heading { margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+.szd-portfolio-recent-projects > .szd-portfolio-section-heading { margin-top: 2rem; letter-spacing: normal; line-height: 1.45; }
+
+.szd-portfolio-stat-grid .szd-portfolio-statistics { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
+.szd-portfolio-stat-grid .szd-portfolio-statistic { padding: 1rem; border: 1px solid var(--rule); border-radius: 0.35rem; transition: border-color 120ms; }
+.szd-portfolio-stat-grid .szd-portfolio-statistic:hover { border-color: var(--link); }
+.szd-portfolio-stat-grid .szd-portfolio-statistic-value { margin-bottom: 0.35rem; font-size: 1.25rem; font-weight: 700; }
+.szd-portfolio-stat-grid .szd-portfolio-statistic-label { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.szd-portfolio-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0.75rem; }
+.szd-portfolio-category { display: grid; }
+.szd-portfolio-category > .szd-portfolio-link { display: flex; flex-direction: column; gap: 0; padding: 1rem; border: 1px solid var(--rule); border-radius: 0.35rem; background: var(--bg); color: var(--fg); text-decoration: none; transition: border-color 120ms; }
+[data-theme='dark'] .szd-portfolio-category > .szd-portfolio-link { background: var(--surface); }
+.szd-portfolio-category > .szd-portfolio-link:hover { border-color: var(--link); }
+[data-theme='dark'] :is(.szd-portfolio-category > .szd-portfolio-link, .szd-portfolio-recent-projects .szd-portfolio-project):hover { background: transparent; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }
+.szd-portfolio-category-icon { color: var(--link); margin-bottom: 0.6rem; font-size: 2.2rem; }
+.szd-portfolio-category-title { margin-bottom: 0.6rem; font-size: 1.1rem; font-weight: 700; line-height: 1.45; }
+.szd-portfolio-category-description { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.65; }
+
+.szd-portfolio-recent-projects .szd-portfolio-project-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0; margin-bottom: 1rem; }
+.szd-portfolio-recent-projects .szd-portfolio-entries-item { display: grid; }
+.szd-portfolio-recent-projects .szd-portfolio-project { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; align-items: start; gap: 0; padding: 1rem; border: 1px solid var(--rule); border-radius: 0.35rem; opacity: 0.8; transition: border-color 120ms; }
+[data-theme='dark'] .szd-portfolio-recent-projects .szd-portfolio-project { background: var(--surface); }
+.szd-portfolio-recent-projects .szd-portfolio-project:hover { border-color: var(--link); }
+.szd-portfolio-recent-projects .szd-portfolio-project-title { align-self: center; margin-bottom: 0.6rem; overflow-wrap: anywhere; font-size: 1.1rem; font-weight: 700; line-height: 1.45; }
+.szd-portfolio-recent-projects .szd-portfolio-project-links { grid-row: 1; grid-column: 2; align-self: center; margin-left: 0.5rem; }
+.szd-portfolio-recent-projects .szd-portfolio-project-links .szd-portfolio-link { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--rule); border-radius: 50%; color: var(--link); font-size: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+.szd-portfolio-recent-projects .szd-portfolio-project-links .szd-portfolio-link:hover { border-color: var(--link); color: var(--fg); }
+.szd-portfolio-recent-projects .szd-portfolio-project-summary { grid-column: 1 / -1; margin-top: 1rem; color: var(--fg-muted); font-size: 0.9rem; line-height: 1.65; }
+.szd-portfolio-recent-projects .szd-portfolio-project-tags { grid-column: 1 / -1; gap: 0.5rem; margin-top: 0.5rem; }
+.szd-portfolio-recent-projects .szd-portfolio-project-tags > li { display: flex; padding: 0.2rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--fg-muted); font-size: 0.8rem; font-weight: 500; }
+.szd-portfolio-recent-projects .szd-portfolio-project-tags > li:hover { border-color: var(--link); color: var(--link); }
+.szd-portfolio-recent-projects .szd-portfolio-project-tags .szd-portfolio-link { text-decoration: none; }
+
+.szd-portfolio-technologies { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0; }
+.szd-portfolio-technology { padding: 1rem; border-top: 1px solid var(--rule); text-align: center; transition: border-color 120ms; }
+.szd-portfolio-technology:hover { border-color: var(--link); }
+.szd-portfolio-technology > .szd-portfolio-link { display: block; color: var(--fg); text-decoration: none; }
+.szd-portfolio-technology > a.szd-portfolio-link > :is(.szd-portfolio-technology-label, .szd-portfolio-technology-indicator) { text-decoration: underline 0.08rem var(--link); text-underline-offset: 0.2rem; }
+.szd-portfolio-technology:hover > a.szd-portfolio-link > :is(.szd-portfolio-technology-label, .szd-portfolio-technology-indicator) { text-decoration-color: var(--fg); }
+.szd-portfolio-technology > a.szd-portfolio-link::before { position: absolute; inset: 0; content: ''; }
+.szd-portfolio-technology-label { font-weight: 600; }
+.szd-portfolio-technology-indicator { margin-left: 0.3rem; color: var(--link); font-size: 0.7rem; font-weight: 600; opacity: 0.7; transition: opacity 0.2s; }
+.szd-portfolio-technology:is(:hover, :focus, :focus-within) .szd-portfolio-technology-indicator { opacity: 1; }
+.szd-portfolio-technology-category { display: table; margin: 0.4rem auto 0; padding: 0.2rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase; }
+
+@media (max-width: 996px) {
+  :is(.szd-portfolio-categories, .szd-portfolio-recent-projects .szd-portfolio-project-grid, .szd-portfolio-technologies) { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .szd-portfolio-recent-projects .szd-portfolio-project-links .szd-portfolio-link { width: 36px; height: 36px; }
+}
+@media (max-width: 576px) {
+  .szd-portfolio-stat-grid .szd-portfolio-statistics { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+/* The box with the names under a technology, as the live page draws it. A touch screen lists the names in place. */
+:root { --box: var(--surface); --box-rule: var(--rule); --box-name: #b8b5b0; --box-name-rule: var(--fg-muted); --box-name-text: #17171a; }
+html[data-theme='light'] { --box: #20242a; --box-rule: #3d434c; --box-name: #e6e9ed; --box-name-rule: #d5dae0; --box-name-text: #2c3138; }
+.szd-portfolio-technology-names li { font-size: 0.8rem; }
+@media (hover: none) {
+  .szd-portfolio-technology-names { justify-content: center; margin-top: 0.5rem; color: var(--fg-muted); }
+  .szd-portfolio-technology-names li:not(:last-child)::after { content: ','; }
+}
+@media not (hover: none) {
+  .szd-portfolio-technology-more { top: calc(anchor(bottom) + 16px); width: 280px; padding: 0; border-color: var(--box-rule); border-radius: 8px; background: var(--box); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1); container-type: anchored; }
+  .szd-portfolio-technology-more-title { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); border-radius: 7px 7px 0 0; background: var(--link); color: #fff; font-size: 0.9rem; font-weight: 600; text-align: left; }
+  .szd-portfolio-technology-more-title::before { position: absolute; bottom: calc(100% + 1px); left: calc(50% - 8px); border: 8px solid transparent; border-top: 0; border-bottom-color: var(--box); content: ''; }
+  .szd-portfolio-technology-names { gap: 0.5rem; padding: 1rem; }
+  .szd-portfolio-technology-names li { padding: 0.4rem 0.7rem; border: 1px solid var(--box-name-rule); border-radius: 16px; background: var(--box-name); color: var(--box-name-text); font-weight: 500; }
+  /* A box above its technology points down at it. */
+  @container anchored(fallback: flip-block) {
+    .szd-portfolio-technology-more-title::before { top: calc(100% + 1px); bottom: auto; border-top: 8px solid var(--box); border-bottom: 0; }
+  }
+}
+@media (hover: hover) and (max-width: 768px) {
+  .szd-portfolio-technology-more { width: 250px; }
+  .szd-portfolio-technology-more-title { padding: 0.6rem 0.8rem; }
+  .szd-portfolio-technology-names { padding: 0.8rem; }
+  .szd-portfolio-technology-names li { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+}

@@ -97,7 +97,19 @@ const drawn = (page, selector) => page.evaluate((within) => {
 
 async function wholePage(viewport, theme) {
   const id = `portfolio/whole-page/${viewport.width}-${theme}`;
-  const [live, built] = await Promise.all([['reference', '.cv-wrap'], ['portfolio', '.szd-portfolio-cv']].map(async ([name, selector]) => { const session = await open(name, { viewport, theme }); const seen = await drawn(session.page, selector); await session.context.close(); return seen; }));
+  const pictures = {};
+  let bottom;
+  const [live, built] = await Promise.all([['reference', '.cv-wrap'], ['portfolio', '.szd-portfolio-cv']].map(async ([name, selector]) => { const session = await open(name, { viewport, theme }); const seen = await drawn(session.page, selector);
+    // The two known differences are left out of the picture.
+    await session.page.evaluate((within) => { for (const element of document.querySelectorAll(`${within} *`)) if (element.textContent.trim() === 'Remote / International' || (element.tagName === 'P' && element.textContent.startsWith('Impact:'))) element.style.visibility = 'hidden'; }, selector);
+    if (name === 'portfolio') bottom = await session.page.locator(selector).evaluate((element) => Math.floor(element.getBoundingClientRect().bottom));
+    pictures[name] = await session.page.screenshot({ caret: 'hide', animations: 'disabled', fullPage: true });
+    await session.context.close();
+    return seen;
+  }));
+  const blank = await browser.newPage();
+  const match = await comparePixels(blank, pictures.reference, pictures.portfolio, viewport.width, bottom, { shift: true });
+  await blank.close();
   const rest = [...built];
   const wrong = [];
   let known = 0;
@@ -112,7 +124,9 @@ async function wholePage(viewport, theme) {
     wrong.push(`"${item.text.slice(0, 40)}" is at ${other.place} ${other.look}, live ${item.place} ${item.look}`);
   }
   wrong.push(...rest.map((item) => `extra "${item.text}"`));
-  check(id, wrong.length === 0 && known === (viewport === narrow ? 1 : 0), wrong.length ? wrong.slice(0, 10).join('; ') : `${live.length - known} texts and pictures match in place, size and style${known ? `, and ${known} differs (phone-location)` : ''}`);
+  // The arrow after a link starts at another fraction of a pixel, which gives each of the 20 links a few different pixels.
+  if (match.pixels > 200) wrong.push(`${match.pixels} pixels differ in ${match.box}`);
+  check(id, wrong.length === 0 && known === (viewport === narrow ? 1 : 0), wrong.length ? wrong.slice(0, 10).join('; ') : `${live.length - known} texts and pictures match in place, size and style${known ? `, and ${known} differs (phone-location)` : ''}; ${match.pixels} pixels differ, at the arrows after links`);
 }
 
 // --- Parts, dates, links and rich text on Portfolio's CV (S25.1 to S25.4) --------------------
@@ -175,7 +189,7 @@ async function clientPage() {
     await page.locator(`.szd-portfolio-section-nav a[href="${target}"]`).click();
     check(`client/about/links/${target.slice(1)}`, await page.locator(target).count() === 1 && await page.evaluate((id) => { const { top, bottom } = document.querySelector(id).getBoundingClientRect(); return location.hash === id && top < innerHeight && bottom > 0; }, target));
   }
-  await page.goto(`${servers.client.origin}/client-demo/`);
+  await page.goto(`${servers.client.origin}/client-demo/notebook`);
   await page.locator('main .szd-portfolio-education-list').waitFor();
   const alone = await page.evaluate(() => ['.szd-portfolio-cv-about', '.szd-portfolio-achievement-list', '.szd-portfolio-education-list'].map((name) => document.querySelectorAll(`main > ${name}`).length));
   check('client/blocks-without-a-cv-model', alone.join() === '1,1,1', alone.join());

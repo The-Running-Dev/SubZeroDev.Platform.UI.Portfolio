@@ -1,0 +1,479 @@
+{
+ "/projects?filter=category-desktop": {
+  "address": "/projects?filter=category-desktop",
+  "results": "Projects: 7",
+  "chosen": "Updated: All Time (91), Categories: Desktop (7), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.FileManager",
+   "SubZeroDev.WinGet",
+   "SubZeroDev.WindowManager",
+   "SubZeroDev.Cleaner",
+   "SubZeroDev.HotCorners",
+   "SubZeroDev.Media",
+   "QuickSync"
+  ]
+ },
+ "/projects?filter=category-frontend": {
+  "address": "/projects?filter=category-frontend",
+  "results": "Projects: 8",
+  "chosen": "Updated: All Time (91), Categories: Frontend (8), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "Portfolio",
+   "Docs-Template",
+   "BarStrad",
+   "Rock Paper Scissors",
+   "PatientViewer.NG",
+   "NetAssure Client",
+   "Repairs",
+   "Manual Tests"
+  ]
+ },
+ "/projects?filter=category-backend": {
+  "address": "/projects?filter=category-backend",
+  "results": "Projects: 16",
+  "chosen": "Updated: All Time (91), Categories: Backend (16), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.BibleStudy",
+   "BarStrad-Bot",
+   "Docker-Webhooks",
+   "Image Event Processor",
+   "Thum.io",
+   "Starter",
+   "PatientViewer.NET",
+   "Refactoring Exercise",
+   "Menu Creator",
+   "Business Intelligence",
+   "NetAssure API",
+   "NetAssure Notification Service",
+   "Shopping Service",
+   "OctopusDeploy-CruiseControlTray",
+   "Code Generator",
+   "SnapCrackle"
+  ]
+ },
+ "/projects?filter=category-automation": {
+  "address": "/projects?filter=category-automation",
+  "results": "Projects: 12",
+  "chosen": "Updated: All Time (91), Categories: Automation (12), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "GitHub-ActionTemplates",
+   "SubZeroDev.Automation",
+   "SubZeroDev.GitHub",
+   "SubZeroDev.PSGenerator",
+   "SubZeroDev.Runners",
+   "Sidequest EasyInstaller",
+   "XYplorer",
+   "XYplorer Portable",
+   "iCloudSync",
+   "PowerShell-FileButler",
+   "PowerShell-Helpers",
+   "BoxStarter"
+  ]
+ },
+ "/projects?filter=category-open%20source": {
+  "address": "/projects?filter=category-open%20source",
+  "results": "Projects: 10",
+  "chosen": "Updated: All Time (91), Categories: Open Source (10), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "WinGet-Packages",
+   "WinGet-Create",
+   "Chocolatey Packages",
+   "AliaSQL",
+   "Doplarr",
+   "SideQuest Easy Installer",
+   "XYplorer",
+   "XYplorer Portable",
+   "Castopod",
+   "US Patent 9,262,545 B2"
+  ]
+ },
+ "/projects?filter=category-games%20%26%20simulation": {
+  "address": "/projects?filter=category-games%20%26%20simulation",
+  "results": "Projects: 9",
+  "chosen": "Updated: All Time (91), Categories: Games & Simulation (9), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.Adventures",
+   "SubZeroDev.GameEngine (GodComplex: Consequences)",
+   "Project Air",
+   "SubZeroDev.Studio",
+   "SubZeroDev.GameOfLife (Life in the Fast Lane)",
+   "SubZeroDev.SunTrap",
+   "SubZeroDev.HollowMoon",
+   "SubZeroDev.Adventures.Content",
+   "Ogre in the Slow Lane"
+  ]
+ },
+ "/projects?filter=category-ai%20%26%20developer%20tooling": {
+  "address": "/projects?filter=category-ai%20%26%20developer%20tooling",
+  "results": "Projects: 7",
+  "chosen": "Updated: All Time (91), Categories: AI & Developer Tooling (7), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.AgentKit",
+   "SubZeroDev.Workspace",
+   "SubZeroDev.Plugins.GitHub",
+   "SubZeroDev.MemoryKit",
+   "SubZeroDev.Skills",
+   "SubZeroDev.SkyNetHR",
+   "SubZeroDev.GitService"
+  ]
+ },
+ "/projects?filter=category-platforms%20%26%20shared%20libraries": {
+  "address": "/projects?filter=category-platforms%20%26%20shared%20libraries",
+  "results": "Projects: 13",
+  "chosen": "Updated: All Time (91), Categories: Platforms & Shared Libraries (13), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.Platform.UI.Masthead",
+   "Data",
+   "SubZeroDev.Journal",
+   "SubZeroDev.Platform",
+   "SubZeroDev.Licensing",
+   "Throwback Thursdays",
+   "SubZeroDev.Platform.UI.LandingPage",
+   "SubZeroDev.ServiceContract",
+   "SubZeroDev.PluginContract",
+   "SubZeroDev.Platform.Updater",
+   "SubZeroDev.PluginKit",
+   "SubZeroDev.Data.Json",
+   "SubZeroDev.Platform.UI.Portfolio"
+  ]
+ },
+ "/projects?filter=category-business%20intelligence": {
+  "address": "/projects?filter=category-business%20intelligence",
+  "results": "Projects: 2",
+  "chosen": "Updated: All Time (91), Categories: Business Intelligence (2), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.Dashboard",
+   "Business Intelligence Web Interface"
+  ]
+ },
+ "/projects?filter=category-infrastructure": {
+  "address": "/projects?filter=category-infrastructure",
+  "results": "Projects: 7",
+  "chosen": "Updated: All Time (91), Categories: Infrastructure (7), Technologies: All (91), Tags: All (91)",
+  "projects": [
+   "Docker-BuildAgent",
+   "SubZeroDev.Infra",
+   "SubZeroDev.DockerWatchDog",
+   "AzureDevOps-Templates",
+   "Docker-DNSAtHome",
+   "Linux/Bash Setup Scripts",
+   "TeamCity, AWS Lambda"
+  ]
+ },
+ "/projects?filter=tag-react": {
+  "address": "/projects?filter=tag-react",
+  "results": "Projects: 6",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: React (6)",
+  "projects": [
+   "SubZeroDev.Platform.UI.Masthead",
+   "Portfolio",
+   "Docs-Template",
+   "SubZeroDev.FileManager",
+   "SubZeroDev.DockerWatchDog",
+   "SubZeroDev.Platform.UI.Portfolio"
+  ]
+ },
+ "/projects?filter=tag-typescript": {
+  "address": "/projects?filter=tag-typescript",
+  "results": "Projects: 24",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: TypeScript (24)",
+  "projects": [
+   "SubZeroDev.Platform.UI.Masthead",
+   "SubZeroDev.Adventures",
+   "Portfolio",
+   "SubZeroDev.GameEngine (GodComplex: Consequences)",
+   "Docker-BuildAgent",
+   "Data",
+   "Docs-Template",
+   "SubZeroDev.ServiceContract",
+   "SubZeroDev.PluginKit",
+   "SubZeroDev.DockerWatchDog",
+   "SubZeroDev.BibleStudy",
+   "SubZeroDev.Dashboard",
+   "SubZeroDev.Data.Json",
+   "SubZeroDev.Platform.UI.Portfolio",
+   "BarStrad-Bot",
+   "Docker-Webhooks",
+   "BarStrad",
+   "Thum.io",
+   "Rock Paper Scissors",
+   "PatientViewer.NG",
+   "NetAssure Client",
+   "Repairs",
+   "Manual Tests",
+   "NetAssure API"
+  ]
+ },
+ "/projects?filter=tag-released": {
+  "address": "/projects?filter=tag-released",
+  "results": "Projects: 12",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: Released (12)",
+  "projects": [
+   "SubZeroDev.Adventures",
+   "GitHub-ActionTemplates",
+   "Portfolio",
+   "SubZeroDev.GameEngine (GodComplex: Consequences)",
+   "Docker-BuildAgent",
+   "Data",
+   "Docs-Template",
+   "SubZeroDev.Journal",
+   "SubZeroDev.GitHub",
+   "SubZeroDev.AgentKit",
+   "Throwback Thursdays",
+   "SubZeroDev.DockerWatchDog"
+  ]
+ },
+ "/projects?filter=tag-game": {
+  "address": "/projects?filter=tag-game",
+  "results": "Projects: 8",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: Game (8)",
+  "projects": [
+   "SubZeroDev.Adventures",
+   "Project Air",
+   "SubZeroDev.GameOfLife (Life in the Fast Lane)",
+   "SubZeroDev.SunTrap",
+   "SubZeroDev.HollowMoon",
+   "SubZeroDev.Adventures.Content",
+   "Ogre in the Slow Lane",
+   "Rock Paper Scissors"
+  ]
+ },
+ "/projects?filter=tag-ci%2Fcd": {
+  "address": "/projects?filter=tag-ci%2Fcd",
+  "results": "Projects: 9",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: CI/CD (9)",
+  "projects": [
+   "GitHub-ActionTemplates",
+   "Docker-BuildAgent",
+   "SubZeroDev.Runners",
+   "AzureDevOps-Templates",
+   "Sidequest EasyInstaller",
+   "XYplorer",
+   "XYplorer Portable",
+   "OctopusDeploy-CruiseControlTray",
+   "TeamCity, AWS Lambda"
+  ]
+ },
+ "/projects?filter=Backend-.NET": {
+  "address": "/projects?filter=Backend-.NET",
+  "results": "Projects: 10",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: .NET (10), Tags: All (91)",
+  "projects": [
+   "Image Event Processor",
+   "Thum.io",
+   "Starter",
+   "PatientViewer.NET",
+   "Refactoring Exercise",
+   "Menu Creator",
+   "Business Intelligence",
+   "OctopusDeploy-CruiseControlTray",
+   "Code Generator",
+   "SnapCrackle"
+  ]
+ },
+ "/projects?filter=tag-asp.net": {
+  "address": "/projects?filter=tag-asp.net",
+  "results": "Projects: 5",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: ASP.NET (5)",
+  "projects": [
+   "PatientViewer.NET",
+   "Repairs",
+   "Manual Tests",
+   "Business Intelligence",
+   "Business Intelligence Web Interface"
+  ]
+ },
+ "/projects?filter=tag-c%23": {
+  "address": "/projects?filter=tag-c%23",
+  "results": "Projects: 11",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: C# (11)",
+  "projects": [
+   "SubZeroDev.WinGet",
+   "QuickSync",
+   "Starter",
+   "PatientViewer.NET",
+   "Refactoring Exercise",
+   "Menu Creator",
+   "Business Intelligence",
+   "Business Intelligence Web Interface",
+   "OctopusDeploy-CruiseControlTray",
+   "Code Generator",
+   "SnapCrackle"
+  ]
+ },
+ "/projects?filter=Backend-Node.JS": {
+  "address": "/projects?filter=Backend-Node.JS",
+  "results": "Projects: 6",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: Node.JS (6), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.BibleStudy",
+   "BarStrad-Bot",
+   "Docker-Webhooks",
+   "NetAssure API",
+   "NetAssure Notification Service",
+   "Shopping Service"
+  ]
+ },
+ "/projects?filter=tag-orm": {
+  "address": "/projects?filter=tag-orm",
+  "results": "Project: 1",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: ORM (1)",
+  "projects": [
+   "Code Generator"
+  ]
+ },
+ "/projects?filter=tag-api": {
+  "address": "/projects?filter=tag-api",
+  "results": "Projects: 4",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: API (4)",
+  "projects": [
+   "SubZeroDev.GitService",
+   "Docker-Webhooks",
+   "Thum.io",
+   "NetAssure API"
+  ]
+ },
+ "/projects?filter=tag-caching": {
+  "address": "/projects?filter=tag-caching",
+  "results": "Project: 1",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: Caching (1)",
+  "projects": [
+   "PatientViewer.NET"
+  ]
+ },
+ "/projects?filter=Frontend-React": {
+  "address": "/projects?filter=Frontend-React",
+  "results": "Projects: 2",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: React (2), Tags: All (91)",
+  "projects": [
+   "Portfolio",
+   "Docs-Template"
+  ]
+ },
+ "/projects?filter=Frontend-Angular": {
+  "address": "/projects?filter=Frontend-Angular",
+  "results": "Projects: 6",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: Angular (6), Tags: All (91)",
+  "projects": [
+   "BarStrad",
+   "Rock Paper Scissors",
+   "PatientViewer.NG",
+   "NetAssure Client",
+   "Repairs",
+   "Manual Tests"
+  ]
+ },
+ "/projects?filter=tag-tooling": {
+  "address": "/projects?filter=tag-tooling",
+  "results": "Project: 1",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: Tooling (1)",
+  "projects": [
+   "WinGet-Create"
+  ]
+ },
+ "/projects?filter=tag-sql": {
+  "address": "/projects?filter=tag-sql",
+  "results": "No Projects Found",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: All (91)",
+  "projects": []
+ },
+ "/projects?filter=Desktop-Windows": {
+  "address": "/projects?filter=Desktop-Windows",
+  "results": "Projects: 7",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: Windows (7), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.FileManager",
+   "SubZeroDev.WinGet",
+   "SubZeroDev.WindowManager",
+   "SubZeroDev.Cleaner",
+   "SubZeroDev.HotCorners",
+   "SubZeroDev.Media",
+   "QuickSync"
+  ]
+ },
+ "/projects?filter=tag-docker": {
+  "address": "/projects?filter=tag-docker",
+  "results": "Projects: 16",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: Docker (16)",
+  "projects": [
+   "Portfolio",
+   "Docker-BuildAgent",
+   "Docs-Template",
+   "SubZeroDev.Licensing",
+   "SubZeroDev.PSGenerator",
+   "SubZeroDev.DockerWatchDog",
+   "SubZeroDev.BibleStudy",
+   "SubZeroDev.Dashboard",
+   "SubZeroDev.Runners",
+   "SubZeroDev.GitService",
+   "BarStrad-Bot",
+   "Docker-DNSAtHome",
+   "Docker-Webhooks",
+   "NetAssure Client",
+   "NetAssure API",
+   "Castopod"
+  ]
+ },
+ "/projects?filter=tag-iac": {
+  "address": "/projects?filter=tag-iac",
+  "results": "Project: 1",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: IaC (1)",
+  "projects": [
+   "AzureDevOps-Templates"
+  ]
+ },
+ "/projects?filter=tag-azure": {
+  "address": "/projects?filter=tag-azure",
+  "results": "Project: 1",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: Azure (1)",
+  "projects": [
+   "AzureDevOps-Templates"
+  ]
+ },
+ "/projects?filter=tag-aws": {
+  "address": "/projects?filter=tag-aws",
+  "results": "Projects: 2",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: AWS (2)",
+  "projects": [
+   "NetAssure Notification Service",
+   "TeamCity, AWS Lambda"
+  ]
+ },
+ "/projects?filter=tag-bash": {
+  "address": "/projects?filter=tag-bash",
+  "results": "Project: 1",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: Bash (1)",
+  "projects": [
+   "Linux/Bash Setup Scripts"
+  ]
+ },
+ "/projects?filter=Automation-PowerShell": {
+  "address": "/projects?filter=Automation-PowerShell",
+  "results": "Projects: 5",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: PowerShell (5), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.PSGenerator",
+   "iCloudSync",
+   "PowerShell-FileButler",
+   "PowerShell-Helpers",
+   "BoxStarter"
+  ]
+ },
+ "/projects?filter=tag-testing": {
+  "address": "/projects?filter=tag-testing",
+  "results": "Project: 1",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: All (91), Tags: Testing (1)",
+  "projects": [
+   "Manual Tests"
+  ]
+ },
+ "/projects?filter=AI%20%26%20Developer%20Tooling-Agentic%20Engineering": {
+  "address": "/projects?filter=AI%20%26%20Developer%20Tooling-Agentic%20Engineering",
+  "results": "Projects: 2",
+  "chosen": "Updated: All Time (91), Categories: All (91), Technologies: Agentic Engineering (2), Tags: All (91)",
+  "projects": [
+   "SubZeroDev.AgentKit",
+   "SubZeroDev.SkyNetHR"
+  ]
+ }
+}

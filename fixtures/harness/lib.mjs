@@ -55,8 +55,8 @@ export async function inputs(snapshotId, projectsCatalog) {
  * Opens a page in a fresh context. Public data comes only from `files`; any other
  * off-origin request is refused and recorded, so nothing can fall through to live data.
  */
-export async function openPage(browser, { origin, files, now = START.now, frozen = true, served = {}, viewport = { width: 1440, height: 900 }, colorScheme = 'light', scale = 1, timeZone = START.timeZone }) {
-  const context = await browser.newContext({ viewport, timezoneId: timeZone, locale: START.locale, colorScheme, deviceScaleFactor: scale, serviceWorkers: 'block' });
+export async function openPage(browser, { origin, files, now = START.now, frozen = true, served = {}, viewport = { width: 1440, height: 900 }, colorScheme = 'light', scale = 1, touch = false, timeZone = START.timeZone }) {
+  const context = await browser.newContext({ viewport, timezoneId: timeZone, locale: START.locale, colorScheme, deviceScaleFactor: scale, ...(touch ? { hasTouch: true, isMobile: true } : {}), serviceWorkers: 'block' });
   const observed = [];
   const refused = [];
   const problems = [];
@@ -75,7 +75,7 @@ export async function openPage(browser, { origin, files, now = START.now, frozen
   const pending = [];
   page.on('response', (response) => {
     const name = Object.keys(SOURCES).find((key) => SOURCES[key] === response.url().split('?')[0]);
-    if (name && files?.[name]) pending.push(response.body().then((body) => observed.push({ inputName: name, snapshotId: files[name].snapshotId, observedDigest: digest(body), matches: digest(body) === files[name].digest })));
+    if (name && files?.[name]) pending.push(response.body().then((body) => observed.push({ inputName: name, snapshotId: files[name].snapshotId, observedDigest: digest(body), matches: digest(body) === files[name].digest }), (error) => { if (!page.isClosed()) throw error; }));
   });
   if (frozen) await page.clock.setFixedTime(new Date(now));
   else { await page.clock.install({ time: new Date(Date.parse(now) - 60000) }); await page.clock.pauseAt(new Date(now)); }

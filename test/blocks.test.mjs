@@ -118,6 +118,7 @@ test("tags collapse only when asked", () => {
 test("sub-technologies can be reached without hovering", () => {
   const technology = { id: "t", label: "ORM", subTechnologies: ["Dapper"] };
   assert.match(render(blocks.TechStack, { technologies: [technology] }), /tabindex="0"/);
+  assert.match(render(blocks.TechStack, { technologies: [{ ...technology, subTechnologies: ["Dapper", "TypeORM"] }] }), /<p class="szd-portfolio-technology-more-title" aria-hidden="true">ORM<\/p><ul class="szd-portfolio-technology-names"><li>Dapper<\/li><li>TypeORM<\/li><\/ul>/);
   assert.doesNotMatch(render(blocks.TechStack, { technologies: [{ ...technology, link: { label: "ORM", href: "/x" } }] }), /tabindex/, "a linked one is focusable already");
   assert.doesNotMatch(render(blocks.TechStack, { technologies: [{ ...technology, subTechnologies: [] }] }), /tabindex|▼/);
 });
@@ -190,6 +191,7 @@ test("every class, custom property and attribute of the blocks is in the package
   }
   const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
   assert.match(css, /@media \(hover: none\) \{\s*\.szd-portfolio-technology-more \{\s*display: block/);
+  assert.match(css, /\.szd-portfolio-technology:focus-within \.szd-portfolio-technology-more \{\s*display: block/);
 });
 
 test("S24.2 ThemeToggle shows the theme it is given and asks for the other one", () => {

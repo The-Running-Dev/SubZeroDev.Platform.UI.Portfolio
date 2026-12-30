@@ -1,0 +1,20 @@
+/* Mira Vale's theme for Home: warm paper, serif titles, cards side by side and a timeline with a line. */
+.home { display: grid; gap: 3rem; width: 100%; max-width: 64rem; margin-inline: auto; padding-block: 1.5rem; line-height: 1.6; --szd-portfolio-space: 1.25rem; }
+.home a { color: var(--mh-color-link); }
+.home h2 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 400; font-style: italic; }
+.home .szd-portfolio-title { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+.home .szd-portfolio-summary { max-width: 34rem; color: var(--mh-color-text-muted); font-size: 1.25rem; }
+.home .szd-portfolio-section-nav { gap: 1.25rem; margin-top: -1.5rem; }
+
+.home .szd-portfolio-project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.home .szd-portfolio-project { align-content: start; padding: 1.5rem; border: 1px solid var(--mh-color-rule); border-top: 4px solid var(--mh-color-link); background: color-mix(in srgb, var(--mh-color-link) 5%, var(--mh-color-background)); }
+.home .szd-portfolio-project-title { font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
+.home .szd-portfolio-labels { gap: 0.4rem; font-size: 0.875rem; }
+.home .szd-portfolio-labels > li { padding: 0 0.6rem; border: 1px solid var(--mh-color-rule); border-radius: 1rem; color: var(--mh-color-text-muted); }
+
+.home .szd-portfolio-role-timeline .szd-portfolio-entries { gap: 0; }
+.home .szd-portfolio-role-timeline .szd-portfolio-entries-item { padding-block: 1.25rem; border-top: 1px solid var(--mh-color-rule); }
+.home .szd-portfolio-cv-role .szd-portfolio-entry-title { font-size: 1.25rem; font-weight: 400; }
+.home :is(.szd-portfolio-cv-organization, .szd-portfolio-cv-period) { color: var(--mh-color-text-muted); }
+.home .szd-portfolio-cv-role .szd-portfolio-labels { margin-top: 0.5rem; }
+.home #contact p { margin: 0; }

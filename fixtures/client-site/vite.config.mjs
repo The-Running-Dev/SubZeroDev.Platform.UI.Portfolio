@@ -5,5 +5,5 @@ export default defineConfig({
   base: process.env.CLIENT_BASE ?? '/client-demo/',
   define: { __WORK_PATH__: JSON.stringify(process.env.CLIENT_WORK_PATH ?? '/work') },
   esbuild: { jsx: 'automatic' },
-  build: { manifest: true },
+  build: { manifest: true, rollupOptions: { input: ['index.html', 'plain.html'] } },
 });

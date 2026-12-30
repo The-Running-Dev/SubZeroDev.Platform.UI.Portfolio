@@ -148,6 +148,10 @@
   gap: var(--szd-portfolio-space, 1rem);
 }
 
+.szd-portfolio-project-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
 .szd-portfolio-labels,
 .szd-portfolio-badges,
 .szd-portfolio-section-nav,
@@ -164,22 +168,87 @@
   gap: calc(var(--szd-portfolio-space, 1rem) / 2);
 }
 
-/* Sub-technologies open on hover and on focus. A device without hover shows them all the time. */
+/*
+ * The names under a technology open in a box on hover and on focus. The box stays inside the window where the
+ * browser can anchor it. A device without hover lists the names under the technology all the time.
+ */
+.szd-portfolio-technology {
+  position: relative;
+}
+
+.szd-portfolio-technology-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--szd-portfolio-space, 1rem) / 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .szd-portfolio-technology-more {
   display: none;
+}
+
+.szd-portfolio-technology-more-title {
   margin: 0;
 }
 
-.szd-portfolio-technology:hover .szd-portfolio-technology-more,
-.szd-portfolio-technology:focus .szd-portfolio-technology-more,
-.szd-portfolio-technology:focus-within .szd-portfolio-technology-more {
-  display: block;
+@media not (hover: none) {
+  .szd-portfolio-technology-more {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(20rem, 100vw);
+    padding: calc(var(--szd-portfolio-space, 1rem) / 2);
+    border: 1px solid currentcolor;
+    background: canvas;
+    color: canvastext;
+    pointer-events: none;
+  }
+
+  .szd-portfolio-technology:hover .szd-portfolio-technology-more,
+  .szd-portfolio-technology:focus .szd-portfolio-technology-more,
+  .szd-portfolio-technology:focus-within .szd-portfolio-technology-more {
+    display: block;
+  }
+
+  @supports (anchor-scope: all) {
+    .szd-portfolio-technology {
+      anchor-name: --szd-portfolio-technology;
+      anchor-scope: --szd-portfolio-technology;
+    }
+
+    .szd-portfolio-technology-more {
+      position: fixed;
+      position-anchor: --szd-portfolio-technology;
+      position-try-fallbacks: flip-block;
+      top: calc(anchor(bottom) + 0.5rem);
+      left: auto;
+      justify-self: anchor-center;
+    }
+  }
 }
 
 @media (hover: none) {
   .szd-portfolio-technology-more {
     display: block;
   }
+
+  .szd-portfolio-technology-more-title {
+    display: none;
+  }
+}
+
+.szd-portfolio-category .szd-portfolio-link {
+  display: grid;
+  gap: calc(var(--szd-portfolio-space, 1rem) / 4);
+}
+
+.szd-portfolio-category-description {
+  margin: 0;
 }
 
 .szd-portfolio-tag[data-szd-portfolio-active] {

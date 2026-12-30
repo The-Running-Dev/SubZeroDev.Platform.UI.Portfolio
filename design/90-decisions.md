@@ -1140,6 +1140,33 @@ not open its summary. **neither** — a visitor can't see that there is more.
 
 Reversibility: cheap before publication.
 
+### 2026-12-30 — The names under a technology are a list in a box
+Context: `TechStack` showed the names under a technology, such as Dapper under
+ORM, as one line of text separated by commas. The live Home page shows them as
+labels in a box titled with the technology's name. The live box opens only on
+hover, and tapping a linked technology on a touch screen leaves the page.
+Chosen: a list in a box that opens on hover and on keyboard focus, with the
+technology's name repeated at the top for the eye only. A device without hover
+lists the names under the technology all the time. The owner chose this.
+Rejected:
+- **A separate arrow button that opens the box on touch screens** — the phone
+  page would keep the live length, but the arrow would have to leave the link
+  and every technology would gain a second control.
+- **The line of text** — it does not match the live page.
+Reversibility: moderate. The markup under a technology changes, in an entry
+point that is still a prerelease.
+
+### 2026-12-30 — A long project title on Home wraps, unlike the live page
+Context: S27.5 asks for matching Home screenshots or a recorded, approved
+exception. On the live page a long title in Recent Projects stays on one line
+and pushes the round GitHub link out of the card, where it is cut off.
+Chosen (by the owner): the title wraps, so the whole title and the link stay
+visible at desktop and phone widths. It is named `long-title` in
+`fixtures/evidence/home-record.json`.
+Rejected: **match the live page exactly** — the first recent project's GitHub
+link can't be seen.
+Reversibility: cheap. It is the Portfolio's own styling.
+
 ### 2026-12-30 — Projects matches the live page exactly
 Context: S26.12 asks for matching Projects screenshots or a recorded, approved
 exception. Two differences were offered: a readable Back to Filters in the dark
