@@ -199,7 +199,7 @@ export function validatePortfolioSiteConfigV1(input) {
 
 export async function loadPortfolioConfig(rootDir, configPath) {
   const root = resolve(rootDir); const path = contained(root, configPath); if (!path) throw new BuilderError("config.load_failed", "Configuration escapes root");
-  let module; try { module = await import(`${pathToFileURL(path).href}?build=${Date.now()}`); } catch (cause) { throw new BuilderError("config.load_failed", "Configuration could not load", { cause, path }); }
+  let module; try { module = await import(`${pathToFileURL(path).href}?build=${randomUUID()}`); } catch (cause) { throw new BuilderError("config.load_failed", "Configuration could not load", { cause, path }); }
   const config = module.default ?? module.config; return definePortfolioSite(config);
 }
 

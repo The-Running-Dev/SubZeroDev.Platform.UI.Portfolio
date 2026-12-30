@@ -8,7 +8,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { BuilderError, buildPortfolioSite, checkPortfolioSite, defineSource, mergePortfolioArtifact, previewPortfolioSite, startPortfolioDevServer, validateArtifactRecordV1, validatePortfolioSiteConfigV1, validateProvenanceManifestV1, validateRecoveryRecordV1 } from "../src/builder.js";
+import { BuilderError, buildPortfolioSite, checkPortfolioSite, defineSource, loadPortfolioConfig, mergePortfolioArtifact, previewPortfolioSite, startPortfolioDevServer, validateArtifactRecordV1, validatePortfolioSiteConfigV1, validateProvenanceManifestV1, validateRecoveryRecordV1 } from "../src/builder.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const builderUrl = pathToFileURL(join(root, "src/builder.js")).href;
@@ -542,6 +542,14 @@ test("S18.2 coalesces a burst of changes into one further generation, running on
   assert.equal(globalThis.__szdDevOverlap, false, "no two generations ran concurrently");
   assert.ok(globalThis.__szdDevCalls < 6, `expected the burst to be coalesced, got ${globalThis.__szdDevCalls} generations`);
   delete globalThis.__szdDevCalls; delete globalThis.__szdDevActive; delete globalThis.__szdDevOverlap;
+});
+
+test("S18.2 two loads in the same millisecond each read the current configuration", async (t) => {
+  const dir = await devFixture("Before"); t.after(() => rm(dir, { recursive: true, force: true }));
+  t.mock.method(Date, "now", () => 1);
+  assert.equal((await loadPortfolioConfig(dir, "site.mjs")).metadata.title, "Before");
+  await writeFile(join(dir, "site.mjs"), devConfigSource("After"));
+  assert.equal((await loadPortfolioConfig(dir, "site.mjs")).metadata.title, "After");
 });
 
 test("S18.3 a failing generation is visible through the development error surface and the last complete generation remains served", async (t) => {
