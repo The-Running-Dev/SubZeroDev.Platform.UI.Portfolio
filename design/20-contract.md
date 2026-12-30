@@ -395,6 +395,7 @@ export interface TextSizeControlProps {
   readonly model: TextSizeViewModelV1;
   readonly value: string;
   readonly onChange: (choiceId: string) => void;
+  readonly presentation?: "choices" | "cycle";
 }
 export interface ReaderModeControlProps {
   readonly model: ReaderModeViewModelV1;
@@ -1552,7 +1553,7 @@ source functions, including their fallback, accept this model.
 
 Exported from "./blocks". Every block also accepts the props of `BlockProps`,
 and a CV block those of `CVBlockProps`. All of them are declared in source.
-These are not built yet. S24 adds `ThemeToggle`, and S26 the other three:
+These are not built yet. S26 adds them:
 
 ~~~ts
 export function ProjectHeader(props: BlockProps & {
@@ -1561,11 +1562,6 @@ export function ProjectHeader(props: BlockProps & {
 }): ReactElement;
 export function ProjectStats(props: BlockProps & {
   readonly items: PortfolioViewModelV1["statistics"];
-}): ReactElement;
-export function ThemeToggle(props: BlockProps & {
-  readonly value: "light" | "dark";
-  readonly labels: { readonly light: string; readonly dark: string };
-  readonly onChange: (value: "light" | "dark") => void;
 }): ReactElement;
 // ResultsHeader adds
 readonly backToFilters?: { readonly label: string; readonly onClick: () => void };
@@ -1578,6 +1574,11 @@ readonly backToFilters?: { readonly label: string; readonly onClick: () => void 
 - A choice control holding several values shows the `multiple` label. All
   applied values appear in the active-filter summary.
 - During a search a choice's text shows found of total.
+- `TextSizeControl` shows every size by default. With `presentation: "cycle"` it
+  is one button named with the model's label and the size in use. It asks for
+  the next declared size, and for the first after the last.
+- `ThemeToggle` is one button. Its text is `labels[value]`, so the host decides
+  whether it names the theme in use or what a click does.
 - Control labels have short English defaults and every one can be replaced.
   They name controls; no product copy has a default.
 - Sub-technologies are reachable by keyboard and touch, not only by hover.

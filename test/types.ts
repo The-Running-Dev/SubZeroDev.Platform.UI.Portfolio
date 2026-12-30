@@ -40,7 +40,7 @@ void portfolioModel;
 // Composable UI: a host written in TypeScript needs no cast for any of these.
 import { ComposedPage, composedPageViewModelV1Contract, defineSource, genericProjectsPolicyV1, Projects, selectProjects, validateComposedPageViewModelV1 } from "subzerodev-platform-ui-portfolio";
 import type { ComposedPageViewModelV1, CVRoleV1, CVSectionV1, LinkRenderer, ProjectsActionV1, ProjectsViewModelV1 } from "subzerodev-platform-ui-portfolio";
-import { EducationEntry, FilterBar, ProjectCard, RoleEntry, RoleTimeline, TextSizeControl } from "subzerodev-platform-ui-portfolio/blocks";
+import { EducationEntry, FilterBar, ProjectCard, RoleEntry, RoleTimeline, TextSizeControl, ThemeToggle } from "subzerodev-platform-ui-portfolio/blocks";
 import { createProjectsLocationController } from "subzerodev-platform-ui-portfolio/browser";
 
 declare const renderLink: LinkRenderer;
@@ -67,4 +67,10 @@ RoleEntry({ role, heading: "Work" });
 EducationEntry({ item: { id: "e", institution: "I", qualification: "Q" }, titleField: "qualification" });
 ProjectCard({ project: projects.projects[0]!, headingLevel: 2 });
 defineSource({ id: "page", timing: "browser", provider: capability, validateRaw: (value) => ({ ok: true, value }), project: () => page, viewModel: composedPageViewModelV1Contract });
-void TextSizeControl; void quote; void headedQuote;
+ThemeToggle({ value: "dark", labels: { light: "Light", dark: "Dark" }, onChange: (next: "light" | "dark") => { void next; } });
+// @ts-expect-error a theme is light or dark
+ThemeToggle({ value: "sepia", labels: { light: "Light", dark: "Dark" }, onChange: () => {} });
+TextSizeControl({ model: { version: 1, label: "Size", choices: [], defaultChoiceId: "a" }, value: "a", onChange: () => {}, presentation: "cycle" });
+// @ts-expect-error there are two presentations
+TextSizeControl({ model: { version: 1, label: "Size", choices: [], defaultChoiceId: "a" }, value: "a", onChange: () => {}, presentation: "menu" });
+void quote; void headedQuote;

@@ -141,7 +141,10 @@ renders nothing.
 
 **Projects** — `SearchBox`, `FilterBar`, `ResultsHeader`, `ProjectCard`.
 
-**Reading controls** — `TextSizeControl`, `ReaderModeControl`.
+**Reading controls** — `TextSizeControl`, `ReaderModeControl`, `ThemeToggle`.
+Each shows a value and reports a change; the host keeps the value and saves
+it. `TextSizeControl` shows every size, or one button that moves to the next
+with `presentation="cycle"`. `ThemeToggle` is one button whose text is `labels[value]`.
 
 ```jsx
 import { ProjectCard, RoleEntry } from "subzerodev-platform-ui-portfolio/blocks";

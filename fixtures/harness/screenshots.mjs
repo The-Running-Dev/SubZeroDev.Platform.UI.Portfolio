@@ -1,4 +1,5 @@
 // Takes the reference screenshots: node fixtures/harness/screenshots.mjs --site <built reference>
+// With --menu-fix it takes only the open phone menus, with the live site's pending fix for the cut-off menu applied (Portfolio PR 26).
 // The clock is the snapshot's capture time, so card ages read as they did on the live site.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -10,7 +11,8 @@ const manifest = await readJson('evidence/reference-manifest.json');
 const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
 const badges = await readJson(`baseline/snapshots/${snapshot.id}/badges/index.json`);
 const now = snapshot.inputs[0].capturedAt;
-const folder = `evidence/screenshots/${manifest.id}`;
+const menuFix = process.argv.includes('--menu-fix');
+const folder = `evidence/screenshots/${manifest.id}${menuFix ? '-menu-fix' : ''}`;
 const top = (selector, gap = 0) => async (page) => { await page.evaluate(([target, space]) => { const element = document.querySelector(target); scrollTo({ top: element.getBoundingClientRect().top + scrollY - space, behavior: 'instant' }); }, [selector, gap]); };
 
 const views = [
@@ -28,7 +30,7 @@ const views = [
   { name: 'projects-header-open', path: '/projects', ready: '.projectResults', narrow: true, act: (page) => page.getByRole('button', { name: 'Toggle navigation bar' }).click() },
 ];
 const sizes = [{ width: 1440, height: 900 }, { width: 390, height: 844 }];
-const jobs = sizes.flatMap((viewport) => ['light', 'dark'].flatMap((theme) => views.filter((view) => !view.narrow || viewport.width < 997).map((view) => ({ view, viewport, theme }))));
+const jobs = sizes.flatMap((viewport) => ['light', 'dark'].flatMap((theme) => views.filter((view) => (view.narrow ? viewport.width < 997 : !menuFix)).map((view) => ({ view, viewport, theme }))));
 
 await mkdir(join(root, folder), { recursive: true });
 const browser = await chromium().launch();
@@ -45,6 +47,7 @@ const index = await fromPool(jobs, 4, async ({ view, viewport, theme }) => {
   });
   await page.goto(server.origin + view.path);
   await page.locator(view.ready).first().waitFor();
+  if (menuFix) await page.addStyleTag({ content: '.mh-masthead .navbar.navbar--fixed-top { backdrop-filter: none; }' });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => { document.activeElement?.blur(); });
   await view.act?.(page);

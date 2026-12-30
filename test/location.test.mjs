@@ -114,13 +114,17 @@ test("a failing legacy resolver is reported once and then resolves to nothing", 
   assert.deepEqual([errors.map((error) => error.code), browser.url()], [["location.legacy_failed"], "/projects?tags=ui"]);
 });
 
-test("the platform timer is used by default and is read when an action needs it", async (t) => {
+test("the platform timer is used by default and is read when an action needs it", (t) => {
   const { browser, controller } = start("/projects", { scheduler: undefined });
-  t.mock.timers.enable({ apis: ["setTimeout"] });
+  // Replaced by hand: Node 18.15 has no mock timers.
+  const { setTimeout: platform } = globalThis;
+  const asked = [];
+  globalThis.setTimeout = (callback, delay) => { asked.push({ callback, delay }); return asked.length; };
+  t.after(() => { globalThis.setTimeout = platform; });
   controller.dispatch(tag("data"));
-  t.mock.timers.tick(199);
+  assert.deepEqual(asked.map(({ delay }) => delay), [200]);
   assert.equal(browser.writes.length, 0);
-  t.mock.timers.tick(1);
+  asked[0].callback();
   assert.equal(browser.writes.length, 1);
 });
 

@@ -76,4 +76,11 @@ export function RecentProjects(props: BlockProps & {
   readonly projects: readonly ProjectCardViewModelV1[]; readonly collapsedTagCount?: number;
 }): ReactElement;
 
+// Reading settings. The host keeps the value and saves it.
+/** One button that asks for the other theme. Its text is `labels[value]`. */
+export function ThemeToggle(props: BlockProps & {
+  readonly value: "light" | "dark";
+  readonly labels: { readonly light: string; readonly dark: string };
+  readonly onChange: (value: "light" | "dark") => void;
+}): ReactElement;
 export { ReaderModeControl, TextSizeControl } from "./index.js";

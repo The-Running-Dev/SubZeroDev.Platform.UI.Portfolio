@@ -1,0 +1,87 @@
+/* Portfolio's own page colours, reading sizes and header. The header rules come from the live site's static/themes/portfolio.css. */
+:root, html[data-theme='dark'] {
+  --font-sans: Verdana, Geneva, sans-serif;
+  --bg: #111113;
+  --fg: #f3f1ec;
+  --fg-muted: #9a989f;
+  --rule: #2b2b31;
+  --link: #6fd3ff;
+  --ifm-background-color: var(--bg);
+  --ifm-navbar-background-color: var(--bg);
+  --ifm-font-family-base: var(--font-sans);
+  --ifm-font-color-base: var(--fg);
+  --ifm-heading-color: var(--fg);
+  --ifm-link-color: var(--link);
+  --ifm-line-height-base: 1.65;
+}
+html[data-theme='dark'] { color-scheme: dark; }
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #20242a;
+  --fg-muted: #535b66;
+  --rule: #d5dae0;
+  --link: #006a96;
+}
+body { background: var(--bg); color: var(--fg); }
+
+/* Reading settings: the package sets the attributes, and this site decides what they change. */
+html { font-size: 18px; }
+html[data-szd-portfolio-text-size='small'] { font-size: 16px; }
+html[data-szd-portfolio-text-size='large'] { font-size: 20px; }
+html[data-szd-portfolio-reader-mode='true'] .fixture-content { max-width: 40rem; margin-inline: auto; font-family: Georgia, 'Times New Roman', serif; line-height: 1.8; }
+
+.fixture-content, .site-footer { padding-inline: 1.618rem; }
+.site-footer { padding-block: 1rem; border-top: 1px solid var(--rule); }
+
+/* Docusaurus's navbar inside Masthead's navigation slot. */
+.mh-masthead .navbar.navbar--fixed-top { position: static; box-sizing: content-box; width: 100%; height: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.mh-masthead .navbar__inner { align-items: center; min-height: 2rem; }
+.mh-masthead .navbar__brand { display: none; }
+.mh-masthead .navbar__items { flex-wrap: wrap; gap: clamp(0.5rem, 1.5vw, 0.75rem); }
+.mh-masthead .navbar__link, .mh-masthead .navbar__item {
+  padding: 0;
+  color: var(--mh-color-link);
+  font-family: var(--mh-font-mono);
+  font-size: var(--mh-size-small);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  text-transform: uppercase;
+}
+.mh-masthead .navbar__link:hover, .mh-masthead .navbar__link:focus-visible, .mh-masthead .navbar__link--active { color: var(--mh-color-text); }
+.mh-masthead .navbar__link--active { font-weight: 700; text-decoration: none; }
+.mh-masthead .navbar__toggle { color: var(--mh-color-text); }
+.mh-masthead .navbar__toggle::after { margin-left: 0.55rem; content: 'Explore'; font-family: var(--mh-font-body); font-size: var(--mh-size-small); }
+
+/* The phone menu, as the live site shows it once its cut-off menu is fixed. */
+:root { --menu-shadow: 0 2px 6px rgba(30, 90, 58, 0.15), 0 1px 3px rgba(30, 90, 58, 0.08); --menu-shadow-high: 0 6px 16px rgba(30, 90, 58, 0.18), 0 3px 8px rgba(30, 90, 58, 0.12); --menu-panel: rgba(255, 255, 255, 0.8); }
+html[data-theme='dark'] { --menu-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2); --menu-shadow-high: 0 6px 16px rgba(0, 0, 0, 0.4), 0 3px 8px rgba(0, 0, 0, 0.25); --menu-panel: rgba(15, 23, 42, 0.9); }
+.mh-masthead .navbar-sidebar { background: var(--mh-color-background); box-shadow: var(--menu-shadow-high); }
+.mh-masthead .navbar-sidebar__brand { box-shadow: var(--menu-shadow); }
+.mh-masthead .navbar-sidebar__close g { stroke: var(--fg-muted); }
+.mh-masthead .navbar-sidebar__item.menu { border-radius: 8px; background: var(--menu-panel); box-shadow: var(--menu-shadow); backdrop-filter: blur(8px); }
+.mh-masthead .navbar-sidebar .menu__link { position: relative; margin: 2px 0; padding-block: 0.5rem; border-radius: 6px; color: var(--mh-color-link); font-family: var(--mh-font-body); font-size: var(--mh-size-small); }
+.mh-masthead .navbar-sidebar .menu__link:is(:hover, :focus-visible) { background: transparent; color: var(--mh-color-text); }
+.mh-masthead .navbar-sidebar .menu__link--active { background: transparent; color: var(--mh-color-link); box-shadow: var(--menu-shadow-high); font-weight: 700; }
+.mh-masthead .navbar-sidebar .menu__link--active::before { position: absolute; top: 50%; left: 0; width: 3px; height: 70%; border-radius: 2px; background: var(--link); transform: translateY(-50%); content: ''; }
+.mh-masthead :is(.navbar__toggle, .navbar-sidebar__close, .navbar__link, .menu__link, .reading-controls button):focus-visible { outline: 2px solid var(--mh-color-focus); outline-offset: 2px; }
+@media (max-width: 420px) { .mh-masthead .mh-brand { font-size: 6.4vw; } }
+
+/* The package's controls, drawn as the live site draws its own. The names stay in the page for assistive technology. */
+.reading-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; font-size: 0.8rem; }
+.reading-controls button { display: inline-flex; align-items: center; justify-content: center; min-width: 2.3rem; min-height: 2.3rem; border: 1px solid var(--rule); border-radius: 0.3rem; padding: 0.35rem 0.6rem; background: color-mix(in srgb, var(--fg) 3%, var(--bg)); color: var(--fg); font: inherit; cursor: pointer; }
+.reading-controls button:hover { border-color: var(--fg-muted); }
+.reading-controls .szd-portfolio-text-size-cycle { min-height: 2.52rem; }
+.reading-controls .szd-portfolio-text-size-cycle span { display: inline-flex; align-items: baseline; font-size: 0; }
+.reading-controls .szd-portfolio-text-size-cycle span::before { order: -1; content: 'A'; content: 'A' / ''; font-size: 1.05rem; line-height: 1.65; }
+.reading-controls .szd-portfolio-text-size-cycle span::after { content: 'A'; content: 'A' / ''; font-size: 0.7rem; line-height: 1.65; }
+.reading-controls .szd-portfolio-text-size-cycle[data-szd-portfolio-text-size-value='small'] span::before { font-size: 0.85rem; }
+.reading-controls .szd-portfolio-text-size-cycle[data-szd-portfolio-text-size-value='large'] span::before { font-size: 1.3rem; }
+.reading-controls .szd-portfolio-theme-toggle { font-size: 0; }
+.reading-controls .szd-portfolio-theme-toggle::before { width: 18px; height: 18px; background: currentColor; mask: var(--theme-icon) center / 18px no-repeat; content: ''; }
+.szd-portfolio-theme-toggle[data-szd-portfolio-theme='dark'] { --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M20 14a8.5 8.5 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z'/%3E%3C/svg%3E"); }
+.szd-portfolio-theme-toggle[data-szd-portfolio-theme='light'] { --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'/%3E%3C/svg%3E"); }

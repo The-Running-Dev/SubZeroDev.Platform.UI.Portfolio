@@ -359,7 +359,9 @@ export default definePortfolioSite({
   assert.match(projectsHtml, /szd-portfolio-projects-view/);
 
   // P47: the same files, anchors, internal links and content order as before the composable blocks existed.
-  const files = (await readdir(join(dir, "out"), { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath ?? entry.path, entry.name).slice(join(dir, "out").length + 1).replaceAll("\\", "/")).sort();
+  // Node 18.15 has no recursive readdir.
+  const walk = async (folder) => (await Promise.all((await readdir(folder, { withFileTypes: true })).map((entry) => (entry.isDirectory() ? walk(join(folder, entry.name)) : [join(folder, entry.name)])))).flat();
+  const files = (await walk(join(dir, "out"))).map((file) => file.slice(join(dir, "out").length + 1).replaceAll("\\", "/")).sort();
   const pages = Object.fromEntries(Object.entries({ "/": home, "/cv": cvHtml, "/work": projectsHtml }).map(([route, html]) => {
     const body = html.slice(html.indexOf("<body"));
     return [route, { ids: [...body.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]), links: [...body.matchAll(/\shref="([^"]+)"/g)].map((match) => match[1]), text: body.replace(/<script[\s\S]*?<\/script>/g, "").split(/<[^>]+>/).map((part) => part.trim()).filter(Boolean) }];

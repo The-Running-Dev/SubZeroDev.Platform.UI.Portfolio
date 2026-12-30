@@ -1094,4 +1094,20 @@ Rejected: **copying the zeros** — it matches the reference and misleads visito
 
 Reversibility: cheap before publication.
 
+### 2026-12-30 — Text size has an optional one-button form
+
+Context: the package drew text size as one button per size, and Portfolio's
+live header has a single button that moves to the next size. It was the only
+difference left in the closed header (S24.4).
+
+Chosen (by the owner): `TextSizeControl` accepts `presentation: "cycle"`. The
+default stays one button per size, so existing hosts see no change. The button's
+name comes from the model's own labels, so the package adds no wording.
+
+Rejected: **three buttons in Portfolio's header** — it needs no new prop and
+changes how the header looks. **a button of the site's own** — each site with
+this header would repeat it.
+
+Reversibility: cheap before publication.
+
 ## Open
