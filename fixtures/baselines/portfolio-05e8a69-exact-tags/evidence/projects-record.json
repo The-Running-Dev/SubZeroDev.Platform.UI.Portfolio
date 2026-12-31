@@ -1,0 +1,919 @@
+{
+ "version": 1,
+ "referenceId": "portfolio-05e8a69-exact-tags",
+ "snapshotId": "portfolio-2026-12-31",
+ "items": [
+  {
+   "id": "client/cards/every-tag",
+   "result": "pass",
+   "detail": "3 cards"
+  },
+  {
+   "id": "client/clear-all",
+   "result": "pass",
+   "detail": "Projects: 3"
+  },
+  {
+   "id": "client/errors",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/320",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/390",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/768",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/769",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/1440",
+   "result": "pass"
+  },
+  {
+   "id": "client/parts",
+   "result": "pass",
+   "detail": "{\".szd-portfolio-project-header\":1,\".szd-portfolio-project-stats\":1,\".szd-portfolio-search\":1,\".szd-portfolio-filter-bar\":1,\".szd-portfolio-results-header\":1,\".szd-portfolio-project\":3}"
+  },
+  {
+   "id": "client/search/nothing-disabled",
+   "result": "pass",
+   "detail": "\"journal\" Project: 1"
+  },
+  {
+   "id": "client/search/statistics",
+   "result": "pass",
+   "detail": "Total 3"
+  },
+  {
+   "id": "client/several-values",
+   "result": "pass",
+   "detail": "Multiple: Studio,branding,editorial"
+  },
+  {
+   "id": "client/statistics/without-a-clock",
+   "result": "pass",
+   "detail": "Total 3"
+  },
+  {
+   "id": "portfolio/cards/closed",
+   "result": "pass",
+   "detail": "48 cards"
+  },
+  {
+   "id": "portfolio/cards/open",
+   "result": "pass",
+   "detail": "SubZeroDev.PluginKit: 12 tags, \"View less: SubZeroDev.PluginKit\""
+  },
+  {
+   "id": "portfolio/cards/stay-open",
+   "result": "pass",
+   "detail": "place 35, then 9, then filtered out, then 35"
+  },
+  {
+   "id": "portfolio/clear-all/absent",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/errors",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/320",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/390",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/768",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/769",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/1440",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/parts",
+   "result": "pass",
+   "detail": "{\".szd-portfolio-project-header\":1,\".szd-portfolio-project-stats\":1,\".szd-portfolio-search\":1,\".szd-portfolio-filter-bar\":1,\".szd-portfolio-results-header\":1,\".szd-portfolio-project\":48}"
+  },
+  {
+   "id": "portfolio/screenshot/projects-default-390x844-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-default-390x844-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-default-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-default-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-empty-390x844-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-empty-390x844-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-empty-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-empty-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-expanded-390x844-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-expanded-390x844-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-expanded-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-expanded-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-selected-390x844-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-selected-390x844-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-selected-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/projects-selected-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/search/cleared",
+   "result": "pass",
+   "detail": "Projects: 91; the search box has the focus"
+  },
+  {
+   "id": "portfolio/search/docker/disabled",
+   "result": "pass",
+   "detail": "Updated,Categories,Technologies; every card tag"
+  },
+  {
+   "id": "portfolio/search/docker/found-counts",
+   "result": "pass",
+   "detail": "34 counts"
+  },
+  {
+   "id": "portfolio/search/docker/statistics",
+   "result": "pass",
+   "detail": "Total 91, Recent 48, Technologies 22, Average Age 3y"
+  },
+  {
+   "id": "portfolio/search/focused-on-arrival",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/search/nothing here/disabled",
+   "result": "pass",
+   "detail": "Updated,Categories,Technologies; every card tag"
+  },
+  {
+   "id": "portfolio/search/nothing here/found-counts",
+   "result": "pass",
+   "detail": "34 counts"
+  },
+  {
+   "id": "portfolio/search/nothing here/statistics",
+   "result": "pass",
+   "detail": "Total 91, Recent 48, Technologies 22, Average Age 3y"
+  },
+  {
+   "id": "portfolio/search/react/disabled",
+   "result": "pass",
+   "detail": "Updated,Categories,Technologies; every card tag"
+  },
+  {
+   "id": "portfolio/search/react/found-counts",
+   "result": "pass",
+   "detail": "34 counts"
+  },
+  {
+   "id": "portfolio/search/react/statistics",
+   "result": "pass",
+   "detail": "Total 91, Recent 48, Technologies 22, Average Age 3y"
+  },
+  {
+   "id": "portfolio/search/Subzero/disabled",
+   "result": "pass",
+   "detail": "Updated,Categories,Technologies; every card tag"
+  },
+  {
+   "id": "portfolio/search/Subzero/found-counts",
+   "result": "pass",
+   "detail": "34 counts"
+  },
+  {
+   "id": "portfolio/search/Subzero/statistics",
+   "result": "pass",
+   "detail": "Total 91, Recent 48, Technologies 22, Average Age 3y"
+  },
+  {
+   "id": "portfolio/several-values",
+   "result": "pass",
+   "detail": "Multiple: Docker,React"
+  },
+  {
+   "id": "portfolio/statistics/shown",
+   "result": "pass",
+   "detail": "Total 91, Recent 48, Technologies 22, Average Age 3y"
+  },
+  {
+   "id": "portfolio/tags/groups",
+   "result": "pass",
+   "detail": "Popular: 62, Common: 37, Less common: 137"
+  },
+  {
+   "id": "portfolio/time-zone/badge",
+   "result": "pass",
+   "detail": "UTC: after, Asia/Tokyo: after, America/New_York: after"
+  },
+  {
+   "id": "portfolio/time-zone/date-filter",
+   "result": "pass",
+   "detail": "UTC: 2 in Most Recent, Asia/Tokyo: 3 in Most Recent, America/New_York: 3 in All Time"
+  },
+  {
+   "id": "portfolio/whole-page/category-390-dark",
+   "result": "pass",
+   "detail": "88 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/category-390-light",
+   "result": "pass",
+   "detail": "88 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/category-1440-dark",
+   "result": "pass",
+   "detail": "88 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/category-1440-light",
+   "result": "pass",
+   "detail": "88 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/default-390-dark",
+   "result": "pass",
+   "detail": "446 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/default-390-light",
+   "result": "pass",
+   "detail": "446 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/default-1440-dark",
+   "result": "pass",
+   "detail": "446 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/default-1440-light",
+   "result": "pass",
+   "detail": "446 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/empty-390-dark",
+   "result": "pass",
+   "detail": "15 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/empty-390-light",
+   "result": "pass",
+   "detail": "15 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/empty-1440-dark",
+   "result": "pass",
+   "detail": "15 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/empty-1440-light",
+   "result": "pass",
+   "detail": "15 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/search-390-dark",
+   "result": "pass",
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/search-390-light",
+   "result": "pass",
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/search-1440-dark",
+   "result": "pass",
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/search-1440-light",
+   "result": "pass",
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/tag-390-dark",
+   "result": "pass",
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/tag-390-light",
+   "result": "pass",
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/tag-1440-dark",
+   "result": "pass",
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/tag-1440-light",
+   "result": "pass",
+   "detail": "151 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/unmatched-technology-390-dark",
+   "result": "pass",
+   "detail": "14 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/unmatched-technology-390-light",
+   "result": "pass",
+   "detail": "14 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/unmatched-technology-1440-dark",
+   "result": "pass",
+   "detail": "14 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "portfolio/whole-page/unmatched-technology-1440-light",
+   "result": "pass",
+   "detail": "14 texts and 4 drop-downs match, no pixel differs"
+  },
+  {
+   "id": "recorded/B1",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/B2",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/B3",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/B4",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/B5",
+   "result": "pass",
+   "detail": "2 checkpoints; known differences: older-count"
+  },
+  {
+   "id": "recorded/B6",
+   "result": "pass",
+   "detail": "2 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/B7/below-half",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/B7/half",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/B7/undated",
+   "result": "pass",
+   "detail": "1 checkpoints"
+  },
+  {
+   "id": "recorded/G1/frontend-child",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: search-and-updated-writes"
+  },
+  {
+   "id": "recorded/G1/tooling-child",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/G2",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: colliding-tags, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/G2/any-tagged",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/G3",
+   "result": "pass",
+   "detail": "6 checkpoints"
+  },
+  {
+   "id": "recorded/G3/search",
+   "result": "pass",
+   "detail": "5 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/G3/search-disabled",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/G4/delayed-write",
+   "result": "pass",
+   "detail": "5 checkpoints; known differences: found-counts, fragment-dropped"
+  },
+  {
+   "id": "recorded/G4/traversal",
+   "result": "pass",
+   "detail": "7 checkpoints; known differences: fragment-dropped"
+  },
+  {
+   "id": "recorded/L1/all",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/all-dates",
+   "result": "pass",
+   "detail": "2 checkpoints; known differences: all-dates-token"
+  },
+  {
+   "id": "recorded/L1/all-tags",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/bare-category",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/category-name",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/child",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/encoded-category",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/encoded-category-name",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/encoded-child",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/encoded-tag",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/encoded-tag-space",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/encoded-tag-words",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/mixed-case-category",
+   "result": "pass",
+   "detail": "2 checkpoints; known differences: arrival-rewrite"
+  },
+  {
+   "id": "recorded/L1/mixed-case-category-name",
+   "result": "pass",
+   "detail": "2 checkpoints; known differences: prefix-case"
+  },
+  {
+   "id": "recorded/L1/mixed-case-child",
+   "result": "pass",
+   "detail": "2 checkpoints; known differences: mixed-case-child"
+  },
+  {
+   "id": "recorded/L1/mixed-case-tag",
+   "result": "pass",
+   "detail": "2 checkpoints; known differences: prefix-case"
+  },
+  {
+   "id": "recorded/L1/most-recent",
+   "result": "pass",
+   "detail": "2 checkpoints; known differences: arrival-rewrite"
+  },
+  {
+   "id": "recorded/L1/new-tag",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/new-tag-removed",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/no-filter",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/parent-of-untagged",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/tag",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/unknown-category",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/unknown-category-name",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/unknown-child",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/unknown-parent",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L1/unknown-tag",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L2/cv-technology",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/L2/home-category",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/L2/home-technology-subcategory",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/L2/home-technology-tag",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/L3/disabled",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/L3/toggle",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/L4/replace",
+   "result": "pass",
+   "detail": "8 checkpoints"
+  },
+  {
+   "id": "recorded/L4/reselect",
+   "result": "pass",
+   "detail": "2 checkpoints"
+  },
+  {
+   "id": "recorded/L4/search-none",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/L4/search-outside-category",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/L4/search-outside-tag",
+   "result": "pass",
+   "detail": "4 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/L4/search-untrimmed",
+   "result": "pass",
+   "detail": "4 checkpoints; known differences: found-counts"
+  },
+  {
+   "id": "recorded/L5/all",
+   "result": "pass",
+   "detail": "9 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/L5/all-tags",
+   "result": "pass",
+   "detail": "9 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/L5/category",
+   "result": "pass",
+   "detail": "9 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/L5/child",
+   "result": "pass",
+   "detail": "9 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/L5/missing-filter",
+   "result": "pass",
+   "detail": "9 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/L5/no-recent",
+   "result": "pass",
+   "detail": "5 checkpoints; known differences: found-counts, older-count"
+  },
+  {
+   "id": "recorded/L5/older-than-recent",
+   "result": "pass",
+   "detail": "6 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/L5/tag",
+   "result": "pass",
+   "detail": "9 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/L6/arrival-normalization",
+   "result": "pass",
+   "detail": "3 checkpoints; known differences: fragment-dropped, arrival-rewrite"
+  },
+  {
+   "id": "recorded/L6/search-and-updated",
+   "result": "pass",
+   "detail": "5 checkpoints; known differences: found-counts, search-and-updated-writes"
+  },
+  {
+   "id": "recorded/L6/timing",
+   "result": "pass",
+   "detail": "6 checkpoints"
+  },
+  {
+   "id": "recorded/L6/traversal",
+   "result": "pass",
+   "detail": "4 checkpoints; known differences: mixed-case-child"
+  },
+  {
+   "id": "recorded/N1/default",
+   "result": "pass",
+   "detail": "1 checkpoints"
+  },
+  {
+   "id": "recorded/N1/frontend",
+   "result": "pass",
+   "detail": "1 checkpoints"
+  },
+  {
+   "id": "recorded/N2/categories",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N2/categories-again",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N2/tags",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N2/tags-again",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N2/technologies",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N2/technologies-again",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N2/updated",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N2/updated-again",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N3/nonempty-keyboard",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N3/nonempty-pointer",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N3/unmatched-category-keyboard",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N3/unmatched-category-pointer",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N3/unmatched-child-keyboard",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N3/unmatched-child-pointer",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N3/unmatched-parent-keyboard",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "recorded/N3/unmatched-parent-pointer",
+   "result": "pass",
+   "detail": "3 checkpoints"
+  },
+  {
+   "id": "reference/time-zone/badge",
+   "result": "pass",
+   "detail": "UTC: after, Asia/Tokyo: after, America/New_York: after"
+  },
+  {
+   "id": "reference/time-zone/date-filter",
+   "result": "pass",
+   "detail": "UTC: 2 in Most Recent, Asia/Tokyo: 3 in Most Recent, America/New_York: 3 in All Time"
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "projects-default-1440x900-light.png",
+   "digest": "sha256:85452376bfd2e3477ed622e647f7fec0eaf3b13ae5383ba223d95ec4ec9560b3"
+  },
+  {
+   "file": "projects-selected-1440x900-light.png",
+   "digest": "sha256:68b7347c40bf52045ab82ac56b7c8779642395b7b4411da3393bba0f8e04b596"
+  },
+  {
+   "file": "projects-empty-1440x900-light.png",
+   "digest": "sha256:ba2d5ed840f7e170d89f21d27ea7c8e4d7b7eaa55ddd27ee5d7ac53f4bd22f45"
+  },
+  {
+   "file": "projects-expanded-1440x900-light.png",
+   "digest": "sha256:698e31ab648aa11a337a841195267f8c660f25a8ba31084be5ec91589c5b4339"
+  },
+  {
+   "file": "projects-default-1440x900-dark.png",
+   "digest": "sha256:e5bd39acfe8067f0097a01f8de474c8d8788eac2890a2164ace8c4f0c0f518bd"
+  },
+  {
+   "file": "projects-selected-1440x900-dark.png",
+   "digest": "sha256:6559472eb9a6dc05ebeb235b44e33e212eee34bbea4ce3fe4da78a280d9f819a"
+  },
+  {
+   "file": "projects-empty-1440x900-dark.png",
+   "digest": "sha256:ea72b69b12733065b855ad24fb6bdf0ff6ede0b88bae9c4a9feeb9977a79febf"
+  },
+  {
+   "file": "projects-expanded-1440x900-dark.png",
+   "digest": "sha256:a535f6816eb2352af22da103c26c152ed4c42b15a0f3f749dd2e82ee49b62369"
+  },
+  {
+   "file": "projects-default-390x844-light.png",
+   "digest": "sha256:5d8c4ab31f578bdd5c2fce63e84f8e8543b89f579f5604cd38642f6c93669ac0"
+  },
+  {
+   "file": "projects-selected-390x844-light.png",
+   "digest": "sha256:08a955806a10a6ea8797bffdd44fdf8b35c1af6ffc676273aa7206d600f77067"
+  },
+  {
+   "file": "projects-empty-390x844-light.png",
+   "digest": "sha256:214d8715d22a93ad8383066e2f0ecd81832a550da36a40e8e69cfa8b39986672"
+  },
+  {
+   "file": "projects-expanded-390x844-light.png",
+   "digest": "sha256:56d4cf15b9a5bae2751cccbb28186993e5fca518e2b15ce94925117611a28e92"
+  },
+  {
+   "file": "projects-default-390x844-dark.png",
+   "digest": "sha256:57cdb9a489ae135ff5e3e24dcf97902125289411c3b883c788cea2a0d3738041"
+  },
+  {
+   "file": "projects-selected-390x844-dark.png",
+   "digest": "sha256:b25d647916e340d6ef04108b07ce3a4b608816df3e60d4685d0e5fd38f20dbff"
+  },
+  {
+   "file": "projects-empty-390x844-dark.png",
+   "digest": "sha256:056ce5751ba01c4c6a6dde2a4592c1c3f7d782ee3f2785014cdc14c2941a2330"
+  },
+  {
+   "file": "projects-expanded-390x844-dark.png",
+   "digest": "sha256:e773cd4369c502d0b4660d7a5d9998ac2032af9a24c09c0c76e8bff4b8c733b7"
+  }
+ ]
+}

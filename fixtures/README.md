@@ -6,6 +6,7 @@ Evidence for slices S22 to S28. Nothing here is packed: `package.json` ships `sr
 | Folder | Holds |
 | --- | --- |
 | `baseline/snapshots` | the frozen public data and the CV badge images |
+| `baselines` | the records of each later reference, in the same layout as `evidence` and `expected` |
 | `baseline/builder-output.json` | the builder fixture's files, anchors, links and text before the composable blocks (P47) |
 | `baseline/catalogs` | synthetic catalogs in the reference's own record shape |
 | `client` | the client's one payload and every input the composition cases serve |
@@ -18,6 +19,19 @@ Evidence for slices S22 to S28. Nothing here is packed: `package.json` ships `sr
 | `harness` | the browser harness, the comparisons, the S23 gate and the S24 header and Node 18.15 checks |
 
 `expected/legacy-differences.json` lists every place where the fixture is meant to differ from the reference, or where the reference surprised the plan.
+
+## Baselines
+
+A recorded reference is never edited (P49). A new reference or new data is a new baseline, listed in `harness/baseline.mjs`. The harnesses and the record tests use `current`; `PORTFOLIO_BASELINE=historical` selects the first one.
+
+| Baseline | Reference | Data | Records |
+| --- | --- | --- | --- |
+| `historical` | `portfolio-bcc4f78`, deployed-site parity | `portfolio-2026-12-29` | `evidence`, `expected` |
+| `current` | `portfolio-05e8a69-exact-tags`, pinned reference parity | `portfolio-2026-12-31` | `baselines/portfolio-05e8a69-exact-tags` |
+
+On the deployed site a technology is linked when a tag only contains its name, so some links open an empty Projects page and names of several words are not linked. `historical` records that, including the empty SQL link. The adapter now links a name only when a project carries that exact tag, so `historical` can be checked only from the commit before that change. `current` is not a deployed site: nothing has been deployed with the correction.
+
+To build the `current` reference, follow "Build the reference" with the manifest's values, and apply the `src` changes of Docs-Template commit `e3682b0` to the image's template before the overlay.
 
 ## Commands
 

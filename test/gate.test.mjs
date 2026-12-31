@@ -11,12 +11,13 @@ import { compareCanonical, compareOutline, gateFailures, gateItems } from "../fi
 import { compareRun } from "../fixtures/harness/composition.mjs";
 import { graphProblems } from "../fixtures/harness/import-graph.mjs";
 import { clone, recorded } from "./composable.mjs";
+import { recordPath } from "../fixtures/harness/baseline.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const entries = { ".": "src/index.js", "./blocks": "src/blocks.js", "./browser": "src/browser.js", "./styles.css": "src/styles.css" };
 
 test("S23.22 the stored gate record passes, and a missing, skipped or inconclusive item fails it", async () => {
-  const record = await recorded("evidence/gate-record.json");
+  const record = await recorded(recordPath("evidence/gate-record.json"));
   assert.deepEqual(gateFailures(record), []);
   assert.match(record.tarballDigest, /^sha256:[0-9a-f]{64}$/);
   assert.equal(record.importGraphEvidence.length, 4);

@@ -4,13 +4,14 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { baseline, recordPath, snapshotPath } from './baseline.mjs';
 import { chromium, digest, fromPool, inputs, openPage, readJson, root, serve } from './lib.mjs';
 import { comparePixels } from './pixels.mjs';
 import { buildClient, buildPortfolio, clientInput, pack } from './sites.mjs';
 
 const { values: options } = parseArgs({ options: { work: { type: 'string' }, check: { type: 'boolean', default: false } } });
-const manifest = await readJson('evidence/reference-manifest.json');
-const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
+const manifest = await readJson(recordPath('evidence/reference-manifest.json'));
+const snapshot = await readJson(snapshotPath);
 const now = snapshot.inputs[0].capturedAt;
 const work = options.work ?? await mkdtemp(join(tmpdir(), 'portfolio-header-'));
 const sites = options.work
@@ -179,7 +180,7 @@ async function navigation(name) {
 
 // --- Screenshots (S24.4) ---------------------------------------------------------------
 
-const folder = 'evidence/screenshots/s24-headers';
+const folder = recordPath('evidence/screenshots/s24-headers');
 if (!options.check) { await rm(join(root, folder), { recursive: true, force: true }); await mkdir(join(root, folder), { recursive: true }); }
 const views = Object.entries(hosts).flatMap(([name, host]) => Object.keys(host.pages).flatMap((page) => [wide, narrow].flatMap((viewport) => ['light', 'dark'].flatMap((theme) => [false, ...(viewport === narrow ? [true] : [])].map((menuOpen) => ({ name, page, viewport, theme, menuOpen }))))));
 const shots = await fromPool(views, 4, async ({ name, page: id, viewport, theme, menuOpen }) => {
@@ -194,7 +195,7 @@ const shots = await fromPool(views, 4, async ({ name, page: id, viewport, theme,
   if (!options.check) await writeFile(join(root, folder, file), bytes);
   if (name === 'portfolio') {
     const shot = `${viewport.width}x${viewport.height}-${theme}.png`;
-    const reference = await readFile(join(root, 'evidence/screenshots', menuOpen ? `${manifest.id}-menu-fix/${id}-header-open-${shot}` : `${manifest.id}/${id === 'cv' ? 'cv-section-navigation' : `${id}-default`}-${shot}`));
+    const reference = await readFile(join(root, recordPath('evidence/screenshots'), menuOpen && baseline.menuFixApart ? `${manifest.id}-menu-fix/${id}-header-open-${shot}` : `${manifest.id}/${menuOpen ? `${id}-header-open` : id === 'cv' ? 'cv-section-navigation' : `${id}-default`}-${shot}`));
     // Beside the open menu lies the page itself, which later slices style.
     const columns = menuOpen ? await page.locator(host.menu).evaluate((menu) => Math.floor(menu.getBoundingClientRect().right)) : viewport.width;
     const match = await comparePixels(page, reference, bytes, columns, menuOpen ? viewport.height : height);
@@ -209,6 +210,6 @@ await browser.close();
 await Promise.all(Object.values(servers).map((server) => server.close()));
 if (!options.work) await rm(work, { recursive: true, force: true });
 items.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
-if (!options.check) await writeFile(join(root, 'evidence/header-record.json'), `${JSON.stringify({ version: 1, referenceId: manifest.id, items, screenshots: shots }, null, 1)}\n`);
+if (!options.check) await writeFile(join(root, recordPath('evidence/header-record.json')), `${JSON.stringify({ version: 1, referenceId: manifest.id, items, screenshots: shots }, null, 1)}\n`);
 console.log(problems.length ? problems.join('\n') : `Header checks pass: ${items.length} items.`);
 process.exitCode = problems.length ? 1 : 0;

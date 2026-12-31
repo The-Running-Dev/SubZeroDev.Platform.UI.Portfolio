@@ -5,9 +5,10 @@ import test from "node:test";
 import { expectedLegacy, foundCounts, observedLegacy } from "../fixtures/harness/legacy-expected.mjs";
 import { legacyCases } from "../fixtures/harness/legacy-cases.mjs";
 import { recorded } from "./composable.mjs";
+import { recordPath } from "../fixtures/harness/baseline.mjs";
 
-const record = await recorded("evidence/projects-record.json");
-const folder = new URL("../fixtures/evidence/screenshots/s26-projects/", import.meta.url);
+const record = await recorded(recordPath("evidence/projects-record.json"));
+const folder = new URL(`../fixtures/${recordPath("evidence/screenshots/s26-projects")}/`, import.meta.url);
 const passed = (items, id) => items.some((item) => item.id === id && item.result === "pass");
 
 test("S26.1 to S26.8 and S26.10 to S26.13 the stored Projects record passes and covers every case, size and theme", () => {
@@ -25,7 +26,7 @@ test("S26.1 to S26.8 and S26.10 to S26.13 the stored Projects record passes and 
 });
 
 test("S26.9 every independent case passes in the gate", async () => {
-  const gate = await recorded("evidence/gate-record.json");
+  const gate = await recorded(recordPath("evidence/gate-record.json"));
   const ids = (await Promise.all(["U", "D", "C", "H", "G"].map((name) => recorded(`expected/canonical/${name}.json`)))).flat().map((item) => item.id);
   assert.ok(ids.length > 50);
   assert.deepEqual([...ids, "C14/external", "C14/fragment", "G4"].filter((id) => !passed(gate.items, id)), []);
@@ -43,7 +44,7 @@ test("S26.12 every Projects screenshot is the recorded one", async () => {
 });
 
 test("S26.8 a recorded case accepts a difference only where it is named", async () => {
-  const [all, differences, comparisons, catalog] = await Promise.all([recorded("expected/legacy/L4.json"), recorded("expected/legacy-differences.json"), recorded("expected/comparisons.json"), recorded("baseline/catalogs/four.json")]);
+  const [all, differences, comparisons, catalog] = await Promise.all([recorded(recordPath("expected/legacy/L4.json")), recorded("expected/legacy-differences.json"), recorded("expected/comparisons.json"), recorded("baseline/catalogs/four.json")]);
   const live = all.find((item) => item.id === "L4/search-outside-category");
   const kinds = comparisons[`legacy:${live.id}`];
   const seen = (named) => expectedLegacy(live, kinds, { catalog, differences: named }).checkpoints[1].choiceFoundCounts;

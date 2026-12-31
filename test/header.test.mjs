@@ -3,9 +3,10 @@ import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { recorded } from "./composable.mjs";
+import { recordPath } from "../fixtures/harness/baseline.mjs";
 
-const record = await recorded("evidence/header-record.json");
-const folder = new URL("../fixtures/evidence/screenshots/s24-headers/", import.meta.url);
+const record = await recorded(recordPath("evidence/header-record.json"));
+const folder = new URL(`../fixtures/${recordPath("evidence/screenshots/s24-headers")}/`, import.meta.url);
 
 test("S24.2 to S24.4 the stored header record passes and covers both sites, sizes and themes", () => {
   assert.deepEqual(record.items.filter((item) => item.result !== "pass"), []);

@@ -3,6 +3,7 @@
 // --check compares a fresh run with the frozen records and writes nothing.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { recordPath, snapshotId } from './baseline.mjs';
 import { chromium, fromPool, inputs, openPage, readJson, root, serve, SOURCES } from './lib.mjs';
 import { checkInputs, compareCases, compareOutline } from './compare.mjs';
 import { legacyCases } from './legacy-cases.mjs';
@@ -10,14 +11,14 @@ import { referenceHost } from './reference-host.mjs';
 import { runCase } from './run-case.mjs';
 import { readOutline, referenceCv, referenceHome } from './outline.mjs';
 
-const SNAPSHOT = 'portfolio-2026-12-29';
+const SNAPSHOT = snapshotId;
 const option = (name) => { const index = process.argv.indexOf(name); return index < 0 ? undefined : process.argv[index + 1]; };
 const site = option('--site');
 const check = process.argv.includes('--check');
 const only = new RegExp(option('--only') ?? '.');
 if (!site) { console.error('Use --site <built reference>.'); process.exit(2); }
 
-const manifest = await readJson('evidence/reference-manifest.json');
+const manifest = await readJson(recordPath('evidence/reference-manifest.json'));
 const lines = (list) => `[\n${list.map((item) => JSON.stringify(item)).join(',\n')}\n]\n`;
 const caseText = ({ checkpoints, ...rest }) => `${JSON.stringify(rest).slice(0, -1)},"checkpoints":[\n${checkpoints.map((item) => JSON.stringify(item)).join(',\n')}\n]}`;
 const pages = { home: { path: '/', ready: '.techItem', spec: referenceHome, required: ['projects.json', 'portfolioData.json'] }, cv: { path: '/cv', ready: '.cv-tech-tag', spec: referenceCv, required: Object.keys(SOURCES) } };
@@ -84,20 +85,20 @@ const m1 = whole && { version: 1, id: 'M1', host: 'reference', referenceId: mani
 const groups = Object.groupBy(records, (record) => /^[A-Z]\d?/.exec(record.id)[0].replace(/^([BNG])\d$/, '$1'));
 if (check) {
   for (const [group, list] of Object.entries(groups)) {
-    const expected = (await readJson(`expected/legacy/${group}.json`)).filter((item) => only.test(item.id));
+    const expected = (await readJson(recordPath(`expected/legacy/${group}.json`))).filter((item) => only.test(item.id));
     failures.push(...compareCases(expected, list));
   }
-  if (m1) { const frozen = await readJson('expected/composition/M1.json'); m1.runs.forEach((run, index) => failures.push(...compareOutline(`M1/${run.id}`, frozen.runs[index].outline, run.outline))); }
+  if (m1) { const frozen = await readJson(recordPath('expected/composition/M1.json')); m1.runs.forEach((run, index) => failures.push(...compareOutline(`M1/${run.id}`, frozen.runs[index].outline, run.outline))); }
 } else if (failures.length === 0) {
-  await mkdir(join(root, 'expected/legacy'), { recursive: true });
-  await mkdir(join(root, 'expected/composition'), { recursive: true });
-  for (const [group, list] of Object.entries(groups)) await writeFile(join(root, `expected/legacy/${group}.json`), `[\n${list.map(caseText).join(',\n')}\n]\n`);
+  await mkdir(join(root, recordPath('expected/legacy')), { recursive: true });
+  await mkdir(join(root, recordPath('expected/composition')), { recursive: true });
+  for (const [group, list] of Object.entries(groups)) await writeFile(join(root, recordPath(`expected/legacy/${group}.json`)), `[\n${list.map(caseText).join(',\n')}\n]\n`);
   if (whole) {
-    await writeFile(join(root, 'expected/composition/M1.json'), `${JSON.stringify(m1, null, 1)}\n`);
-    await writeFile(join(root, 'evidence/reference-links.json'), lines(whole.links));
-    await writeFile(join(root, 'evidence/reference-harness-setup.json'), lines(setups));
+    await writeFile(join(root, recordPath('expected/composition/M1.json')), `${JSON.stringify(m1, null, 1)}\n`);
+    await writeFile(join(root, recordPath('evidence/reference-links.json')), lines(whole.links));
+    await writeFile(join(root, recordPath('evidence/reference-harness-setup.json')), lines(setups));
     uses.sort((a, b) => `${a.caseId} ${a.runId} ${a.inputName}`.localeCompare(`${b.caseId} ${b.runId} ${b.inputName}`));
-    await writeFile(join(root, 'evidence/reference-snapshot-uses.json'), lines(uses));
+    await writeFile(join(root, recordPath('evidence/reference-snapshot-uses.json')), lines(uses));
   }
 }
 for (const failure of failures) console.error(failure);

@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "package": {
+  "name": "subzerodev-platform-ui-portfolio",
+  "version": "0.1.0-beta.1",
+  "license": "MIT",
+  "distTag": "beta"
+ },
+ "archive": {
+  "file": "subzerodev-platform-ui-portfolio-0.1.0-beta.1.tgz",
+  "digest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+  "integrity": "sha512-JLQltjh7ukzFtvntsubnMOaLAnpyC2ijMRFl5tD16+W+XLtpjUxzZaTHTxaUl6Ja4DCvzx7W9a6XCf9BxWVD9w==",
+  "files": [
+   "LICENSE",
+   "README.md",
+   "package.json",
+   "src/blocks.d.ts",
+   "src/blocks.js",
+   "src/browser.d.ts",
+   "src/browser.js",
+   "src/builder.d.ts",
+   "src/builder.js",
+   "src/builder/provenance.json",
+   "src/cli.js",
+   "src/controls.js",
+   "src/data-json.d.ts",
+   "src/data-json.js",
+   "src/elements.js",
+   "src/engine.js",
+   "src/errors.js",
+   "src/index.d.ts",
+   "src/index.js",
+   "src/instants.js",
+   "src/links.js",
+   "src/pages.js",
+   "src/resolution.js",
+   "src/styles.css",
+   "src/validation.js"
+  ]
+ },
+ "reference": {
+  "id": "portfolio-05e8a69-exact-tags",
+  "label": "pinned reference parity"
+ },
+ "results": [
+  {
+   "id": "builder/P47",
+   "criteria": [
+    "S28.3"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "1 tests pass, 0 fail"
+  },
+  {
+   "id": "clean-install",
+   "criteria": [
+    "S28.9"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "0.1.0-beta.1 installs in an empty folder and renders one block and one page with React 19.3.1. sha512-JLQltjh7ukzFtvntsubnMOaLAnpyC2ijMRFl5tD16+W+XLtpjUxzZaTHTxaUl6Ja4DCvzx7W9a6XCf9BxWVD9w=="
+  },
+  {
+   "id": "documentation",
+   "criteria": [
+    "S28.5"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "3 tests pass, 0 fail"
+  },
+  {
+   "id": "dry-run",
+   "criteria": [
+    "S28.7"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "25 files, tag beta, public access"
+  },
+  {
+   "id": "gate",
+   "criteria": [
+    "S28.1"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "Gate passes: 86 items."
+  },
+  {
+   "id": "package/node-18.15-react-18",
+   "criteria": [
+    "S28.2"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "Node v18.15.0, React 18.3.1: installed js-tokens, loose-envify, react, react-dom, scheduler, subzerodev-platform-ui-portfolio; 161 tests pass."
+  },
+  {
+   "id": "package/node-18.15-react-19",
+   "criteria": [
+    "S28.2"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "Node v18.15.0, React 19.2.8: installed react, react-dom, scheduler, subzerodev-platform-ui-portfolio; 161 tests pass."
+  },
+  {
+   "id": "package/react-18-and-19",
+   "criteria": [
+    "S28.2"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "3 tests pass, 0 fail"
+  },
+  {
+   "id": "same-as-source",
+   "criteria": [
+    "S28.1"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "25 files are the repository's"
+  },
+  {
+   "id": "visual/cv",
+   "criteria": [
+    "S28.1",
+    "S28.4"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "CV checks pass: 54 items."
+  },
+  {
+   "id": "visual/header",
+   "criteria": [
+    "S28.1",
+    "S28.4"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "Header checks pass: 64 items."
+  },
+  {
+   "id": "visual/home",
+   "criteria": [
+    "S28.1",
+    "S28.4"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "Home checks pass: 142 items."
+  },
+  {
+   "id": "visual/projects",
+   "criteria": [
+    "S28.1",
+    "S28.4"
+   ],
+   "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+   "result": "pass",
+   "detail": "Projects checks pass: 172 items."
+  }
+ ],
+ "evidence": [
+  {
+   "file": "cv-record.json",
+   "digest": "sha256:ead908bb2b701a7ac57a813178a84322fb9d117d1a60feb76608b1ce63a68fbc"
+  },
+  {
+   "file": "gate-record.json",
+   "digest": "sha256:0d2bf25d7d7554810f4990566992f17fcaeb60d57c883814777e1a4d21e9e54a"
+  },
+  {
+   "file": "header-record.json",
+   "digest": "sha256:f0f87b09a4837c9da5b8a2a2eb33b45a517c997e003a8af71b7e28647992212b"
+  },
+  {
+   "file": "home-record.json",
+   "digest": "sha256:9f6d465f4ababf43f8a40f9fec85aec04c2f6d762c729eb74ae5a7eccfbe8ffd"
+  },
+  {
+   "file": "projects-record.json",
+   "digest": "sha256:59a7837de4652991e5bb9562abb967310662e2e8678fd4af778be6a094a0f4c5"
+  }
+ ],
+ "published": false
+}

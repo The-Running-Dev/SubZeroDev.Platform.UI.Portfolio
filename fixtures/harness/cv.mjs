@@ -5,14 +5,16 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { recordPath, snapshotPath } from './baseline.mjs';
 import { chromium, digest, fromPool, inputs, openPage, readJson, root, serve } from './lib.mjs';
 import { comparePixels } from './pixels.mjs';
 import { buildClient, buildPortfolio, clientInput, pack } from './sites.mjs';
+import { hosts, isTagLink, projectsOf, wrongByKeyboard, wrongDirectViews } from './tag-links.mjs';
 
 const { values: options } = parseArgs({ options: { work: { type: 'string' }, site: { type: 'string' }, check: { type: 'boolean', default: false } } });
 if (!options.check && !options.site) throw new Error('Writing the record needs --site <built reference>. Use --check to compare without it.');
-const manifest = await readJson('evidence/reference-manifest.json');
-const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
+const manifest = await readJson(recordPath('evidence/reference-manifest.json'));
+const snapshot = await readJson(snapshotPath);
 const badges = await readJson(`baseline/snapshots/${snapshot.id}/badges/index.json`);
 const now = snapshot.inputs[0].capturedAt;
 const work = options.work ?? await mkdtemp(join(tmpdir(), 'portfolio-cv-'));
@@ -53,7 +55,7 @@ async function open(name, { viewport = wide, theme = 'light' } = {}) {
 
 // --- The live page, screenshot by screenshot and text by text (S25.6) ----------------------
 
-const folder = 'evidence/screenshots/s25-cv';
+const folder = recordPath('evidence/screenshots/s25-cv');
 if (!options.check) { await rm(join(root, folder), { recursive: true, force: true }); await mkdir(join(root, folder), { recursive: true }); }
 const views = [wide, narrow].flatMap((viewport) => ['light', 'dark'].flatMap((theme) => ['section-navigation', 'side-dates', 'about'].map((view) => ({ view, viewport, theme }))));
 const shots = await fromPool(views, 4, async ({ view, viewport, theme }) => {
@@ -65,7 +67,7 @@ const shots = await fromPool(views, 4, async ({ view, viewport, theme }) => {
   const bytes = await page.screenshot({ caret: 'hide', animations: 'disabled' });
   if (!options.check) await writeFile(join(root, folder, file), bytes);
   if (name === 'portfolio') {
-    const reference = await readFile(join(root, 'evidence/screenshots', manifest.id, `cv-${view}-${viewport.width}x${viewport.height}-${theme}.png`));
+    const reference = await readFile(join(root, recordPath('evidence/screenshots'), manifest.id, `cv-${view}-${viewport.width}x${viewport.height}-${theme}.png`));
     const match = await comparePixels(page, reference, bytes, viewport.width, viewport.height);
     // The first role's place is the only one that does not fit. Its dates, place and title are the whole of that exception.
     const area = viewport === narrow && view === 'side-dates' ? await page.evaluate(() => { const role = document.querySelector('.szd-portfolio-cv-role'); return [role.getBoundingClientRect().top, role.querySelector('.szd-portfolio-cv-organization').getBoundingClientRect().top]; }) : [0, 0];
@@ -170,6 +172,42 @@ async function portfolioPage() {
   await context.close();
 }
 
+// --- Every technology tag: where it goes, and which are plain text -----------------------------
+
+const technologyTags = { portfolio: '.szd-portfolio-cv-technologies li', reference: '.cv-wrap .cv-tech-tag' };
+async function tagsOf(name, size) {
+  const { page, context } = await open(name, size);
+  const found = await page.locator(technologyTags[name]).evaluateAll((all) => all.map((item) => [item.textContent.trim(), (item.matches('a') ? item : item.querySelector('a'))?.getAttribute('href') ?? null]));
+  await context.close();
+  return found;
+}
+const sorted = (list) => list.map((item) => JSON.stringify(item)).sort().join();
+async function technologyLinks() {
+  const catalog = projectsOf((await inputs(snapshot.id))['projects.json'].bytes);
+  const keys = new Set(catalog.flatMap((project) => project.tags ?? []).map((tag) => tag.toLowerCase().replace(/\s+/g, '-')));
+  const own = await tagsOf('portfolio');
+  const hrefs = [...new Set(own.map(([, href]) => href).filter(Boolean))];
+  const linked = own.filter(([, href]) => href);
+  const misjudged = own.filter(([label, href]) => keys.has(label.toLowerCase().replace(/\s+/g, '-')) !== Boolean(href));
+  check('portfolio/tags/linked-only-with-the-exact-tag', own.length > 0 && misjudged.length === 0 && hrefs.every(isTagLink), misjudged.length ? JSON.stringify(misjudged.slice(0, 8)) : `${hrefs.length} destinations, ${linked.length} links, ${own.length - linked.length} technologies as text`);
+  check('portfolio/tags/ops-is-text', own.some(([label, href]) => label === 'Ops' && !href), JSON.stringify(own.filter(([label]) => label === 'Ops')));
+  for (const viewport of [wide, narrow]) for (const theme of ['light', 'dark']) {
+    const seen = await tagsOf('portfolio', { viewport, theme });
+    check(`portfolio/tags/same-${viewport.width}-${theme}`, sorted(seen) === sorted(own), `${seen.length} technologies`);
+  }
+  if (options.site) {
+    const live = await tagsOf('reference');
+    check('portfolio/tags/as-reference', sorted(live) === sorted(own), `${live.length} in the reference, ${own.length} here`);
+  }
+  const { page, context } = await open('portfolio');
+  const first = page.locator(`${technologyTags.portfolio} a`).first();
+  const keyboard = await wrongByKeyboard(page, hosts.portfolio, first, catalog);
+  check('portfolio/tags/keyboard', keyboard.length === 0, keyboard.join('; '));
+  const direct = await wrongDirectViews(page, hosts.portfolio, servers.portfolio.origin, hrefs, catalog);
+  check('portfolio/tags/destinations', direct.length === 0, direct.length ? direct.slice(0, 5).join('; ') : `${hrefs.length} destinations list exactly the projects with the tag`);
+  await context.close();
+}
+
 // --- The client's short CV (S25.5) and its pages at every width -----------------------------
 
 async function clientPage() {
@@ -209,13 +247,13 @@ async function fits(name, width) {
 }
 
 const run = (id, action) => action().catch((error) => check(`${id}/stopped`, false, error.message));
-await Promise.all([run('portfolio', portfolioPage), run('client', clientPage)]);
+await Promise.all([run('portfolio', portfolioPage), run('portfolio/tags', technologyLinks), run('client', clientPage)]);
 await fromPool(['portfolio', 'client'].flatMap((name) => [320, 390, 768, 769, 1440].map((width) => [name, width])), 4, ([name, width]) => run(`${name}/fits/${width}`, () => fits(name, width)));
 if (options.site) await fromPool([wide, narrow].flatMap((viewport) => ['light', 'dark'].map((theme) => [viewport, theme])), 2, ([viewport, theme]) => run('portfolio/whole-page', () => wholePage(viewport, theme)));
 await browser.close();
 await Promise.all(Object.values(servers).map((server) => server.close()));
 if (!options.work) await rm(work, { recursive: true, force: true });
 items.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
-if (!options.check) await writeFile(join(root, 'evidence/cv-record.json'), `${JSON.stringify({ version: 1, referenceId: manifest.id, snapshotId: snapshot.id, exceptions, items, screenshots: shots }, null, 1)}\n`);
+if (!options.check) await writeFile(join(root, recordPath('evidence/cv-record.json')), `${JSON.stringify({ version: 1, referenceId: manifest.id, snapshotId: snapshot.id, exceptions, items, screenshots: shots }, null, 1)}\n`);
 console.log(problems.length ? problems.join('\n') : `CV checks pass: ${items.length} items.`);
 process.exitCode = problems.length ? 1 : 0;

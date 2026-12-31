@@ -1206,4 +1206,21 @@ Rejected: **write the version in the source at each release** — two copies tha
 can differ.
 Reversibility: cheap.
 
+### 2026-12-31 — A tag link needs the exact tag
+Context: the Portfolio adapter copied the live site's rule, which links a name
+when any tag contains it. The Projects filter matches a whole tag. `Ops` opened
+an empty page, and names of several words had no link. Projects matches the live
+page, with this link kept broken on purpose for parity.
+Chosen (by the owner): correct the link rule in Docs-Template and in the
+adapter, with the same tag key on both sides. The corrected state is a second
+baseline: a locally built reference, labelled pinned reference parity, on the
+data published on 2026-12-30. The first baseline is left as recorded.
+Rejected:
+- **Keep parity with the deployed site** — it keeps links that open nothing.
+- **Re-record the first baseline** — P49, and it would hide what the deployed
+  site did.
+- **A SQL alias or fuzzy matching** — a link would promise projects that do not
+  carry the tag.
+Reversibility: cheap.
+
 ## Open

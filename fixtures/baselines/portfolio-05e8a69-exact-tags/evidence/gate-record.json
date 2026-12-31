@@ -1,0 +1,1644 @@
+{
+ "version": 1,
+ "referenceId": "portfolio-05e8a69-exact-tags",
+ "snapshotIds": [
+  "catalog:dates",
+  "catalog:four",
+  "catalog:four-new-tag",
+  "catalog:four-new-tag-removed",
+  "catalog:g1",
+  "catalog:g2",
+  "portfolio-2026-12-31"
+ ],
+ "snapshotUses": [
+  {
+   "caseId": "D1/invalid",
+   "runId": "package",
+   "snapshotId": "catalog:dates",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:26d324fe47d74c7d37edfaaff60794e185cf95526284b0e7a0befb14246510c9"
+  },
+  {
+   "caseId": "D1/invalid",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "D1/invalid",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "D1/missing",
+   "runId": "package",
+   "snapshotId": "catalog:dates",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:26d324fe47d74c7d37edfaaff60794e185cf95526284b0e7a0befb14246510c9"
+  },
+  {
+   "caseId": "D1/missing",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "D1/missing",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "D2",
+   "runId": "package",
+   "snapshotId": "catalog:dates",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:26d324fe47d74c7d37edfaaff60794e185cf95526284b0e7a0befb14246510c9"
+  },
+  {
+   "caseId": "D2",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "D2",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "D3",
+   "runId": "package",
+   "snapshotId": "catalog:dates",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:26d324fe47d74c7d37edfaaff60794e185cf95526284b0e7a0befb14246510c9"
+  },
+  {
+   "caseId": "D3",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "D3",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "D4",
+   "runId": "package",
+   "snapshotId": "catalog:dates",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:26d324fe47d74c7d37edfaaff60794e185cf95526284b0e7a0befb14246510c9"
+  },
+  {
+   "caseId": "D4",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "D4",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "D5",
+   "runId": "package",
+   "snapshotId": "catalog:dates",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:26d324fe47d74c7d37edfaaff60794e185cf95526284b0e7a0befb14246510c9"
+  },
+  {
+   "caseId": "D5",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "D5",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "G1/frontend-child",
+   "runId": "package",
+   "snapshotId": "catalog:g1",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:f845b8caf0b36f9bea60a32b94abc0fadf7a83612976467f6e1f055e2b66ca93"
+  },
+  {
+   "caseId": "G1/frontend-child",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "G1/frontend-child",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "G1/tooling-child",
+   "runId": "package",
+   "snapshotId": "catalog:g1",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:f845b8caf0b36f9bea60a32b94abc0fadf7a83612976467f6e1f055e2b66ca93"
+  },
+  {
+   "caseId": "G1/tooling-child",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "G1/tooling-child",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "G2",
+   "runId": "package",
+   "snapshotId": "catalog:g2",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:4a08c43e77d477fc9cfaa7b074b7242d59b1539af9d4785efdc0089de89c3ca3"
+  },
+  {
+   "caseId": "G2",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "G2",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "G2/any-tagged",
+   "runId": "package",
+   "snapshotId": "catalog:g2",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:4a08c43e77d477fc9cfaa7b074b7242d59b1539af9d4785efdc0089de89c3ca3"
+  },
+  {
+   "caseId": "G2/any-tagged",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "G2/any-tagged",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "G3",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "G3",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "G3",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "G3/direct-load",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "G3/direct-load",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "G3/direct-load",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "G3/search-disabled",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "G3/search-disabled",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "G3/search-disabled",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "G3/search",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "G3/search",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "G3/search",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "H1",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "H1",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "H1",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "H2",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "H2",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "H2",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "H3",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "H3",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "H3",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "H4",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "H4",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "H4",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "L2/cv-technology",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "L2/cv-technology",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "L2/cv-technology",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:3ad3d3e6c6e1f26e77ae0459ad03096de645358460d22b72d58d2619d14d88ee"
+  },
+  {
+   "caseId": "L2/home-category",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "L2/home-category",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "L2/home-category",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:3ad3d3e6c6e1f26e77ae0459ad03096de645358460d22b72d58d2619d14d88ee"
+  },
+  {
+   "caseId": "L2/home-technology-subcategory",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "L2/home-technology-subcategory",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "L2/home-technology-subcategory",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:3ad3d3e6c6e1f26e77ae0459ad03096de645358460d22b72d58d2619d14d88ee"
+  },
+  {
+   "caseId": "L2/home-technology-tag",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "L2/home-technology-tag",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "L2/home-technology-tag",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:3ad3d3e6c6e1f26e77ae0459ad03096de645358460d22b72d58d2619d14d88ee"
+  },
+  {
+   "caseId": "M1",
+   "runId": "cv",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "M1",
+   "runId": "cv",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "M1",
+   "runId": "cv",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:3ad3d3e6c6e1f26e77ae0459ad03096de645358460d22b72d58d2619d14d88ee"
+  },
+  {
+   "caseId": "M1",
+   "runId": "home",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "M1",
+   "runId": "home",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "M1",
+   "runId": "home",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:3ad3d3e6c6e1f26e77ae0459ad03096de645358460d22b72d58d2619d14d88ee"
+  },
+  {
+   "caseId": "U1/category",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U1/category",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U1/category",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U1/child",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U1/child",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U1/child",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U10",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U10",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U10",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U11",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U11",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U11",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U12",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U12",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U12",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U13",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U13",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U13",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U14/new-tag",
+   "runId": "package",
+   "snapshotId": "catalog:four-new-tag",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:9e66f77a40d115f2a0b7320e400ac882658619a1514a809c841dd9cba41680af"
+  },
+  {
+   "caseId": "U14/new-tag",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U14/new-tag",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U14/tag-removed",
+   "runId": "package",
+   "snapshotId": "catalog:four-new-tag-removed",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:a1248ecb9976c1f40ffe5ba5bd6d13012aa9c57e2faccb4986d60fd1829f1af5"
+  },
+  {
+   "caseId": "U14/tag-removed",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U14/tag-removed",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U15",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U15",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U15",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U16/clean",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U16/clean",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U16/clean",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U16/invalid",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U16/invalid",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U16/invalid",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U16/title",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U16/title",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U16/title",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U2",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U2",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U2",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U3/category",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U3/category",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U3/category",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U3/parent",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U3/parent",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U3/parent",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U4",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U4",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U4",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U5",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U5",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U5",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U6",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U6",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U6",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U7",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U7",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U7",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U8/empty-tags",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U8/empty-tags",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U8/empty-tags",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U8/tagged-false",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U8/tagged-false",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U8/tagged-false",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  },
+  {
+   "caseId": "U9",
+   "runId": "package",
+   "snapshotId": "catalog:four",
+   "host": "portfolio",
+   "inputName": "projects.json",
+   "observedDigest": "sha256:99b75cafc0b3af0add2b0c07d558401d67ab7bc2c7605baf1ca86eac02c1f0d1"
+  },
+  {
+   "caseId": "U9",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "cvData.json",
+   "observedDigest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42"
+  },
+  {
+   "caseId": "U9",
+   "runId": "package",
+   "snapshotId": "portfolio-2026-12-31",
+   "host": "portfolio",
+   "inputName": "portfolioData.json",
+   "observedDigest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489"
+  }
+ ],
+ "tarballDigest": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1",
+ "importGraphEvidence": [
+  ". reaches src/blocks.js sha256:579f1ae8f3b9e7a8fdd386137a65247e999cc38553a2c7de4b79a2bd602f87d7, src/controls.js sha256:75111776b6ae7492b1ffe68bdaa0f89ade5e6ad14c192d77be387fd0cc981cfa, src/elements.js sha256:a56b236a4351e4267382b599b334312f9990633e6407426716e52a33482efa0b, src/engine.js sha256:dd2d9052c7fa55daa5113ad47f63ab69e4ecd6750ef91b7292888497f4fbddf3, src/errors.js sha256:602941efb027fb4176948b9bcfd7a4ddd9d64d3b4939c625130adb179653f0c4, src/index.js sha256:08da989ba2313c1504284e1d9f3ab3875d1bf55b30e29a90d67f10ac12439547, src/instants.js sha256:ee72620bb32658b54a8345b77093d8c85f3672d70eaf58f0c6bae3be34c48987, src/links.js sha256:7b69e4b6d2931530c03ccd2ef08b57409bdcce3f2e03ac190efb2cbba6137b63, src/pages.js sha256:114ed3db0b02025bb3c83cf36fb5ec4a230e253b87ee03d7947249110975a44d, src/resolution.js sha256:9bf25f60426676473e86632a7731d68d6a32e0ced98d4c1704ddec741f7fa4ab, src/validation.js sha256:fd43939a9aa2d682249d2d4691a9b9ec942176d8fcf636ed9a14a36da22eeaa3; outside the package: react",
+  "./blocks reaches src/blocks.js sha256:579f1ae8f3b9e7a8fdd386137a65247e999cc38553a2c7de4b79a2bd602f87d7, src/controls.js sha256:75111776b6ae7492b1ffe68bdaa0f89ade5e6ad14c192d77be387fd0cc981cfa, src/elements.js sha256:a56b236a4351e4267382b599b334312f9990633e6407426716e52a33482efa0b, src/engine.js sha256:dd2d9052c7fa55daa5113ad47f63ab69e4ecd6750ef91b7292888497f4fbddf3, src/errors.js sha256:602941efb027fb4176948b9bcfd7a4ddd9d64d3b4939c625130adb179653f0c4, src/instants.js sha256:ee72620bb32658b54a8345b77093d8c85f3672d70eaf58f0c6bae3be34c48987, src/links.js sha256:7b69e4b6d2931530c03ccd2ef08b57409bdcce3f2e03ac190efb2cbba6137b63, src/validation.js sha256:fd43939a9aa2d682249d2d4691a9b9ec942176d8fcf636ed9a14a36da22eeaa3; outside the package: react",
+  "./browser reaches src/blocks.js sha256:579f1ae8f3b9e7a8fdd386137a65247e999cc38553a2c7de4b79a2bd602f87d7, src/browser.js sha256:cf9a3b3a329cd4e68d8f17b9e93e8e72a25be2f3491f4827063c366620ad4a52, src/controls.js sha256:75111776b6ae7492b1ffe68bdaa0f89ade5e6ad14c192d77be387fd0cc981cfa, src/elements.js sha256:a56b236a4351e4267382b599b334312f9990633e6407426716e52a33482efa0b, src/engine.js sha256:dd2d9052c7fa55daa5113ad47f63ab69e4ecd6750ef91b7292888497f4fbddf3, src/errors.js sha256:602941efb027fb4176948b9bcfd7a4ddd9d64d3b4939c625130adb179653f0c4, src/index.js sha256:08da989ba2313c1504284e1d9f3ab3875d1bf55b30e29a90d67f10ac12439547, src/instants.js sha256:ee72620bb32658b54a8345b77093d8c85f3672d70eaf58f0c6bae3be34c48987, src/links.js sha256:7b69e4b6d2931530c03ccd2ef08b57409bdcce3f2e03ac190efb2cbba6137b63, src/pages.js sha256:114ed3db0b02025bb3c83cf36fb5ec4a230e253b87ee03d7947249110975a44d, src/resolution.js sha256:9bf25f60426676473e86632a7731d68d6a32e0ced98d4c1704ddec741f7fa4ab, src/validation.js sha256:fd43939a9aa2d682249d2d4691a9b9ec942176d8fcf636ed9a14a36da22eeaa3; outside the package: react, react-dom/client",
+  "./styles.css reaches src/styles.css sha256:39d86f2a4796aa3a4437b46639fc71996be632a4d4e1751b1ac76c5cff8a9ab9; outside the package: nothing"
+ ],
+ "items": [
+  {
+   "id": "C1",
+   "expected": "[atlas, journal, exhibit] 3 of 3 at /client-demo/work, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial, writes [{\"method\":\"push\",\"atMs\":0}] | [atlas, journal, exhibit] 3 of 3 at /client-demo/work, writes [{\"method\":\"push\",\"atMs\":0}]",
+   "actual": "[atlas, journal, exhibit] 3 of 3 at /client-demo/work, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial, writes [{\"method\":\"push\",\"atMs\":0}] | [atlas, journal, exhibit] 3 of 3 at /client-demo/work, writes [{\"method\":\"push\",\"atMs\":0}]",
+   "result": "pass"
+  },
+  {
+   "id": "C2",
+   "expected": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes []",
+   "actual": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C3",
+   "expected": "[journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial, writes []",
+   "actual": "[journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C4",
+   "expected": "[atlas, journal, exhibit] 3 of 3 at /client-demo/work?tags=branding&tags=editorial, writes [] | [atlas, journal, exhibit] 3 of 3 at /client-demo/work?tags=branding&tags=editorial, writes []",
+   "actual": "[atlas, journal, exhibit] 3 of 3 at /client-demo/work?tags=branding&tags=editorial, writes [] | [atlas, journal, exhibit] 3 of 3 at /client-demo/work?tags=branding&tags=editorial, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C5",
+   "expected": "[exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes [] | [exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes []",
+   "actual": "[exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes [] | [exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C6",
+   "expected": "[atlas, exhibit] 2 of 3 at /client-demo/work?categoryIds=studio&tags=branding&tags=editorial, writes [] | [exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes [{\"method\":\"push\",\"atMs\":0}] | [exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes []",
+   "actual": "[atlas, exhibit] 2 of 3 at /client-demo/work?categoryIds=studio&tags=branding&tags=editorial, writes [] | [exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes [{\"method\":\"push\",\"atMs\":0}] | [exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C7",
+   "expected": "[exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?categoryIds=studio, writes [{\"method\":\"push\",\"atMs\":0}]",
+   "actual": "[exhibit] 1 of 3 at /client-demo/work?categoryIds=studio&tags=editorial, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?categoryIds=studio, writes [{\"method\":\"push\",\"atMs\":0}]",
+   "result": "pass"
+  },
+  {
+   "id": "C8",
+   "expected": "[] 0 of 3 at /client-demo/work?search=journal&categoryIds=studio, writes [] | [] 0 of 3 at /client-demo/work?search=journal&categoryIds=studio, writes []",
+   "actual": "[] 0 of 3 at /client-demo/work?search=journal&categoryIds=studio, writes [] | [] 0 of 3 at /client-demo/work?search=journal&categoryIds=studio, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C9",
+   "expected": "[] 0 of 3 at /client-demo/work?search=journal&categoryIds=studio, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?categoryIds=studio, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "actual": "[] 0 of 3 at /client-demo/work?search=journal&categoryIds=studio, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?categoryIds=studio, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "result": "pass"
+  },
+  {
+   "id": "C10",
+   "expected": "[journal] 1 of 3 at /client-demo/work?search=journal, writes [] | [journal] 1 of 3 at /client-demo/work?search=journal, writes []",
+   "actual": "[journal] 1 of 3 at /client-demo/work?search=journal, writes [] | [journal] 1 of 3 at /client-demo/work?search=journal, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C11",
+   "expected": "[journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial&updated=most-recent, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial&updated=most-recent, writes []",
+   "actual": "[journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial&updated=most-recent, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?tags=editorial&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C12",
+   "expected": "[atlas, exhibit] 2 of 3 at /studio-demo/case-studies?tags=identity, writes [] | [atlas, exhibit] 2 of 3 at /studio-demo/case-studies?tags=identity, writes []",
+   "actual": "[atlas, exhibit] 2 of 3 at /studio-demo/case-studies?tags=identity, writes [] | [atlas, exhibit] 2 of 3 at /studio-demo/case-studies?tags=identity, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C13/about",
+   "expected": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes []",
+   "actual": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C13/root",
+   "expected": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes []",
+   "actual": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "C13/unlinked",
+   "expected": "research is text without a link",
+   "actual": "1 found, linked: false",
+   "result": "pass"
+  },
+  {
+   "id": "C14/external",
+   "expected": "https://example.test/exhibit reached",
+   "actual": "https://example.test/exhibit reached https://example.test/exhibit (stub)",
+   "result": "pass"
+  },
+  {
+   "id": "C14/fragment",
+   "expected": "#contact selects contact in the same document",
+   "actual": "no hash to #contact, target contact",
+   "result": "pass"
+  },
+  {
+   "id": "D1/invalid",
+   "expected": "[current] 1 of 2 at /projects?updated=sometime, writes [] | [current] 1 of 2 at /projects?updated=sometime, writes []",
+   "actual": "[current] 1 of 2 at /projects?updated=sometime, writes [] | [current] 1 of 2 at /projects?updated=sometime, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "D1/missing",
+   "expected": "[current] 1 of 2 at /projects, writes [] | [current] 1 of 2 at /projects, writes []",
+   "actual": "[current] 1 of 2 at /projects, writes [] | [current] 1 of 2 at /projects, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "D2",
+   "expected": "[current, older] 2 of 2 at /projects?categoryIds=frontend, writes [] | [current, older] 2 of 2 at /projects?categoryIds=frontend, writes []",
+   "actual": "[current, older] 2 of 2 at /projects?categoryIds=frontend, writes [] | [current, older] 2 of 2 at /projects?categoryIds=frontend, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "D3",
+   "expected": "[current] 1 of 2 at /projects, writes [] | [current, older] 2 of 2 at /projects?updated=all-dates, writes [{\"method\":\"replace\",\"atMs\":0}] | [current, older] 2 of 2 at /projects?updated=all-dates, writes []",
+   "actual": "[current] 1 of 2 at /projects, writes [] | [current, older] 2 of 2 at /projects?updated=all-dates, writes [{\"method\":\"replace\",\"atMs\":0}] | [current, older] 2 of 2 at /projects?updated=all-dates, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "D4",
+   "expected": "[current, older] 2 of 2 at /projects?categoryIds=frontend, writes [] | [current] 1 of 2 at /projects?categoryIds=frontend&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [current] 1 of 2 at /projects?categoryIds=frontend&updated=most-recent, writes []",
+   "actual": "[current, older] 2 of 2 at /projects?categoryIds=frontend, writes [] | [current] 1 of 2 at /projects?categoryIds=frontend&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [current] 1 of 2 at /projects?categoryIds=frontend&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "D5",
+   "expected": "[older] 1 of 2 at /projects?search=older&categoryIds=frontend&updated=most-recent, writes [] | [current, older] 2 of 2 at /projects?categoryIds=frontend, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "actual": "[older] 1 of 2 at /projects?search=older&categoryIds=frontend&updated=most-recent, writes [] | [current, older] 2 of 2 at /projects?categoryIds=frontend, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "result": "pass"
+  },
+  {
+   "id": "G1/frontend-child",
+   "expected": "[fe-react] 1 of 2 at /projects?filter=Frontend-React, writes [] | [fe-react] 1 of 2 at /projects?subcategoryIds=frontend%2Freact&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [fe-react] 1 of 2 at /projects?subcategoryIds=frontend%2Freact&updated=most-recent, writes []",
+   "actual": "[fe-react] 1 of 2 at /projects?filter=Frontend-React, writes [] | [fe-react] 1 of 2 at /projects?subcategoryIds=frontend%2Freact&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [fe-react] 1 of 2 at /projects?subcategoryIds=frontend%2Freact&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "G1/tooling-child",
+   "expected": "[tools-react] 1 of 2 at /projects?subcategoryIds=tooling%2Freact, writes [] | [tools-react] 1 of 2 at /projects?subcategoryIds=tooling%2Freact, writes []",
+   "actual": "[tools-react] 1 of 2 at /projects?subcategoryIds=tooling%2Freact, writes [] | [tools-react] 1 of 2 at /projects?subcategoryIds=tooling%2Freact, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "G2",
+   "expected": "[recent, older] 2 of 2 at /projects?filter=tag-ci-cd, writes [] | [recent, older] 2 of 2 at /projects?tags=CI%20CD&tags=CI-CD&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [recent, older] 2 of 2 at /projects?tags=CI%20CD&tags=CI-CD&updated=most-recent, writes []",
+   "actual": "[recent, older] 2 of 2 at /projects?filter=tag-ci-cd, writes [] | [recent, older] 2 of 2 at /projects?tags=CI%20CD&tags=CI-CD&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [recent, older] 2 of 2 at /projects?tags=CI%20CD&tags=CI-CD&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "G2/any-tagged",
+   "expected": "[recent] 1 of 2 at /projects?tagged=true&updated=most-recent, writes [] | [recent] 1 of 2 at /projects?tagged=true&updated=most-recent, writes []",
+   "actual": "[recent] 1 of 2 at /projects?tagged=true&updated=most-recent, writes [] | [recent] 1 of 2 at /projects?tagged=true&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "G3",
+   "expected": "[canvas, charts] 2 of 4 at /projects?categoryIds=frontend, writes [] | [charts, portal] 2 of 4 at /projects?categoryIds=frontend, writes [] | [charts, portal] 2 of 4 at /projects?tags=data, writes [{\"method\":\"replace\",\"atMs\":200}] | [charts, portal] 2 of 4 at /projects?tags=data, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "actual": "[canvas, charts] 2 of 4 at /projects?categoryIds=frontend, writes [] | [charts, portal] 2 of 4 at /projects?categoryIds=frontend, writes [] | [charts, portal] 2 of 4 at /projects?tags=data, writes [{\"method\":\"replace\",\"atMs\":200}] | [charts, portal] 2 of 4 at /projects?tags=data, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "result": "pass"
+  },
+  {
+   "id": "G3/direct-load",
+   "expected": "[charts, portal] 2 of 4 at /projects?tags=data, writes [] | [charts, portal] 2 of 4 at /projects?tags=data, writes []",
+   "actual": "[charts, portal] 2 of 4 at /projects?tags=data, writes [] | [charts, portal] 2 of 4 at /projects?tags=data, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "G3/search",
+   "expected": "[canvas, charts] 2 of 4 at /projects?categoryIds=frontend, writes [] | [plain] 1 of 4 at /projects?search=plain&categoryIds=frontend, writes [{\"method\":\"replace\",\"atMs\":200}] | [plain] 1 of 4 at /projects?search=plain&categoryIds=frontend, writes [] | [plain] 1 of 4 at /projects?search=plain&tags=data, writes [{\"method\":\"replace\",\"atMs\":200}] | [charts, portal] 2 of 4 at /projects?tags=data, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "actual": "[canvas, charts] 2 of 4 at /projects?categoryIds=frontend, writes [] | [plain] 1 of 4 at /projects?search=plain&categoryIds=frontend, writes [{\"method\":\"replace\",\"atMs\":200}] | [plain] 1 of 4 at /projects?search=plain&categoryIds=frontend, writes [] | [plain] 1 of 4 at /projects?search=plain&tags=data, writes [{\"method\":\"replace\",\"atMs\":200}] | [charts, portal] 2 of 4 at /projects?tags=data, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "result": "pass"
+  },
+  {
+   "id": "G3/search-disabled",
+   "expected": "[charts] 1 of 4 at /projects?search=charts&categoryIds=frontend, writes [] | [charts] 1 of 4 at /projects?search=charts&categoryIds=frontend, writes []",
+   "actual": "[charts] 1 of 4 at /projects?search=charts&categoryIds=frontend, writes [] | [charts] 1 of 4 at /projects?search=charts&categoryIds=frontend, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "G4",
+   "expected": "H1, H2, H3, H5, H6, H7 pass",
+   "actual": "delayed write, whole-query write, and Back before the deadline in both hosts",
+   "result": "pass"
+  },
+  {
+   "id": "H1",
+   "expected": "[canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [canvas, charts] 2 of 4 at /projects?campaign=cv&campaign=demo&categoryIds=frontend#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&categoryIds=frontend#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "actual": "[canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [canvas, charts] 2 of 4 at /projects?campaign=cv&campaign=demo&categoryIds=frontend#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&categoryIds=frontend#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "result": "pass"
+  },
+  {
+   "id": "H2",
+   "expected": "[canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [canvas, charts] 2 of 4 at /projects?campaign=cv&campaign=demo&categoryIds=frontend#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes [{\"method\":\"replace\",\"atMs\":200}] | [plain] 1 of 4 at /projects?campaign=cv&campaign=demo&search=plain&tags=data#results, writes [{\"method\":\"replace\",\"atMs\":200}] | [plain] 1 of 4 at /projects?campaign=cv&campaign=demo&search=plain&tags=data#results, writes []",
+   "actual": "[canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [canvas, charts] 2 of 4 at /projects?campaign=cv&campaign=demo&categoryIds=frontend#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes [{\"method\":\"replace\",\"atMs\":200}] | [plain] 1 of 4 at /projects?campaign=cv&campaign=demo&search=plain&tags=data#results, writes [{\"method\":\"replace\",\"atMs\":200}] | [plain] 1 of 4 at /projects?campaign=cv&campaign=demo&search=plain&tags=data#results, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "H3",
+   "expected": "[canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [canvas, charts] 2 of 4 at /projects?campaign=cv&campaign=demo&categoryIds=frontend#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes [{\"method\":\"replace\",\"atMs\":200}] | [plain] 1 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes [] | [canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes []",
+   "actual": "[canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [canvas, charts] 2 of 4 at /projects?campaign=cv&campaign=demo&categoryIds=frontend#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes [{\"method\":\"replace\",\"atMs\":200}] | [plain] 1 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes [] | [canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [canvas] 1 of 4 at /projects?filter=Frontend-React&campaign=cv&campaign=demo#results, writes [] | [charts, portal] 2 of 4 at /projects?campaign=cv&campaign=demo&tags=data#results, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "H4",
+   "expected": "[canvas, charts, plain, portal] 4 of 4 at /projects, writes [] | [charts, portal] 2 of 4 at /projects, writes [] | [charts, portal] 2 of 4 at /projects?tags=data&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [charts, portal] 2 of 4 at /projects?tags=data&updated=most-recent, writes []",
+   "actual": "[canvas, charts, plain, portal] 4 of 4 at /projects, writes [] | [charts, portal] 2 of 4 at /projects, writes [] | [charts, portal] 2 of 4 at /projects?tags=data&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [charts, portal] 2 of 4 at /projects?tags=data&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "H5",
+   "expected": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [{\"method\":\"push\",\"atMs\":0}]",
+   "actual": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [{\"method\":\"push\",\"atMs\":0}]",
+   "result": "pass"
+  },
+  {
+   "id": "H6",
+   "expected": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [{\"method\":\"push\",\"atMs\":0}] | [journal] 1 of 3 at /client-demo/work?campaign=cv&campaign=demo&search=book&tags=editorial#results, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "actual": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [{\"method\":\"push\",\"atMs\":0}] | [journal] 1 of 3 at /client-demo/work?campaign=cv&campaign=demo&search=book&tags=editorial#results, writes [{\"method\":\"replace\",\"atMs\":200}]",
+   "result": "pass"
+  },
+  {
+   "id": "H7",
+   "expected": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [{\"method\":\"push\",\"atMs\":0}] | [journal] 1 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes []",
+   "actual": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [{\"method\":\"push\",\"atMs\":0}] | [journal] 1 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "H8",
+   "expected": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [{\"method\":\"push\",\"atMs\":0}] | [atlas, journal, exhibit] 3 of 3 at /client-demo/work?campaign=cv&campaign=demo#results, writes [{\"method\":\"push\",\"atMs\":0}] | [atlas, journal, exhibit] 3 of 3 at /client-demo/work?campaign=cv&campaign=demo#results, writes []",
+   "actual": "[atlas, exhibit] 2 of 3 at /client-demo/work?tags=branding&campaign=cv&campaign=demo#results, writes [] | [journal, exhibit] 2 of 3 at /client-demo/work?campaign=cv&campaign=demo&tags=editorial#results, writes [{\"method\":\"push\",\"atMs\":0}] | [atlas, journal, exhibit] 3 of 3 at /client-demo/work?campaign=cv&campaign=demo#results, writes [{\"method\":\"push\",\"atMs\":0}] | [atlas, journal, exhibit] 3 of 3 at /client-demo/work?campaign=cv&campaign=demo#results, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "L2/cv-technology",
+   "expected": "[subzerodev-winget, quicksync, starter and 8 more] 11 of 91 at /projects?filter=tag-c%23, writes [{\"method\":\"push\",\"atMs\":0}] | [subzerodev-winget, quicksync, starter and 8 more] 11 of 91 at /projects?filter=tag-c%23, writes [] | [subzerodev-winget, quicksync, starter and 8 more] 11 of 91 at /projects?filter=tag-c%23, writes []",
+   "actual": "[subzerodev-winget, quicksync, starter and 8 more] 11 of 91 at /projects?filter=tag-c%23, writes [{\"method\":\"push\",\"atMs\":0}] | [subzerodev-winget, quicksync, starter and 8 more] 11 of 91 at /projects?filter=tag-c%23, writes [] | [subzerodev-winget, quicksync, starter and 8 more] 11 of 91 at /projects?filter=tag-c%23, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "L2/home-category",
+   "expected": "[subzerodev-filemanager, subzerodev-winget, subzerodev-windowmanager and 4 more] 7 of 91 at /projects?filter=category-desktop, writes [{\"method\":\"push\",\"atMs\":0}] | [subzerodev-filemanager, subzerodev-winget, subzerodev-windowmanager and 4 more] 7 of 91 at /projects?filter=category-desktop, writes [] | [subzerodev-filemanager, subzerodev-winget, subzerodev-windowmanager and 4 more] 7 of 91 at /projects?filter=category-desktop, writes []",
+   "actual": "[subzerodev-filemanager, subzerodev-winget, subzerodev-windowmanager and 4 more] 7 of 91 at /projects?filter=category-desktop, writes [{\"method\":\"push\",\"atMs\":0}] | [subzerodev-filemanager, subzerodev-winget, subzerodev-windowmanager and 4 more] 7 of 91 at /projects?filter=category-desktop, writes [] | [subzerodev-filemanager, subzerodev-winget, subzerodev-windowmanager and 4 more] 7 of 91 at /projects?filter=category-desktop, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "L2/home-technology-subcategory",
+   "expected": "[portfolio, docs-template] 2 of 91 at /projects?filter=Frontend-React, writes [{\"method\":\"push\",\"atMs\":0}] | [portfolio, docs-template] 2 of 91 at /projects?filter=Frontend-React, writes [] | [portfolio, docs-template] 2 of 91 at /projects?filter=Frontend-React, writes []",
+   "actual": "[portfolio, docs-template] 2 of 91 at /projects?filter=Frontend-React, writes [{\"method\":\"push\",\"atMs\":0}] | [portfolio, docs-template] 2 of 91 at /projects?filter=Frontend-React, writes [] | [portfolio, docs-template] 2 of 91 at /projects?filter=Frontend-React, writes []; the parent category shows 8",
+   "result": "pass"
+  },
+  {
+   "id": "L2/home-technology-tag",
+   "expected": "[subzerodev-platform-ui-masthead, subzerodev-adventures, portfolio and 21 more] 24 of 91 at /projects?filter=tag-typescript, writes [{\"method\":\"push\",\"atMs\":0}] | [subzerodev-platform-ui-masthead, subzerodev-adventures, portfolio and 21 more] 24 of 91 at /projects?filter=tag-typescript, writes [] | [subzerodev-platform-ui-masthead, subzerodev-adventures, portfolio and 21 more] 24 of 91 at /projects?filter=tag-typescript, writes []",
+   "actual": "[subzerodev-platform-ui-masthead, subzerodev-adventures, portfolio and 21 more] 24 of 91 at /projects?filter=tag-typescript, writes [{\"method\":\"push\",\"atMs\":0}] | [subzerodev-platform-ui-masthead, subzerodev-adventures, portfolio and 21 more] 24 of 91 at /projects?filter=tag-typescript, writes [] | [subzerodev-platform-ui-masthead, subzerodev-adventures, portfolio and 21 more] 24 of 91 at /projects?filter=tag-typescript, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "M1/cv",
+   "expected": "cv: page, 10 parts, outline sha256:10e8434d452e",
+   "actual": "cv: page, 10 parts, outline sha256:499232c2c730",
+   "result": "pass"
+  },
+  {
+   "id": "M1/home",
+   "expected": "home: page, 5 parts, outline sha256:e4c420389bfb",
+   "actual": "home: page, 5 parts, outline sha256:d6041747e76d",
+   "result": "pass"
+  },
+  {
+   "id": "M2",
+   "expected": "bundled: page, 6 parts, outline sha256:3f5650a382e8 | bundled-reload: page, 6 parts, outline sha256:3f5650a382e8",
+   "actual": "bundled: page, 6 parts, outline sha256:3f5650a382e8 | bundled-reload: page, 6 parts, outline sha256:3f5650a382e8",
+   "result": "pass"
+  },
+  {
+   "id": "M3",
+   "expected": "http: page, 6 parts, outline sha256:3f5650a382e8 | http-reload: page, 6 parts, outline sha256:3f5650a382e8",
+   "actual": "http: page, 6 parts, outline sha256:3f5650a382e8 | http-reload: page, 6 parts, outline sha256:3f5650a382e8",
+   "result": "pass"
+  },
+  {
+   "id": "M4",
+   "expected": "http: page, 6 parts, outline sha256:a79e46c62db1 | http-reload: page, 6 parts, outline sha256:a79e46c62db1 | bundled: page, 6 parts, outline sha256:3f5650a382e8",
+   "actual": "http: page, 6 parts, outline sha256:a79e46c62db1 | http-reload: page, 6 parts, outline sha256:a79e46c62db1 | bundled: page, 6 parts, outline sha256:3f5650a382e8",
+   "result": "pass"
+  },
+  {
+   "id": "M5",
+   "expected": "http: page, 5 parts, outline sha256:8b5163a40116 | http-reload: page, 5 parts, outline sha256:8b5163a40116",
+   "actual": "http: page, 5 parts, outline sha256:8b5163a40116 | http-reload: page, 5 parts, outline sha256:8b5163a40116",
+   "result": "pass"
+  },
+  {
+   "id": "M6",
+   "expected": "version-missing: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | version-2: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | gallery: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | unknown-item: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | duplicate-item: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | duplicate-section: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | invalid-section-id: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | missing-content: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | two-heroes: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | hero-second: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | empty-items: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | empty-sections: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | class-name: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | unknown-category: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8",
+   "actual": "version-missing: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | version-2: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | gallery: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | unknown-item: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | duplicate-item: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | duplicate-section: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | invalid-section-id: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | missing-content: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | two-heroes: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | hero-second: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | empty-items: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | empty-sections: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | class-name: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | unknown-category: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8",
+   "result": "pass"
+  },
+  {
+   "id": "M7",
+   "expected": "code: page, 6 parts, outline sha256:f03556cc36ef | code-reload: page, 6 parts, outline sha256:f03556cc36ef",
+   "actual": "code: page, 6 parts, outline sha256:f03556cc36ef | code-reload: page, 6 parts, outline sha256:f03556cc36ef",
+   "result": "pass"
+  },
+  {
+   "id": "M8",
+   "expected": "not-found: fallback client.http_404, 6 parts, outline sha256:3f5650a382e8 | no-response: fallback client.timeout, 6 parts, outline sha256:3f5650a382e8 | not-json: fallback client.invalid_json, 6 parts, outline sha256:3f5650a382e8 | rejected-record: fallback client.invalid_record, 6 parts, outline sha256:3f5650a382e8 | unsafe-link: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | not-found-without-fallback: error client.http_404, 0 parts, outline sha256:4f53cda18c2b | not-found-with-invalid-fallback: error client.http_404, 0 parts, outline sha256:4f53cda18c2b",
+   "actual": "not-found: fallback client.http_404, 6 parts, outline sha256:3f5650a382e8 | no-response: fallback client.timeout, 6 parts, outline sha256:3f5650a382e8 | not-json: fallback client.invalid_json, 6 parts, outline sha256:3f5650a382e8 | rejected-record: fallback client.invalid_record, 6 parts, outline sha256:3f5650a382e8 | unsafe-link: fallback view.validation_failed, 6 parts, outline sha256:3f5650a382e8 | not-found-without-fallback: error client.http_404, 0 parts, outline sha256:4f53cda18c2b | not-found-with-invalid-fallback: error client.http_404, 0 parts, outline sha256:4f53cda18c2b",
+   "result": "pass"
+  },
+  {
+   "id": "M9",
+   "expected": "items-omitted: page, 3 parts, outline sha256:72b7a2ccff55 | empty-roles: page, 2 parts, outline sha256:3fe261e5ed52 | card-twice: page, 3 parts, outline sha256:e0d1007fc7a0 | no-heading: page, 3 parts, outline sha256:aaa9ec98a51f | no-hero: page, 1 parts, outline sha256:c61702525cbc | selected-parts: page, 3 parts, outline sha256:0f39107abbf9 | qualification: page, 2 parts, outline sha256:b5686d2d7e74 | every-kind: page, 13 parts, outline sha256:17dc8168ad00 | rich-text: page, 2 parts, outline sha256:cdea32cc803c | prefix: page, 2 parts, outline sha256:5f4b6750958d",
+   "actual": "items-omitted: page, 3 parts, outline sha256:72b7a2ccff55 | empty-roles: page, 2 parts, outline sha256:3fe261e5ed52 | card-twice: page, 3 parts, outline sha256:e0d1007fc7a0 | no-heading: page, 3 parts, outline sha256:aaa9ec98a51f | no-hero: page, 1 parts, outline sha256:c61702525cbc | selected-parts: page, 3 parts, outline sha256:0f39107abbf9 | qualification: page, 2 parts, outline sha256:b5686d2d7e74 | every-kind: page, 13 parts, outline sha256:17dc8168ad00 | rich-text: page, 2 parts, outline sha256:cdea32cc803c | prefix: page, 2 parts, outline sha256:5f4b6750958d",
+   "result": "pass"
+  },
+  {
+   "id": "M10",
+   "expected": "ready: page, 6 parts, outline sha256:3f5650a382e8 | not-found: fallback source.failed, 6 parts, outline sha256:3f5650a382e8 | gallery: fallback source.failed, 6 parts, outline sha256:3f5650a382e8",
+   "actual": "ready: page, 6 parts, outline sha256:3f5650a382e8 | not-found: fallback source.failed, 6 parts, outline sha256:3f5650a382e8 | gallery: fallback source.failed, 6 parts, outline sha256:3f5650a382e8",
+   "result": "pass"
+  },
+  {
+   "id": "M11",
+   "expected": "missing-slot: error view.validation_failed, 0 parts, outline sha256:4f53cda18c2b",
+   "actual": "missing-slot: error view.validation_failed, 0 parts, outline sha256:4f53cda18c2b",
+   "result": "pass"
+  },
+  {
+   "id": "P36/import-graph",
+   "expected": "the four entries reach only this package, react and react-dom/client, and no fixture is packed",
+   "actual": "4 entries traced",
+   "result": "pass"
+  },
+  {
+   "id": "S23.2/client-install",
+   "expected": "one archive in both sites, installed outside the repository; the client uses public entries only",
+   "actual": "sha256:9113ac5e11553112f576f0ffaaddf2bb0bac3014c7417870298f5bc85324cae1; 21 installed packages; client imports react, react-dom/client, subzerodev-platform-ui-masthead/masthead.css, subzerodev-platform-ui-masthead/react, subzerodev-platform-ui-portfolio, subzerodev-platform-ui-portfolio/blocks, subzerodev-platform-ui-portfolio/browser, subzerodev-platform-ui-portfolio/styles.css",
+   "result": "pass"
+  },
+  {
+   "id": "S23.4/shared-timeline",
+   "expected": "RoleTimeline comes from blocks.js in both sites; the client shows it under its own heading and only the package styles reach it",
+   "actual": "client heading \"Where I have worked\", 13 package rules",
+   "result": "pass"
+  },
+  {
+   "id": "S23.16/port-writes",
+   "expected": "every browser history write came from the location port",
+   "actual": "compared at each checkpoint",
+   "result": "pass"
+  },
+  {
+   "id": "S23.17/controls",
+   "expected": "Portfolio shows Updated and no sort; the client shows neither",
+   "actual": "Portfolio: Updated, Categories, Technologies, Tags, Search, Active card tags, Active filters; client: Categories, Tags, Search, Active card tags, Active filters",
+   "result": "pass"
+  },
+  {
+   "id": "S23.18/written-urls",
+   "expected": "each written address restores the same selection, dates and results",
+   "actual": "22 addresses opened again",
+   "result": "pass"
+  },
+  {
+   "id": "S23.25/inputs",
+   "expected": "every Portfolio run read the recorded bytes",
+   "actual": "336 responses checked",
+   "result": "pass"
+  },
+  {
+   "id": "S23.27/unchanged-client",
+   "expected": "the client source and build are the same before and after M2-M11",
+   "actual": "source sha256:69b58c62d8e349be94a2e5ae8d32745d9bc8d3fe6c2281d39f3d1edc7f32cc09, build sha256:49cfd88bf11ee8a41ad6691a9a999a30189d74ce8cc2657ad5accad4a4f8f271",
+   "result": "pass"
+  },
+  {
+   "id": "U1/category",
+   "expected": "[canvas, charts] 2 of 4 at /projects?filter=category-frontend, writes [] | [canvas, charts] 2 of 4 at /projects?filter=category-frontend, writes []",
+   "actual": "[canvas, charts] 2 of 4 at /projects?filter=category-frontend, writes [] | [canvas, charts] 2 of 4 at /projects?filter=category-frontend, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U1/child",
+   "expected": "[canvas] 1 of 4 at /projects?filter=Frontend-React, writes [] | [canvas] 1 of 4 at /projects?filter=Frontend-React, writes []",
+   "actual": "[canvas] 1 of 4 at /projects?filter=Frontend-React, writes [] | [canvas] 1 of 4 at /projects?filter=Frontend-React, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U2",
+   "expected": "[canvas, charts, plain, portal] 4 of 4 at /projects, writes [] | [canvas, charts, portal] 3 of 4 at /projects?filter=all-tags, writes [] | [canvas, charts, portal] 3 of 4 at /projects?tagged=true&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [canvas, charts, portal] 3 of 4 at /projects?tagged=true&updated=most-recent, writes []",
+   "actual": "[canvas, charts, plain, portal] 4 of 4 at /projects, writes [] | [canvas, charts, portal] 3 of 4 at /projects?filter=all-tags, writes [] | [canvas, charts, portal] 3 of 4 at /projects?tagged=true&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [canvas, charts, portal] 3 of 4 at /projects?tagged=true&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U3/category",
+   "expected": "[] 0 of 4 at /projects?filter=unlisted, writes [] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes [] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes []",
+   "actual": "[] 0 of 4 at /projects?filter=unlisted, writes [] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes [] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U3/parent",
+   "expected": "[] 0 of 4 at /projects?filter=Unlisted-React, writes [] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes [] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes []",
+   "actual": "[] 0 of 4 at /projects?filter=Unlisted-React, writes [] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes [] | [] 0 of 4 at /projects?categoryIds=__portfolio_missing_category__&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U4",
+   "expected": "[charts, portal] 2 of 4 at /projects?filter=tag-ui&tags=data, writes [] | [charts, portal] 2 of 4 at /projects?filter=tag-ui&tags=data, writes []",
+   "actual": "[charts, portal] 2 of 4 at /projects?filter=tag-ui&tags=data, writes [] | [charts, portal] 2 of 4 at /projects?filter=tag-ui&tags=data, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U5",
+   "expected": "[canvas] 1 of 4 at /projects?filter=tag-ui&categoryIds=frontend, writes [] | [canvas] 1 of 4 at /projects?filter=tag-ui&categoryIds=frontend, writes []",
+   "actual": "[canvas] 1 of 4 at /projects?filter=tag-ui&categoryIds=frontend, writes [] | [canvas] 1 of 4 at /projects?filter=tag-ui&categoryIds=frontend, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U6",
+   "expected": "[plain, portal] 2 of 4 at /projects?filter=Frontend-React&categoryIds=backend, writes [] | [plain, portal] 2 of 4 at /projects?filter=Frontend-React&categoryIds=backend, writes []",
+   "actual": "[plain, portal] 2 of 4 at /projects?filter=Frontend-React&categoryIds=backend, writes [] | [plain, portal] 2 of 4 at /projects?filter=Frontend-React&categoryIds=backend, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U7",
+   "expected": "[charts] 1 of 4 at /projects?filter=category-frontend&subcategoryIds=frontend%2Fvue, writes [] | [charts] 1 of 4 at /projects?filter=category-frontend&subcategoryIds=frontend%2Fvue, writes []",
+   "actual": "[charts] 1 of 4 at /projects?filter=category-frontend&subcategoryIds=frontend%2Fvue, writes [] | [charts] 1 of 4 at /projects?filter=category-frontend&subcategoryIds=frontend%2Fvue, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U8/empty-tags",
+   "expected": "[canvas, charts, plain, portal] 4 of 4 at /projects?filter=tag-ui&tags=, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects?filter=tag-ui&tags=, writes []",
+   "actual": "[canvas, charts, plain, portal] 4 of 4 at /projects?filter=tag-ui&tags=, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects?filter=tag-ui&tags=, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U8/tagged-false",
+   "expected": "[canvas, charts, plain, portal] 4 of 4 at /projects?filter=tag-ui&tagged=false, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects?filter=tag-ui&tagged=false, writes []",
+   "actual": "[canvas, charts, plain, portal] 4 of 4 at /projects?filter=tag-ui&tagged=false, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects?filter=tag-ui&tagged=false, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U9",
+   "expected": "[canvas, portal] 2 of 4 at /projects?filter=all-tags&tagged=true&tags=ui, writes [] | [canvas, portal] 2 of 4 at /projects?filter=all-tags&tagged=true&tags=ui, writes []",
+   "actual": "[canvas, portal] 2 of 4 at /projects?filter=all-tags&tagged=true&tags=ui, writes [] | [canvas, portal] 2 of 4 at /projects?filter=all-tags&tagged=true&tags=ui, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U10",
+   "expected": "[canvas, charts, plain, portal] 4 of 4 at /projects?filter=category-frontend&categoryIds=missing, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects?filter=category-frontend&categoryIds=missing, writes []",
+   "actual": "[canvas, charts, plain, portal] 4 of 4 at /projects?filter=category-frontend&categoryIds=missing, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects?filter=category-frontend&categoryIds=missing, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U11",
+   "expected": "[canvas] 1 of 4 at /projects?categoryIds=frontend&subcategoryIds=frontend%2Freact&tags=ui, writes [] | [canvas] 1 of 4 at /projects?categoryIds=frontend&subcategoryIds=frontend%2Freact&tags=ui, writes []",
+   "actual": "[canvas] 1 of 4 at /projects?categoryIds=frontend&subcategoryIds=frontend%2Freact&tags=ui, writes [] | [canvas] 1 of 4 at /projects?categoryIds=frontend&subcategoryIds=frontend%2Freact&tags=ui, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U12",
+   "expected": "[canvas, charts, portal] 3 of 4 at /projects?tags=ui&tags=data, writes [] | [charts, portal] 2 of 4 at /projects?tags=data, writes [{\"method\":\"replace\",\"atMs\":200}] | [charts, portal] 2 of 4 at /projects?tags=data, writes []",
+   "actual": "[canvas, charts, portal] 3 of 4 at /projects?tags=ui&tags=data, writes [] | [charts, portal] 2 of 4 at /projects?tags=data, writes [{\"method\":\"replace\",\"atMs\":200}] | [charts, portal] 2 of 4 at /projects?tags=data, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U13",
+   "expected": "[canvas] 1 of 4 at /projects?categoryIds=frontend&tags=ui, writes [] | [charts, portal] 2 of 4 at /projects?tags=data, writes [{\"method\":\"replace\",\"atMs\":200}] | [charts, portal] 2 of 4 at /projects?tags=data, writes []",
+   "actual": "[canvas] 1 of 4 at /projects?categoryIds=frontend&tags=ui, writes [] | [charts, portal] 2 of 4 at /projects?tags=data, writes [{\"method\":\"replace\",\"atMs\":200}] | [charts, portal] 2 of 4 at /projects?tags=data, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U14/new-tag",
+   "expected": "[field-notes] 1 of 5 at /projects?filter=tag-long-form-essay, writes [] | [field-notes] 1 of 5 at /projects?filter=tag-long-form-essay, writes []",
+   "actual": "[field-notes] 1 of 5 at /projects?filter=tag-long-form-essay, writes [] | [field-notes] 1 of 5 at /projects?filter=tag-long-form-essay, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U14/tag-removed",
+   "expected": "[] 0 of 5 at /projects?filter=tag-long-form-essay, writes [] | [] 0 of 5 at /projects?filter=tag-long-form-essay, writes []",
+   "actual": "[] 0 of 5 at /projects?filter=tag-long-form-essay, writes [] | [] 0 of 5 at /projects?filter=tag-long-form-essay, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U15",
+   "expected": "[] 0 of 4 at /projects?filter=Frontend-Unlisted, writes [] | [] 0 of 4 at /projects?subcategoryIds=__portfolio_missing_subcategory__&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [] 0 of 4 at /projects?subcategoryIds=__portfolio_missing_subcategory__&updated=most-recent, writes [] | [] 0 of 4 at /projects?subcategoryIds=__portfolio_missing_subcategory__&updated=most-recent, writes []",
+   "actual": "[] 0 of 4 at /projects?filter=Frontend-Unlisted, writes [] | [] 0 of 4 at /projects?subcategoryIds=__portfolio_missing_subcategory__&updated=most-recent, writes [{\"method\":\"replace\",\"atMs\":0}] | [] 0 of 4 at /projects?subcategoryIds=__portfolio_missing_subcategory__&updated=most-recent, writes [] | [] 0 of 4 at /projects?subcategoryIds=__portfolio_missing_subcategory__&updated=most-recent, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U16/clean",
+   "expected": "[canvas, charts, plain, portal] 4 of 4 at /projects, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects, writes []",
+   "actual": "[canvas, charts, plain, portal] 4 of 4 at /projects, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U16/invalid",
+   "expected": "[canvas, charts, plain, portal] 4 of 4 at /projects?sort=invalid, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects?sort=invalid, writes []",
+   "actual": "[canvas, charts, plain, portal] 4 of 4 at /projects?sort=invalid, writes [] | [canvas, charts, plain, portal] 4 of 4 at /projects?sort=invalid, writes []",
+   "result": "pass"
+  },
+  {
+   "id": "U16/title",
+   "expected": "[portal, plain, charts, canvas] 4 of 4 at /projects?sort=title, writes [] | [portal, plain, charts, canvas] 4 of 4 at /projects?sort=title, writes []",
+   "actual": "[portal, plain, charts, canvas] 4 of 4 at /projects?sort=title, writes [] | [portal, plain, charts, canvas] 4 of 4 at /projects?sort=title, writes []",
+   "result": "pass"
+  }
+ ]
+}

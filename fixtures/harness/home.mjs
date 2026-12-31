@@ -5,16 +5,17 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { recordPath, snapshotPath } from './baseline.mjs';
 import { chromium, digest, fromPool, inputs, openPage, readJson, root, serve } from './lib.mjs';
 import { comparePixels } from './pixels.mjs';
-import { referenceHost } from './reference-host.mjs';
-import { buildClient, buildPortfolio, clientInput, pack, portfolioHost } from './sites.mjs';
+import { buildClient, buildPortfolio, clientInput, pack } from './sites.mjs';
+import { hosts, isTagLink, projectsOf, viewOf, wrongByKeyboard, wrongDirectViews, wrongView } from './tag-links.mjs';
 
 const { values: options } = parseArgs({ options: { work: { type: 'string' }, site: { type: 'string' }, check: { type: 'boolean', default: false } } });
 if (!options.check && !options.site) throw new Error('Writing the record needs --site <built reference>. Use --check to compare without it.');
-const manifest = await readJson('evidence/reference-manifest.json');
-const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
-const liveLinks = (await readJson('evidence/reference-links.json')).filter((link) => link.from === '/');
+const manifest = await readJson(recordPath('evidence/reference-manifest.json'));
+const snapshot = await readJson(snapshotPath);
+const liveLinks = (await readJson(recordPath('evidence/reference-links.json'))).filter((link) => link.from === '/');
 const files = await inputs(snapshot.id);
 const now = snapshot.inputs[0].capturedAt;
 const work = options.work ?? await mkdtemp(join(tmpdir(), 'portfolio-home-'));
@@ -53,7 +54,7 @@ async function open(name, { viewport = wide, theme = 'light', touch = false, pat
 
 // --- The live page, screenshot by screenshot and as a whole (S27.5) --------------------------
 
-const folder = 'evidence/screenshots/s27-home';
+const folder = recordPath('evidence/screenshots/s27-home');
 if (!options.check) { await rm(join(root, folder), { recursive: true, force: true }); await mkdir(join(root, folder), { recursive: true }); }
 const take = (page, rest) => page.screenshot({ caret: 'hide', animations: 'disabled', ...rest });
 /** Gives the fixture's titles the live page's one line, which pushes the round link aside, so that only this difference is set aside. */
@@ -73,7 +74,7 @@ async function screenshot(view, { viewport, theme }) {
   const file = `home-${view}-${viewport.width}x${viewport.height}-${theme}.png`;
   const bytes = await take(page);
   if (!options.check) await writeFile(join(root, folder, file), bytes);
-  const reference = await readFile(join(root, 'evidence/screenshots', manifest.id, file));
+  const reference = await readFile(join(root, recordPath('evidence/screenshots'), manifest.id, file));
   let match = await comparePixels(page, reference, bytes, viewport.width, viewport.height);
   const known = match.pixels > 0;
   if (known) { await oneLine(page); await settle(); match = await comparePixels(page, reference, await take(page), viewport.width, viewport.height); }
@@ -169,14 +170,8 @@ async function parts() {
 
 // --- Every link of Home and what it opens (S27.2) --------------------------------------------
 
-const viewOf = (page, host) => page.evaluate((names) => ({
-  address: location.pathname + location.search,
-  results: document.querySelector(names.resultsText)?.textContent.replace(/\s+/g, ' ').trim(),
-  chosen: [...document.querySelectorAll(names.controlLabel)].map((label) => `${label.querySelector('span').textContent}: ${label.querySelector('select').selectedOptions[0].textContent}`).join(', '),
-  projects: [...document.querySelectorAll(`${names.card} ${names.cardTitle}`)].map((title) => title.textContent.trim()),
-}), host);
 async function openLinks(name, hrefs) {
-  const host = name === 'portfolio' ? portfolioHost : referenceHost;
+  const host = hosts[name];
   const seen = {};
   await fromPool([0, 1, 2, 3], 4, async (part) => {
     const { page, context } = await open(name);
@@ -205,14 +200,45 @@ async function links() {
   const hrefs = [...new Set(liveLinks.map((link) => link.href).filter((href) => href.startsWith('/')))];
   if (options.site) {
     const views = await openLinks('reference', hrefs);
-    if (options.check) check('reference/links/views', JSON.stringify(views) === JSON.stringify(await readJson('expected/home-links.json')), `${hrefs.length} live views are the recorded ones`);
-    else await writeFile(join(root, 'expected/home-links.json'), `${JSON.stringify(views, null, 1)}\n`);
+    if (options.check) check('reference/links/views', JSON.stringify(views) === JSON.stringify(await readJson(recordPath('expected/home-links.json'))), `${hrefs.length} live views are the recorded ones`);
+    else await writeFile(join(root, recordPath('expected/home-links.json')), `${JSON.stringify(views, null, 1)}\n`);
   }
-  const recorded = await readJson('expected/home-links.json');
+  const recorded = await readJson(recordPath('expected/home-links.json'));
   const views = await openLinks('portfolio', hrefs);
   for (const href of hrefs) {
     const same = JSON.stringify(views[href]) === JSON.stringify(recorded[href]) && recorded[href].results !== undefined && Number(/\d+/.exec(recorded[href].results)?.[0] ?? 0) === recorded[href].projects.length;
     check(`portfolio/links${href.replace('/projects', '')}`, same, same ? recorded[href].results : `${JSON.stringify(views[href]).slice(0, 300)}, live ${JSON.stringify(recorded[href]).slice(0, 300)}`);
+  }
+  const empty = hrefs.filter((href) => !(views[href]?.projects.length > 0));
+  check('portfolio/tags/none-empty', empty.length === 0, empty.length ? empty.join() : `${hrefs.length} destinations list projects`);
+}
+
+// --- Every tag link against the catalogue -----------------------------------------------------
+
+const tagHrefs = (page) => page.locator('.fixture-content a').evaluateAll((all) => all.map((link) => link.getAttribute('href')).filter((href) => href?.startsWith('/projects?filter=tag-')));
+async function tags() {
+  const catalog = projectsOf(files['projects.json'].bytes);
+  const { page, context } = await open('portfolio');
+  const own = await tagHrefs(page);
+  const hrefs = [...new Set(own)];
+  const clicked = await openLinks('portfolio', hrefs);
+  const wrong = hrefs.flatMap((href) => wrongView(clicked[href], href, catalog));
+  check('portfolio/tags/destinations', hrefs.length > 0 && wrong.length === 0, wrong.length ? wrong.slice(0, 5).join('; ') : `${hrefs.length} tag destinations, ${own.length} links, each lists exactly the projects with the tag`);
+  const links = { 'recent-tag': '.szd-portfolio-recent-projects a[href^="/projects?filter=tag-"]', technology: '.szd-portfolio-technology a[href^="/projects?filter=tag-"]' };
+  for (const [name, selector] of Object.entries(links)) {
+    await page.goto(`${servers.portfolio.origin}/`);
+    await page.locator(ready.portfolio).first().waitFor();
+    const reasons = await wrongByKeyboard(page, hosts.portfolio, page.locator(selector).first(), catalog);
+    check(`portfolio/tags/keyboard-${name}`, reasons.length === 0, reasons.join('; '));
+  }
+  const direct = await wrongDirectViews(page, hosts.portfolio, servers.portfolio.origin, hrefs, catalog);
+  check('portfolio/tags/direct', direct.length === 0, direct.length ? direct.slice(0, 5).join('; ') : `${hrefs.length} addresses open the same views and stay as they are`);
+  await context.close();
+  for (const size of sizes) {
+    const other = await open('portfolio', size);
+    const seen = await tagHrefs(other.page);
+    check(`portfolio/tags/links-${size.viewport.width}-${size.theme}`, seen.join() === own.join() && own.every(isTagLink), `${seen.length} tag links`);
+    await other.context.close();
   }
 }
 
@@ -339,7 +365,7 @@ async function fits(name, width) {
 const shots = [];
 const keep = async (job) => { const shot = await job(); if (shot) shots.push(shot); return shot; };
 await fromPool([
-  () => run('portfolio/links', links), () => run('portfolio/names', names), () => run('portfolio/parts', parts),
+  () => run('portfolio/links', links), () => run('portfolio/tags', tags), () => run('portfolio/names', names), () => run('portfolio/parts', parts),
   ...sizes.flatMap((size) => Object.keys(views).map((view) => () => run(`portfolio/screenshot/${view}`, () => keep(() => screenshot(view, size))))),
   ...(options.site ? [...sizes.map((size) => () => run('portfolio/whole-page', () => wholePage(size))), ...['light', 'dark'].map((theme) => () => run('portfolio/names/box', () => box(theme)))] : []),
   () => run('client', async () => {
@@ -357,6 +383,6 @@ await Promise.all(Object.values(servers).map((server) => server.close()));
 if (!options.work) await rm(work, { recursive: true, force: true });
 const byName = (key) => (a, b) => a[key].localeCompare(b[key], 'en', { numeric: true });
 items.sort(byName('id'));
-if (!options.check) await writeFile(join(root, 'evidence/home-record.json'), `${JSON.stringify({ version: 1, referenceId: manifest.id, snapshotId: snapshot.id, exceptions, items, screenshots: shots.sort(byName('file')) }, null, 1)}\n`);
+if (!options.check) await writeFile(join(root, recordPath('evidence/home-record.json')), `${JSON.stringify({ version: 1, referenceId: manifest.id, snapshotId: snapshot.id, exceptions, items, screenshots: shots.sort(byName('file')) }, null, 1)}\n`);
 console.log(problems.length ? `${problems.join('\n')}\n${problems.length} of ${items.length} failed.` : `Home checks pass: ${items.length} items.`);
 process.exitCode = problems.length ? 1 : 0;
