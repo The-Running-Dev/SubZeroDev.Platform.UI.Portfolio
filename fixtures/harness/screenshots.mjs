@@ -3,16 +3,17 @@
 // The clock is the snapshot's capture time, so card ages read as they did on the live site.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { recordPath, snapshotPath } from './baseline.mjs';
 import { chromium, digest, fromPool, inputs, openPage, readJson, root, serve } from './lib.mjs';
 import { checkInputs } from './compare.mjs';
 
 const site = process.argv[process.argv.indexOf('--site') + 1];
-const manifest = await readJson('evidence/reference-manifest.json');
-const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
+const manifest = await readJson(recordPath('evidence/reference-manifest.json'));
+const snapshot = await readJson(snapshotPath);
 const badges = await readJson(`baseline/snapshots/${snapshot.id}/badges/index.json`);
 const now = snapshot.inputs[0].capturedAt;
 const menuFix = process.argv.includes('--menu-fix');
-const folder = `evidence/screenshots/${manifest.id}${menuFix ? '-menu-fix' : ''}`;
+const folder = recordPath(`evidence/screenshots/${manifest.id}${menuFix ? '-menu-fix' : ''}`);
 const top = (selector, gap = 0) => async (page) => { await page.evaluate(([target, space]) => { const element = document.querySelector(target); scrollTo({ top: element.getBoundingClientRect().top + scrollY - space, behavior: 'instant' }); }, [selector, gap]); };
 
 const views = [

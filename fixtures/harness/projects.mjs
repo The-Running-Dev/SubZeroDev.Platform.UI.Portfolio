@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { recordPath, snapshotPath } from './baseline.mjs';
 import { checkInputs, compareCase } from './compare.mjs';
 import { legacyCases } from './legacy-cases.mjs';
 import { expectedLegacy, foundCounts, observedLegacy } from './legacy-expected.mjs';
@@ -16,11 +17,11 @@ import { buildClient, buildPortfolio, clientHost, clientInput, pack, portfolioHo
 
 const { values: options } = parseArgs({ options: { work: { type: 'string' }, site: { type: 'string' }, check: { type: 'boolean', default: false } } });
 if (!options.check && !options.site) throw new Error('Writing the record needs --site <built reference>. Use --check to compare without it.');
-const manifest = await readJson('evidence/reference-manifest.json');
-const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
+const manifest = await readJson(recordPath('evidence/reference-manifest.json'));
+const snapshot = await readJson(snapshotPath);
 const differences = await readJson('expected/legacy-differences.json');
 const comparisons = await readJson('expected/comparisons.json');
-const legacy = (await Promise.all(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'B', 'N', 'G'].map((name) => readJson(`expected/legacy/${name}.json`)))).flat();
+const legacy = (await Promise.all(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'B', 'N', 'G'].map((name) => readJson(recordPath(`expected/legacy/${name}.json`))))).flat();
 const now = snapshot.inputs[0].capturedAt;
 const work = options.work ?? await mkdtemp(join(tmpdir(), 'portfolio-projects-'));
 const sites = options.work
@@ -89,7 +90,7 @@ const scrollTop = (page, selector, gap) => page.evaluate(([target, space]) => sc
 const search = async (page, name, text) => { await page.locator(hosts[name].search).fill(text); await page.evaluate(() => { document.activeElement?.blur(); }); await page.clock.runFor(1000).catch(() => undefined); };
 const expandFirst = (page, name) => page.locator(hosts[name].viewMore).first().click();
 
-const folder = 'evidence/screenshots/s26-projects';
+const folder = recordPath('evidence/screenshots/s26-projects');
 if (!options.check) { await rm(join(root, folder), { recursive: true, force: true }); await mkdir(join(root, folder), { recursive: true }); }
 const views = {
   default: { path: '/projects' },
@@ -112,7 +113,7 @@ async function screenshot(view, { viewport, theme }) {
   await page.waitForTimeout(500);
   const bytes = await page.screenshot({ caret: 'hide', animations: 'disabled' });
   if (!options.check) await writeFile(join(root, folder, file), bytes);
-  const { ok, detail } = await alike(page, await readFile(join(root, 'evidence/screenshots', manifest.id, file)), bytes, viewport);
+  const { ok, detail } = await alike(page, await readFile(join(root, recordPath('evidence/screenshots'), manifest.id, file)), bytes, viewport);
   check(`portfolio/screenshot/${file}`, ok, detail);
   await context.close();
   return { file, digest: digest(bytes) };
@@ -295,6 +296,6 @@ await browser.close();
 await Promise.all(Object.values(servers).map((server) => server.close()));
 if (!options.work) await rm(work, { recursive: true, force: true });
 items.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
-if (!options.check) await writeFile(join(root, 'evidence/projects-record.json'), `${JSON.stringify({ version: 1, referenceId: manifest.id, snapshotId: snapshot.id, items, screenshots: shots }, null, 1)}\n`);
+if (!options.check) await writeFile(join(root, recordPath('evidence/projects-record.json')), `${JSON.stringify({ version: 1, referenceId: manifest.id, snapshotId: snapshot.id, items, screenshots: shots }, null, 1)}\n`);
 console.log(problems.length ? `${problems.join('\n')}\n${problems.length} of ${items.length} failed.` : `Projects checks pass: ${items.length} items.`);
 process.exitCode = problems.length ? 1 : 0;

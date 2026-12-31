@@ -6,6 +6,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
+import { recordPath } from './baseline.mjs';
 import { digest, readJson, root } from './lib.mjs';
 import { openArchive, pack } from './sites.mjs';
 
@@ -13,7 +14,7 @@ const { values: options } = parseArgs({ options: { site: { type: 'string' }, arc
 if (!options.site) throw new Error('The visual checks need --site <built reference>.');
 const run = promisify(execFile);
 const repository = join(root, '..');
-const manifest = await readJson('evidence/reference-manifest.json');
+const manifest = await readJson(recordPath('evidence/reference-manifest.json'));
 const archive = options.archive ? await openArchive(resolve(options.archive)) : await pack(join(repository, 'release'));
 const work = await mkdtemp(join(tmpdir(), 'portfolio-release-'));
 console.log(`Checking ${archive.file}\n${archive.digest}`);
@@ -65,8 +66,8 @@ results.push({ id: 'dry-run', criteria: ['S28.7'], tarballDigest: archive.digest
 
 await rm(work, { recursive: true, force: true });
 const failed = results.filter((one) => one.result !== 'pass').map((one) => one.id);
-const evidence = await Promise.all((await readdir(join(root, 'evidence'))).filter((file) => /^(gate|cv|header|home|projects)-record\.json$/.test(file)).sort().map(async (file) => ({ file, digest: digest(await readFile(join(root, 'evidence', file))) })));
-await mkdir(join(root, 'evidence'), { recursive: true });
-await writeFile(join(root, 'evidence/release-record.json'), `${JSON.stringify({ version: 1, package: { name, version, license, distTag: publishConfig.tag }, archive: { file: basename(archive.file), digest: archive.digest, integrity: archive.integrity, files: listed }, reference: { id: manifest.id, label: manifest.label }, results: results.sort((a, b) => a.id.localeCompare(b.id)), evidence, published: false }, null, 1)}\n`);
+const evidence = await Promise.all((await readdir(join(root, recordPath('evidence')))).filter((file) => /^(gate|cv|header|home|projects)-record\.json$/.test(file)).sort().map(async (file) => ({ file, digest: digest(await readFile(join(root, recordPath('evidence'), file))) })));
+await mkdir(join(root, recordPath('evidence')), { recursive: true });
+await writeFile(join(root, recordPath('evidence/release-record.json')), `${JSON.stringify({ version: 1, package: { name, version, license, distTag: publishConfig.tag }, archive: { file: basename(archive.file), digest: archive.digest, integrity: archive.integrity, files: listed }, reference: { id: manifest.id, label: manifest.label }, results: results.sort((a, b) => a.id.localeCompare(b.id)), evidence, published: false }, null, 1)}\n`);
 console.log(failed.length ? `Not ready: ${failed.join(', ')}` : `Ready: ${results.length} checks pass on ${archive.digest} (${manifest.label}).`);
 process.exitCode = failed.length ? 1 : 0;

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "portfolio-05e8a69-exact-tags",
+  "label": "pinned reference parity",
+  "revision": "05e8a6956410979f132323a45802b075e1bafa23",
+  "imageDigest": "sha256:5f85b8e5ec44db00ae6f1d1f6ba49fe090773a10a0291d7cd2f7cd6cead2001c",
+  "buildImageDigest": "sha256:5f85b8e5ec44db00ae6f1d1f6ba49fe090773a10a0291d7cd2f7cd6cead2001c",
+  "templateCommit": "7097444a7253177edc1555118319b79939d4635b",
+  "overlayDigest": "sha256:765b84d9314f00ee8cfe2e816faba0c3916f92ef5740c469647a18db9fab7437",
+  "gaps": [
+    "Not a deployed site. It was built locally in the pinned build image, whose template does not have the exact-tag correction. The source changes of The-Running-Dev/Docs-Template commit e3682b0 (pull request 106), which are not in the template commit, were applied over it with patch. No site image was made, so imageDigest repeats the build image."
+  ]
+}

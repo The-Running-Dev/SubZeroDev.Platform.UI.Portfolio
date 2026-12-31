@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "portfolio-2026-12-31",
+  "inputs": [
+    { "name": "projects.json", "sourceUrl": "https://the-running-dev.github.io/Data/portfolio/projects.json", "digest": "sha256:3ad3d3e6c6e1f26e77ae0459ad03096de645358460d22b72d58d2619d14d88ee", "capturedAt": "2026-12-31T08:40:13Z" },
+    { "name": "portfolioData.json", "sourceUrl": "https://the-running-dev.github.io/Data/portfolio/portfolioData.json", "digest": "sha256:57950c4f3e9fccc6f16bab5cc32bc89f6fa54a356dd4ff19e83479dd1eb4d489", "capturedAt": "2026-12-31T08:40:13Z" },
+    { "name": "cvData.json", "sourceUrl": "https://the-running-dev.github.io/Data/portfolio/cvData.json", "digest": "sha256:7b2d66f60148c87b329cb88f2800bc7bc582263b2efb4a03f80c93abff440c42", "capturedAt": "2026-12-31T08:40:13Z" }
+  ]
+}

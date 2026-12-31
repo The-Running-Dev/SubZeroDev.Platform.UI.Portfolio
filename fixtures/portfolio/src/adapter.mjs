@@ -30,10 +30,10 @@ function card([id, project]) {
   };
 }
 
-/** The site links a name to Projects only when something there matches it. */
+/** The site links a name to Projects only when something there matches it. A tag link needs that exact tag, compared as the `tag-` filter compares it. */
 function linkRules(catalog) {
-  const tags = flatten(catalog).flatMap((project) => project.tags ?? []).map((tag) => tag.toLowerCase());
-  const byTag = (name) => { const key = tagKey(name); return tags.some((tag) => tag.includes(key)) ? filterLink(`tag-${key}`) : undefined; };
+  const tags = new Set(flatten(catalog).flatMap((project) => project.tags ?? []).map(tagKey));
+  const byTag = (name) => { const key = tagKey(name); return tags.has(key) ? filterLink(`tag-${key}`) : undefined; };
   const variants = (name) => { const text = name.toLowerCase().trim(); return [text, text.replace(/node\.?js/g, 'nodejs'), text.replace(/^\.?net$/, 'net').replace(/dotnet/g, 'net')]; };
   const byTechnology = (name, categoryName) => {
     const category = catalog.find((item) => item.category.toLowerCase() === categoryName.toLowerCase());

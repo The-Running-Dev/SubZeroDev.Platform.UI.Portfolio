@@ -261,3 +261,24 @@ test("M2-M11 trees are compared with their lists", async () => {
   const [code] = (await json("expected/composition/M7.json")).runs;
   assert.match(compareOutline("M7", code.outline, run.outline).join("\n"), /^M7: \/now/);
 });
+
+test("P49 the corrected reference and its data are a second baseline with their own identities", async () => {
+  const folder = "baselines/portfolio-05e8a69-exact-tags";
+  const [next, data, uses, shots] = await Promise.all(["reference-manifest", "snapshot-portfolio-2026-12-31", "reference-snapshot-uses", "screenshots/portfolio-05e8a69-exact-tags/index"].map((name) => json(`${folder}/evidence/${name}.json`)));
+  assert.equal(next.label, "pinned reference parity");
+  assert.notEqual(next.id, manifest.id);
+  assert.notEqual(data.id, snapshot.id);
+  assert.equal(next.gaps.length, 1);
+  const known = new Map(data.inputs.map((input) => [`${data.id} ${input.name}`, input.digest]));
+  for (const input of data.inputs) assert.equal(digest(await bytes(`baseline/snapshots/${data.id}/${input.name}`)), input.digest, input.name);
+  for (const name of Object.keys(catalogs)) known.set(`catalog:${name} projects.json`, digest(await bytes(`baseline/catalogs/${name}.json`)));
+  for (const use of uses) assert.equal(use.observedDigest, known.get(`${use.snapshotId} ${use.inputName}`), `${use.caseId} ${use.inputName}`);
+  for (const shot of shots) {
+    assert.equal(digest(await bytes(`${folder}/evidence/screenshots/${next.id}/${shot.file}`)), shot.digest, shot.file);
+    assert.deepEqual([shot.referenceId, shot.snapshotId], [next.id, data.id]);
+  }
+  for (const record of ["cv", "home", "projects"]) {
+    const one = await json(`${folder}/evidence/${record}-record.json`);
+    assert.deepEqual([one.referenceId, one.snapshotId], [next.id, data.id], record);
+  }
+});

@@ -1,0 +1,770 @@
+{
+ "version": 1,
+ "referenceId": "portfolio-05e8a69-exact-tags",
+ "snapshotId": "portfolio-2026-12-31",
+ "exceptions": {
+  "long-title": "A long project title breaks over two lines, so the round link beside it can be used. On the live page the title pushes the link out of the card, where it is cut off.",
+  "touch-names": "On a touch screen the names under a technology are always listed. The live page has them only in the box that opens on hover."
+ },
+ "items": [
+  {
+   "id": "client/fits/320",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/390",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/768",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/997",
+   "result": "pass"
+  },
+  {
+   "id": "client/fits/1440",
+   "result": "pass"
+  },
+  {
+   "id": "client/plain/390-light/accessible",
+   "result": "pass",
+   "detail": "14 headings, links and entries"
+  },
+  {
+   "id": "client/plain/390-light/errors",
+   "result": "pass"
+  },
+  {
+   "id": "client/plain/390-light/grid",
+   "result": "pass",
+   "detail": "1 columns"
+  },
+  {
+   "id": "client/plain/390-light/layout",
+   "result": "pass"
+  },
+  {
+   "id": "client/plain/390-light/order",
+   "result": "pass",
+   "detail": "szd-portfolio-hero,szd-portfolio-section-nav,case-studies,places,contact: Civic Exhibit,Atlas Identity"
+  },
+  {
+   "id": "client/plain/390-light/stylesheets",
+   "result": "pass",
+   "detail": "home: 169 selectors, 0 of the site's own"
+  },
+  {
+   "id": "client/plain/1440-light/accessible",
+   "result": "pass",
+   "detail": "14 headings, links and entries"
+  },
+  {
+   "id": "client/plain/1440-light/errors",
+   "result": "pass"
+  },
+  {
+   "id": "client/plain/1440-light/grid",
+   "result": "pass",
+   "detail": "2 columns"
+  },
+  {
+   "id": "client/plain/1440-light/layout",
+   "result": "pass"
+  },
+  {
+   "id": "client/plain/1440-light/order",
+   "result": "pass",
+   "detail": "szd-portfolio-hero,szd-portfolio-section-nav,case-studies,places,contact: Civic Exhibit,Atlas Identity"
+  },
+  {
+   "id": "client/plain/1440-light/stylesheets",
+   "result": "pass",
+   "detail": "home: 169 selectors, 0 of the site's own"
+  },
+  {
+   "id": "client/theme",
+   "result": "pass",
+   "detail": "light, dark and no theme each look different"
+  },
+  {
+   "id": "client/themed/390-dark/accessible",
+   "result": "pass",
+   "detail": "14 headings, links and entries"
+  },
+  {
+   "id": "client/themed/390-dark/errors",
+   "result": "pass"
+  },
+  {
+   "id": "client/themed/390-dark/grid",
+   "result": "pass",
+   "detail": "1 columns"
+  },
+  {
+   "id": "client/themed/390-dark/layout",
+   "result": "pass"
+  },
+  {
+   "id": "client/themed/390-dark/order",
+   "result": "pass",
+   "detail": "szd-portfolio-hero,szd-portfolio-section-nav,case-studies,places,contact: Civic Exhibit,Atlas Identity"
+  },
+  {
+   "id": "client/themed/390-dark/stylesheets",
+   "result": "pass",
+   "detail": "home: 169 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
+  },
+  {
+   "id": "client/themed/390-light/accessible",
+   "result": "pass",
+   "detail": "14 headings, links and entries"
+  },
+  {
+   "id": "client/themed/390-light/errors",
+   "result": "pass"
+  },
+  {
+   "id": "client/themed/390-light/grid",
+   "result": "pass",
+   "detail": "1 columns"
+  },
+  {
+   "id": "client/themed/390-light/layout",
+   "result": "pass"
+  },
+  {
+   "id": "client/themed/390-light/order",
+   "result": "pass",
+   "detail": "szd-portfolio-hero,szd-portfolio-section-nav,case-studies,places,contact: Civic Exhibit,Atlas Identity"
+  },
+  {
+   "id": "client/themed/390-light/stylesheets",
+   "result": "pass",
+   "detail": "home: 169 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
+  },
+  {
+   "id": "client/themed/1440-dark/accessible",
+   "result": "pass",
+   "detail": "14 headings, links and entries"
+  },
+  {
+   "id": "client/themed/1440-dark/errors",
+   "result": "pass"
+  },
+  {
+   "id": "client/themed/1440-dark/grid",
+   "result": "pass",
+   "detail": "2 columns"
+  },
+  {
+   "id": "client/themed/1440-dark/layout",
+   "result": "pass"
+  },
+  {
+   "id": "client/themed/1440-dark/order",
+   "result": "pass",
+   "detail": "szd-portfolio-hero,szd-portfolio-section-nav,case-studies,places,contact: Civic Exhibit,Atlas Identity"
+  },
+  {
+   "id": "client/themed/1440-dark/stylesheets",
+   "result": "pass",
+   "detail": "home: 169 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
+  },
+  {
+   "id": "client/themed/1440-light/accessible",
+   "result": "pass",
+   "detail": "14 headings, links and entries"
+  },
+  {
+   "id": "client/themed/1440-light/errors",
+   "result": "pass"
+  },
+  {
+   "id": "client/themed/1440-light/grid",
+   "result": "pass",
+   "detail": "2 columns"
+  },
+  {
+   "id": "client/themed/1440-light/layout",
+   "result": "pass"
+  },
+  {
+   "id": "client/themed/1440-light/order",
+   "result": "pass",
+   "detail": "szd-portfolio-hero,szd-portfolio-section-nav,case-studies,places,contact: Civic Exhibit,Atlas Identity"
+  },
+  {
+   "id": "client/themed/1440-light/stylesheets",
+   "result": "pass",
+   "detail": "home: 169 selectors, 0 of the site's own; index: 60 selectors, 59 of the site's own"
+  },
+  {
+   "id": "portfolio/errors",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/320",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/390",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/768",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/997",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/fits/1440",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/links?filter=AI%20%26%20Developer%20Tooling-Agentic%20Engineering",
+   "result": "pass",
+   "detail": "Projects: 2"
+  },
+  {
+   "id": "portfolio/links?filter=Automation-PowerShell",
+   "result": "pass",
+   "detail": "Projects: 5"
+  },
+  {
+   "id": "portfolio/links?filter=Backend-.NET",
+   "result": "pass",
+   "detail": "Projects: 10"
+  },
+  {
+   "id": "portfolio/links?filter=Backend-Node.JS",
+   "result": "pass",
+   "detail": "Projects: 6"
+  },
+  {
+   "id": "portfolio/links?filter=category-ai%20%26%20developer%20tooling",
+   "result": "pass",
+   "detail": "Projects: 7"
+  },
+  {
+   "id": "portfolio/links?filter=category-automation",
+   "result": "pass",
+   "detail": "Projects: 12"
+  },
+  {
+   "id": "portfolio/links?filter=category-backend",
+   "result": "pass",
+   "detail": "Projects: 16"
+  },
+  {
+   "id": "portfolio/links?filter=category-business%20intelligence",
+   "result": "pass",
+   "detail": "Projects: 2"
+  },
+  {
+   "id": "portfolio/links?filter=category-desktop",
+   "result": "pass",
+   "detail": "Projects: 7"
+  },
+  {
+   "id": "portfolio/links?filter=category-frontend",
+   "result": "pass",
+   "detail": "Projects: 8"
+  },
+  {
+   "id": "portfolio/links?filter=category-games%20%26%20simulation",
+   "result": "pass",
+   "detail": "Projects: 9"
+  },
+  {
+   "id": "portfolio/links?filter=category-infrastructure",
+   "result": "pass",
+   "detail": "Projects: 7"
+  },
+  {
+   "id": "portfolio/links?filter=category-open%20source",
+   "result": "pass",
+   "detail": "Projects: 10"
+  },
+  {
+   "id": "portfolio/links?filter=category-platforms%20%26%20shared%20libraries",
+   "result": "pass",
+   "detail": "Projects: 13"
+  },
+  {
+   "id": "portfolio/links?filter=Desktop-Windows",
+   "result": "pass",
+   "detail": "Projects: 7"
+  },
+  {
+   "id": "portfolio/links?filter=Frontend-Angular",
+   "result": "pass",
+   "detail": "Projects: 6"
+  },
+  {
+   "id": "portfolio/links?filter=Frontend-React",
+   "result": "pass",
+   "detail": "Projects: 2"
+  },
+  {
+   "id": "portfolio/links?filter=tag-acceptance-testing",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-api",
+   "result": "pass",
+   "detail": "Projects: 4"
+  },
+  {
+   "id": "portfolio/links?filter=tag-asp.net",
+   "result": "pass",
+   "detail": "Projects: 5"
+  },
+  {
+   "id": "portfolio/links?filter=tag-aws",
+   "result": "pass",
+   "detail": "Projects: 2"
+  },
+  {
+   "id": "portfolio/links?filter=tag-azure",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-bash",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-business-intelligence",
+   "result": "pass",
+   "detail": "Projects: 3"
+  },
+  {
+   "id": "portfolio/links?filter=tag-c%23",
+   "result": "pass",
+   "detail": "Projects: 11"
+  },
+  {
+   "id": "portfolio/links?filter=tag-caching",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-ci%2Fcd",
+   "result": "pass",
+   "detail": "Projects: 9"
+  },
+  {
+   "id": "portfolio/links?filter=tag-cross-platform",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-docker",
+   "result": "pass",
+   "detail": "Projects: 16"
+  },
+  {
+   "id": "portfolio/links?filter=tag-game",
+   "result": "pass",
+   "detail": "Projects: 8"
+  },
+  {
+   "id": "portfolio/links?filter=tag-github-actions",
+   "result": "pass",
+   "detail": "Projects: 8"
+  },
+  {
+   "id": "portfolio/links?filter=tag-iac",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-in-development",
+   "result": "pass",
+   "detail": "Projects: 8"
+  },
+  {
+   "id": "portfolio/links?filter=tag-orm",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-react",
+   "result": "pass",
+   "detail": "Projects: 6"
+  },
+  {
+   "id": "portfolio/links?filter=tag-released",
+   "result": "pass",
+   "detail": "Projects: 12"
+  },
+  {
+   "id": "portfolio/links?filter=tag-sql",
+   "result": "pass",
+   "detail": "Projects: 7"
+  },
+  {
+   "id": "portfolio/links?filter=tag-testing",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-tooling",
+   "result": "pass",
+   "detail": "Project: 1"
+  },
+  {
+   "id": "portfolio/links?filter=tag-typescript",
+   "result": "pass",
+   "detail": "Projects: 24"
+  },
+  {
+   "id": "portfolio/links/destinations",
+   "result": "pass",
+   "detail": "47 links go where the live ones go"
+  },
+  {
+   "id": "portfolio/links/external",
+   "result": "pass",
+   "detail": "each opens in a new tab"
+  },
+  {
+   "id": "portfolio/names/box-as-live-dark",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/names/box-as-live-light",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/names/closed-390",
+   "result": "pass",
+   "detail": "0 open without a pointer or the focus"
+  },
+  {
+   "id": "portfolio/names/closed-1440",
+   "result": "pass",
+   "detail": "0 open without a pointer or the focus"
+  },
+  {
+   "id": "portfolio/names/keyboard-390",
+   "result": "pass",
+   "detail": "32 technologies"
+  },
+  {
+   "id": "portfolio/names/keyboard-1440",
+   "result": "pass",
+   "detail": "32 technologies"
+  },
+  {
+   "id": "portfolio/names/pointer-390",
+   "result": "pass",
+   "detail": "32 technologies"
+  },
+  {
+   "id": "portfolio/names/pointer-1440",
+   "result": "pass",
+   "detail": "32 technologies"
+  },
+  {
+   "id": "portfolio/names/touch",
+   "result": "pass",
+   "detail": "32 technologies list their names without a tap (touch-names)"
+  },
+  {
+   "id": "portfolio/parts/categories",
+   "result": "pass",
+   "detail": "10 as in the data"
+  },
+  {
+   "id": "portfolio/parts/introduction",
+   "result": "pass",
+   "detail": "2 as in the data"
+  },
+  {
+   "id": "portfolio/parts/recent-projects",
+   "result": "pass",
+   "detail": "[[\"SubZeroDev.Platform.UI.Masthead\",1,3],[\"SubZeroDev.Adventures\",1,3],[\"GitHub-ActionTemplates\",1,3]]"
+  },
+  {
+   "id": "portfolio/parts/round-links-inside-their-cards",
+   "result": "pass",
+   "detail": "0 outside"
+  },
+  {
+   "id": "portfolio/parts/statistics",
+   "result": "pass",
+   "detail": "8 as in the data"
+  },
+  {
+   "id": "portfolio/parts/technologies",
+   "result": "pass",
+   "detail": "43 as in the data"
+  },
+  {
+   "id": "portfolio/screenshot/home-category-cards-390x844-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-category-cards-390x844-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-category-cards-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-category-cards-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-default-390x844-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-default-390x844-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-default-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-default-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-technology-cards-390x844-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs once titles have one line (long-title)"
+  },
+  {
+   "id": "portfolio/screenshot/home-technology-cards-390x844-light.png",
+   "result": "pass",
+   "detail": "no pixel differs once titles have one line (long-title)"
+  },
+  {
+   "id": "portfolio/screenshot/home-technology-cards-1440x900-dark.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/screenshot/home-technology-cards-1440x900-light.png",
+   "result": "pass",
+   "detail": "no pixel differs"
+  },
+  {
+   "id": "portfolio/tags/destinations",
+   "result": "pass",
+   "detail": "23 tag destinations, 27 links, each lists exactly the projects with the tag"
+  },
+  {
+   "id": "portfolio/tags/direct",
+   "result": "pass",
+   "detail": "23 addresses open the same views and stay as they are"
+  },
+  {
+   "id": "portfolio/tags/keyboard-recent-tag",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/tags/keyboard-technology",
+   "result": "pass"
+  },
+  {
+   "id": "portfolio/tags/links-390-dark",
+   "result": "pass",
+   "detail": "27 tag links"
+  },
+  {
+   "id": "portfolio/tags/links-390-light",
+   "result": "pass",
+   "detail": "27 tag links"
+  },
+  {
+   "id": "portfolio/tags/links-1440-dark",
+   "result": "pass",
+   "detail": "27 tag links"
+  },
+  {
+   "id": "portfolio/tags/links-1440-light",
+   "result": "pass",
+   "detail": "27 tag links"
+  },
+  {
+   "id": "portfolio/tags/none-empty",
+   "result": "pass",
+   "detail": "40 destinations list projects"
+  },
+  {
+   "id": "portfolio/titles/longest-320",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 4 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 4 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 4 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-390",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-768",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 1 line, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 1 line, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-997",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 2 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 2 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 2 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-1440",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/longest-1920",
+   "result": "pass",
+   "detail": "SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible; SubZeroDev.GameEngine (GodComplex: Consequences): 3 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-320",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 2 lines, link visible; SubZeroDev.Adventures: 2 lines, link visible; GitHub-ActionTemplates: 2 lines, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-390",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 2 lines, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-768",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 1 line, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-997",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 1 line, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-1440",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 2 lines, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/titles/recent-1920",
+   "result": "pass",
+   "detail": "SubZeroDev.Platform.UI.Masthead: 2 lines, link visible; SubZeroDev.Adventures: 1 line, link visible; GitHub-ActionTemplates: 1 line, link visible"
+  },
+  {
+   "id": "portfolio/whole-page/390-dark",
+   "result": "pass",
+   "detail": "182 texts match, and no pixels are different once titles have one line (long-title)"
+  },
+  {
+   "id": "portfolio/whole-page/390-light",
+   "result": "pass",
+   "detail": "182 texts match, and no pixels are different once titles have one line (long-title)"
+  },
+  {
+   "id": "portfolio/whole-page/1440-dark",
+   "result": "pass",
+   "detail": "182 texts match, and no pixels are different once titles have one line (long-title)"
+  },
+  {
+   "id": "portfolio/whole-page/1440-light",
+   "result": "pass",
+   "detail": "182 texts match, and no pixels are different once titles have one line (long-title)"
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "client-home-plain-390x844-light.png",
+   "digest": "sha256:40204e535e75e3426d8823e2536851bc46a26cb65bab8cf2ff6edea6ae44e36a"
+  },
+  {
+   "file": "client-home-plain-1440x900-light.png",
+   "digest": "sha256:7d6476efbfc506cd7837e375e4a66aeb625c5837c723d10060914352dac33431"
+  },
+  {
+   "file": "client-home-themed-390x844-dark.png",
+   "digest": "sha256:6f26a429d67c6d936fca09ecee5aba18cd9806cd283926b82cc03f9fd7f91e7d"
+  },
+  {
+   "file": "client-home-themed-390x844-light.png",
+   "digest": "sha256:5b7437a0e739b9b0b9bad0a49484959d4405498ca31fd60dab9fe6a14ecf5cf0"
+  },
+  {
+   "file": "client-home-themed-1440x900-dark.png",
+   "digest": "sha256:0790fe1fd605abbbec390bea25a82614d8a43cac2716437dbd1f7ab126ea728b"
+  },
+  {
+   "file": "client-home-themed-1440x900-light.png",
+   "digest": "sha256:f55305ad16af71d121313b4353d8526f961fbd50b577f168a19b6c585bb9579a"
+  },
+  {
+   "file": "home-category-cards-390x844-dark.png",
+   "digest": "sha256:d780ee013304cb1a391e5f1680b85faf29d31f168c8537ebb80ee87f7896d24f"
+  },
+  {
+   "file": "home-category-cards-390x844-light.png",
+   "digest": "sha256:c00d6b0b91eabe20c42a7ca8053bc3d783605af7713d8be8e2c3272488c3655a"
+  },
+  {
+   "file": "home-category-cards-1440x900-dark.png",
+   "digest": "sha256:773ef7d6aae6b2627440b6ba0547d5024fb730b4627a80953baeb8cc4e1ac3a4"
+  },
+  {
+   "file": "home-category-cards-1440x900-light.png",
+   "digest": "sha256:75fae351e2e42018dadabbfbe35b6b340a9359381f0246c32295a80c0a6bc6da"
+  },
+  {
+   "file": "home-default-390x844-dark.png",
+   "digest": "sha256:cd0769d38cfe73cd519b5fd56443a084b953b649fc77a88a84ae528e8b57eaf1"
+  },
+  {
+   "file": "home-default-390x844-light.png",
+   "digest": "sha256:c8d49cc7f52d28c6c518241cc64cd80381df34795a231ac516a8dbc97c1932de"
+  },
+  {
+   "file": "home-default-1440x900-dark.png",
+   "digest": "sha256:6774bfbdbe6b25cdba46f7985ac2b3c81da9ebddca8e5abfa21cf7f82122ac8f"
+  },
+  {
+   "file": "home-default-1440x900-light.png",
+   "digest": "sha256:4066068399c6f3079b5aac9cfc6c9f5062f9771abeae7855212c506c9dd9bd15"
+  },
+  {
+   "file": "home-technology-cards-390x844-dark.png",
+   "digest": "sha256:a1cbeabff86b895283bd404a385d2d3ee1f1a48c26d675d99abd111d0fab1a5c"
+  },
+  {
+   "file": "home-technology-cards-390x844-light.png",
+   "digest": "sha256:1ef480d4d67375c62518d56df8ed7c330e28dfdbd574db7fb489a6e292239df5"
+  },
+  {
+   "file": "home-technology-cards-1440x900-dark.png",
+   "digest": "sha256:d7ba952e433ba905c73cc2503a303ef400007a9bba72f225e66aa4685ffc7dc0"
+  },
+  {
+   "file": "home-technology-cards-1440x900-light.png",
+   "digest": "sha256:18a2c3392446daca8555b084735fea2c056173c886320c03e6edcbd25e90a454"
+  }
+ ]
+}

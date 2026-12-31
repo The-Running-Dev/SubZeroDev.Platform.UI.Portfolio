@@ -4,6 +4,7 @@ import { mkdtemp, readFile, readdir, realpath, lstat, rm, writeFile } from 'node
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
+import { recordPath, snapshotPath } from './baseline.mjs';
 import { checkInputs, compareCanonical, compareCase, compareOutline, compareReferenceOutline, gateFailures } from './compare.mjs';
 import { compareRun, runClientCases, runM1 } from './composition.mjs';
 import { graphProblems } from './import-graph.mjs';
@@ -13,11 +14,11 @@ import { runCase } from './run-case.mjs';
 import { buildClient, buildPortfolio, clientHost, clientInput, openArchive, pack, portfolioHost } from './sites.mjs';
 
 const { values: options } = parseArgs({ options: { archive: { type: 'string' }, work: { type: 'string' }, keep: { type: 'boolean', default: false }, check: { type: 'boolean', default: false } } });
-const snapshot = await readJson('evidence/snapshot-portfolio-2026-12-29.json');
-const manifest = await readJson('evidence/reference-manifest.json');
+const snapshot = await readJson(snapshotPath);
+const manifest = await readJson(recordPath('evidence/reference-manifest.json'));
 const canonical = (await Promise.all(['U', 'D', 'C', 'H', 'G'].map((name) => readJson(`expected/canonical/${name}.json`)))).flat();
 const scripts = await readJson('expected/canonical/scripts.json');
-const legacyLinks = await readJson('expected/legacy/L2.json');
+const legacyLinks = await readJson(recordPath('expected/legacy/L2.json'));
 const links = await readJson('expected/canonical/C13-C14-links.json');
 
 const items = [];
@@ -196,7 +197,7 @@ await guard('S23.4/shared-timeline', 'the same timeline in both sites', async ()
 
 const describe = (runs) => runs.map((run) => `${run.id}: ${run.state ?? 'page'}${run.errorCode ? ` ${run.errorCode}` : ''}, ${run.outline.length} parts, outline ${digest(JSON.stringify(run.outline)).slice(0, 19)}`).join(' | ');
 await guard('M1/home', 'the reference Home and CV', async () => {
-  const reference = await readJson('expected/composition/M1.json');
+  const reference = await readJson(recordPath('expected/composition/M1.json'));
   for (const page of await runM1(browser, servers.portfolio.origin, snapshot.id)) {
     const expected = reference.runs.find((run) => run.id === page.id);
     const required = page.id === 'home' ? ['projects.json', 'portfolioData.json'] : ['projects.json', 'portfolioData.json', 'cvData.json'];
@@ -232,7 +233,7 @@ const record = {
   tarballDigest: archive.digest, importGraphEvidence: graph.evidence, items: items.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })),
 };
 const failures = gateFailures(record);
-if (!options.check) await writeFile(join(root, 'evidence/gate-record.json'), `${JSON.stringify(record, null, 1)}\n`);
+if (!options.check) await writeFile(join(root, recordPath('evidence/gate-record.json')), `${JSON.stringify(record, null, 1)}\n`);
 if (!options.keep && !options.work) await rm(work, { recursive: true, force: true });
 console.log(failures.length ? failures.map((line) => line.slice(0, 1200)).join('\n') : `Gate passes: ${record.items.length} items.`);
 process.exitCode = failures.length ? 1 : 0;
